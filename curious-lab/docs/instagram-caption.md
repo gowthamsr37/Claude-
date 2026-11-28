@@ -1,6 +1,6 @@
 # Instagram caption — Episode 01
 
-Welcome to Curious Lab 🧪 This population is wildly skewed. So why does a perfect bell curve appear? 🔔
+Stop memorizing the Central Limit Theorem. Watch it happen instead 🧪🔔
 
 We didn't change the data. We changed what we measured: instead of single values, we looked at the **average of each sample**, then repeated the experiment 5,000 times.
 
@@ -16,7 +16,8 @@ Every number in this video comes from a real seeded simulation. Nothing is faked
 Curious Lab · Episode 01
 Don't memorize. Experiment. 🧪
 
-💬 What should we experiment with next — p-values, confidence intervals, or overfitting?
+💬 Next up: confidence intervals. What should we experiment with after that?
+📌 Save this for your next stats exam.
 
 .
 .

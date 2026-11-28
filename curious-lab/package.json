@@ -8,10 +8,11 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "audio": "tsx scripts/make-audio.ts",
+    "audio": "tsx scripts/make-audio.ts ep01-clt",
     "studio": "remotion studio src/video/index.ts",
-    "render": "remotion render src/video/index.ts CLTReel out/clt-reel-episode01.mp4",
-    "cover": "remotion still src/video/index.ts ReelCover out/clt-reel-cover.png"
+    "render": "remotion render src/video/index.ts Ep01-CLT out/ep01-clt.mp4 --audio-codec=aac --audio-bitrate=256k",
+    "cover": "remotion still src/video/index.ts Ep01-Cover out/ep01-clt-cover.png",
+    "voice": "python3 scripts/make_voiceover.py ep01-clt ${PIPER_MODEL:-en_US-libritts_r-medium.onnx}"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.242",

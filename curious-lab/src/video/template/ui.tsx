@@ -1,8 +1,8 @@
 import React from 'react';
 import { interpolate, useCurrentFrame } from 'remotion';
-import { theme } from '../theme/theme';
+import { theme } from '../../theme/theme';
 import { fonts } from './fonts';
-import { clamp, easeOut } from '../viz/scales';
+import { clamp, easeOut } from '../../viz/scales';
 
 /** Brand backdrop: deep navy, lab grid, slow drifting particles. */
 export const Backdrop: React.FC<{ glow?: number }> = ({ glow = 1 }) => {
@@ -27,7 +27,7 @@ export const SceneStart = React.createContext(0);
 /** Big kinetic caption: words rise in one by one. */
 export const Headline: React.FC<{ text: string; from: number; to: number; y: number; size?: number; color?: string; accent?: string[]; align?: 'center' | 'left'; weight?: number }> = ({ text, from, to, y, size = 78, color = theme.text, accent = [], align = 'center', weight = 700 }) => {
   const f = useCurrentFrame() + React.useContext(SceneStart);
-  if (f < from - 2 || f > to + 14) return null;
+  if (f < from - 2 || f > to + 14 || f < 0 && from >= 0) return null;
   const out = clamp((to - f) / 14 + 1, 0, 1);
   const words = text.split(' ');
   return (
@@ -54,9 +54,16 @@ export const Chip: React.FC<{ children: React.ReactNode; color?: string; style?:
 export const fade = (f: number, a: number, b: number, len = 18) =>
   Math.min(interpolate(f, [a, a + len], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }), interpolate(f, [b - len, b], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
 
-export const BrandBug: React.FC = () => (
+export const BrandBug: React.FC<{ episode: number }> = ({ episode }) => (
   <div style={{ position: 'absolute', left: 60, top: 70, display: 'flex', alignItems: 'center', gap: 16, fontFamily: fonts.body, color: theme.text2, fontSize: 28 }}>
     <svg viewBox="0 0 32 32" width={44} height={44}><circle cx="16" cy="16" r="15" fill="none" stroke={theme.cyan} strokeWidth="2" /><path d="M6 22 C 11 22, 12 9, 16 9 S 21 22, 26 22" fill="none" stroke={theme.gold} strokeWidth="2.4" strokeLinecap="round" /></svg>
-    <span><b style={{ color: theme.text, fontFamily: fonts.display }}>Curious Lab</b> · Ep 01</span>
+    <span><b style={{ color: theme.text, fontFamily: fonts.display }}>Curious Lab</b> · Ep {String(episode).padStart(2, '0')}</span>
   </div>
+);
+
+export const Logo: React.FC<{ size: number; draw?: number }> = ({ size, draw = 1 }) => (
+  <svg viewBox="0 0 32 32" width={size} height={size}>
+    <circle cx="16" cy="16" r="15" fill="none" stroke={theme.cyan} strokeWidth="1.4" />
+    <path d="M6 22 C 11 22, 12 9, 16 9 S 21 22, 26 22" fill="none" stroke={theme.gold} strokeWidth="1.8" strokeLinecap="round" strokeDasharray="40" strokeDashoffset={40 * (1 - draw)} />
+  </svg>
 );

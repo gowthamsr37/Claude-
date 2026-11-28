@@ -1,20 +1,22 @@
-# Episode 01 · Narration script (synchronised, 56 s)
+# Episode 01 · The Central Limit Theorem — synchronised script (124.5 s)
 
-Timings are seconds from the start of the reel (60 fps → frame = seconds × 60).
-The same text drives the TTS pipeline (`scripts/narration.json`).
+Source of truth: `src/video/episodes/ep01-clt/narration.json` (each line is anchored to a scene, so retiming a scene moves its voice and captions with it).
 
-| Time | Scene | On screen | Voiceover |
+| Time (s) | Scene | On screen | Voiceover |
 |---|---|---|---|
-| 0–5 s | 0 · Welcome | "WELCOME TO CURIOUS LAB" · "TODAY'S EXPERIMENT: WHERE DOES THE BELL CURVE COME FROM?" · population draws in | *(0.5s)* Welcome to Curious Lab. Today, let's run an interactive experiment. |
-| 5–10 s | 1 · Hook | Exponential population streams 5,000 means of n = 30 into a bell. "THIS IS NOT A NORMAL DISTRIBUTION." → "SO WHERE DID THE BELL CURVE COME FROM?" | *(5.3s)* Here's a population that is nowhere near normal. So where does this bell curve come from? |
-| 10–17 s | 2 · One sample | Five real observations fly into the sample box; mean computed with actual values; drops into histogram | *(10.5s)* Let's find out. Take five random values from it. *(13.7s)* Calculate their average... and drop it into a new histogram. |
-| 17–25 s | 3 · Repeat | Slow start, then acceleration to 5,000 · "REPEAT 5,000 TIMES." · live counter | *(17.3s)* Now repeat that experiment, again and again. Five thousand times. *(21.4s)* Each dot is one sample's average... a new distribution of sample means. |
-| 25–40 s | 4 · Slider | n = 1 → 5 → 10 → 30 → 100 (3 s each); SE and skewness counters; population unchanged | *(25.4s)* Now let's change just one thing in our experiment: the sample size. *(29.4s)* With bigger samples, the averages become more bell-shaped. *(33.6s)* And they crowd closer to the population mean. The spread shrinks with the square root of n. |
-| 40–49 s | 5 · Reveal | Side by side: population (γ = 2) vs means of n = 30 · "THE CENTRAL LIMIT THEOREM" · SE = σ/√n | *(40.3s)* The population is still just as skewed. But the averages? Approximately normal. *(45.3s)* That's the Central Limit Theorem. |
-| 49–56 s | 6 · Takeaway | "THE DATA DIDN'T CHANGE." / "WHAT WE MEASURED DID." → Curious Data Scientist · Curious Lab · Episode 01 | *(49.3s)* The data didn't change. What we measured did. *(52.4s)* This was Curious Lab. Don't memorize. Experiment. |
+| 0.0–5.0 | hook | "STOP MEMORIZING THE CENTRAL LIMIT THEOREM." → "LET'S EXPERIMENT WITH IT." over a bell curve forming from a skewed population | *(0.2s)* Stop memorizing the Central Limit Theorem. Let's understand it by experimenting with it. |
+| 5.0–9.0 | brand | WELCOME TO CURIOUS LAB · Episode 01 chip | *(5.3s)* Welcome to Curious Lab, where statistics is an experiment. |
+| 9.0–27.0 | definition | Definition card: 3 steps reveal in sync, then X̄ ≈ N(μ, σ/√n) and the conditions | *(9.3s)* First, the definition. Take random samples of size n, from any population. *(13.5s)* Compute the mean of each sample. *(16.6s)* As n grows, the distribution of those sample means gets closer and closer to a normal distribution... *(22.5s)* centered on the population mean, with a spread of sigma over root n. |
+| 27.0–30.0 | chapter1 | EXPERIMENT 1 · A VERY SKEWED POPULATION | *(27.2s)* Sounds abstract? Let's test it. |
+| 30.0–36.0 | population | Exponential population with call-outs (short waits, long tail, skewness 2) | *(30.2s)* Here's our population: waiting times. Most are short, a few are very long. Nowhere near normal. |
+| 36.0–44.0 | sample | 5 real observations → sample box → mean with actual numbers → histogram | *(36.5s)* Take five random values from it... *(40.3s)* average them... and drop that one number into a new histogram. |
+| 44.0–53.0 | repeat | Slow start then acceleration to 5,000 means; live counter | *(44.3s)* Now repeat that. Again, and again... five thousand times. *(48.4s)* Each dot is one sample's average. Already, they pile up near the middle. |
+| 53.0–71.0 | slider | Sample-size dial n = 1 → 5 → 10 → 30 → 100; SE and skew counters; population unchanged | *(53.2s)* Now turn the one dial that matters: sample size. *(56.2s)* At n equals one... it's just the population. *(58.6s)* Five... the skew starts to melt. *(61.8s)* Ten... more symmetric, and narrower. *(65.0s)* Thirty... almost a bell. *(68.2s)* A hundred. Tight around the true mean. |
+| 71.0–73.5 | chapter2 | EXPERIMENT 2 · DOES THE SHAPE MATTER? | *(71.1s)* But does it work for any shape? |
+| 73.5–92.5 | montage | 2×2 grid: uniform, two peaks, coin flips (n = 30) and the caveat cell (exponential, n = 5) | *(74.2s)* A flat, uniform population... bell curve. *(78.2s)* Two separate peaks... still a bell curve. *(82.2s)* Even coin flips, just zeros and ones... bell curve. *(86.3s)* One honest caveat: very skewed data needs bigger samples. Thirty is a rule of thumb, not a law. |
+| 92.5–105.5 | recap | 3 numbered takeaways → "THAT'S THE CENTRAL LIMIT THEOREM." | *(92.8s)* So, what did we actually discover? *(96.0s)* The population never changed. *(98.3s)* The averages became normal. *(100.8s)* And their spread shrank, like sigma over root n. *(103.5s)* That's the Central Limit Theorem. |
+| 105.5–117.5 | cta | "RUN THIS EXPERIMENT YOURSELF." Phone demo of the real simulator: sampling, finger drags n, switches population | *(105.8s)* And you don't have to take my word for it. *(107.9s)* Use this exact tool yourself. Pick a population, drag the sample size, and watch it happen. *(114.1s)* Curious Lab. Link in bio. |
+| 117.5–124.5 | outro | "THE DATA DIDN'T CHANGE. WHAT WE MEASURED DID." → brand, next-episode teaser, follow | *(117.7s)* The data didn't change. What we measured did. *(120.7s)* Follow for the next experiment. Don't memorize. Experiment. |
 
 ## Recording notes for a human voice
-Conversational, curious, slightly amused — like showing a friend a trick. Lean on
-*nowhere*, *watch*, *five thousand*, *one thing*, *never*. Leave a real pause after
-"from it…". Export 48 kHz / 16-bit mono, place each line at its start time in a 56 s
-file, save as `public/voiceover.wav`, then `npm run audio && npm run render`.
+Conversational and curious, like showing a friend a trick. Punch the hook ("Stop memorizing…"), slow down for the definition, speed up with the 5,000 repetitions, and let the slider beats ("Five… Ten… Thirty… A hundred.") breathe. Record lines separately, then place each at its start time in one 48 kHz / 16-bit mono WAV the length of the episode, save it as `public/audio/ep01-clt-voice.wav`, and run `npm run audio && npm run render`. Captions use the durations in `voiceover-timing.json`; update them if your takes are much longer or shorter.

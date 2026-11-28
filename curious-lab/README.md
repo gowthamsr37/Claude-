@@ -2,20 +2,22 @@
 
 *Curious Data Scientist · @curious_datascientist · Don't memorize. Experiment.*
 
-An interactive simulator of the Central Limit Theorem, plus a 56-second vertical reel
-rendered from **the same simulation code and the same visual components**.
+An interactive simulator of the Central Limit Theorem, plus a ~2-minute vertical episode
+rendered from **the same simulation code and the same visual components**, built on a
+reusable episode template for the whole series (see `docs/new-episode.md`).
 
 ```
 curious-lab/
-├─ src/engine/        statistics core (no React): seeded RNG, distributions, experiment, histograms, stats + tests
-├─ src/viz/           pure SVG components: PopulationChart, SamplingHistogram, SamplingLab (signature 3-stage animation)
-├─ src/theme/         brand tokens shared by app and video
-├─ src/app/           the interactive web app (controls, metrics, explainer, animation clock)
-├─ src/video/         Remotion reel: timeline.ts (choreography), CLTReel.tsx (scenes), ReelCover.tsx
-├─ scripts/           make-audio.ts (procedural music + synced SFX), make_voiceover.py (Piper TTS), narration.json
-├─ public/            fonts (OFL), reel-audio.wav, voiceover.wav
-├─ docs/              narration script, Instagram caption
-└─ out/               clt-reel-episode01.mp4, clt-reel-cover.png
+├─ src/engine/                 statistics core (no React): seeded RNG, distributions, experiments, histograms + tests
+├─ src/viz/                    pure SVG components shared by app and video (PopulationChart, SamplingHistogram, SamplingLab)
+├─ src/theme/                  brand tokens
+├─ src/app/                    the interactive web app
+├─ src/video/template/         series template: timeline, captions, brand intro, definition, chapter, recap, tool CTA, outro, cover
+├─ src/video/episodes/ep01-clt/ Episode 01: timeline, scenes, narration.json, audio cues, app demo, cover
+├─ scripts/                    make_voiceover.py (Piper TTS), make-audio.ts (procedural soundtrack), scene-times.ts
+├─ public/                     fonts (OFL), audio/
+├─ docs/                       narration script, caption, new-episode guide
+└─ out/                        ep01-clt.mp4, ep01-clt-cover.png
 ```
 
 ## Run the app
@@ -28,22 +30,23 @@ npm test           # engine correctness tests (moments, normalisation, σ/√n, 
 npm run build      # static site in dist/ (works from any sub-path)
 ```
 
-## Render the reel
+## Render the episode
 
 ```bash
-npm run audio                     # music + SFX (+ voiceover.wav if present) → public/reel-audio.wav
-npm run render                    # → out/clt-reel-episode01.mp4  (1080×1920, 60 fps, H.264 + AAC)
-npm run cover                     # → out/clt-reel-cover.png
-npm run studio                    # live preview / scrub the timeline
+npm run voice      # optional: scratch TTS narration (PIPER_MODEL=/path/to/en_US-libritts_r-medium.onnx)
+npm run audio      # music + SFX + voice → public/audio/ep01-clt.wav
+npm run render     # → out/ep01-clt.mp4 (1080×1920, 60 fps)
+npm run cover      # → out/ep01-clt-cover.png
+npm run studio     # scrub the timeline live
 ```
-Remotion downloads its own headless Chrome on first render. In containers with a
-pre-installed browser set `REMOTION_CHROME=/path/to/chrome-headless-shell`.
+Remotion downloads its own headless Chrome on first render; in containers with one
+pre-installed set `REMOTION_CHROME=/path/to/chrome-headless-shell`.
 
-**Voiceover.** `python3 scripts/make_voiceover.py en_US-libritts_r-medium.onnx` builds a
-scratch narration with [Piper](https://github.com/rhasspy/piper) (`pip install piper-tts`;
-the voice model is in `rhasspy/piper-voices` on Hugging Face). To use a human recording,
-drop a 48 kHz/16-bit 56 s `public/voiceover.wav` in place (see `docs/narration-script.md`),
-then `npm run audio && npm run render`. Music is ducked automatically under the voice.
+To use a human voice, record the lines in `docs/narration-script.md`, place them at their
+start times in a 48 kHz/16-bit mono WAV saved as `public/audio/ep01-clt-voice.wav`, then
+`npm run audio && npm run render`.
+
+New episodes: follow `docs/new-episode.md`.
 
 ## How the statistics are kept honest
 
@@ -62,7 +65,7 @@ then `npm run audio && npm run render`. Music is ducked automatically under the 
 * **Normal approximation** uses N(μ, σ/√n) (or N(0,1) for standardized means).
 * Copy never claims n = 30 guarantees normality or that the population becomes normal.
 
-## Extending: adding experiment #2…#200
+## Extending the engine and app
 
 1. Put the maths in `src/engine/` (pure TS, unit-tested). New populations: implement the
    `Distribution` interface in `distributions.ts` and add it to `DISTRIBUTIONS` — the app's

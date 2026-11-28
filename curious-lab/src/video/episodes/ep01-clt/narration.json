@@ -1,0 +1,207 @@
+{
+  "voice": {
+    "engine": "piper",
+    "model": "en_US-libritts_r-medium",
+    "speaker": 253
+  },
+  "lines": [
+    {
+      "scene": "hook",
+      "at": 0.2,
+      "slot": 4.7,
+      "text": "Stop memorizing the Central Limit Theorem. Let's understand it by experimenting with it."
+    },
+    {
+      "scene": "brand",
+      "at": 0.3,
+      "slot": 3.5,
+      "text": "Welcome to Curious Lab, where statistics is an experiment."
+    },
+    {
+      "scene": "definition",
+      "at": 0.3,
+      "slot": 4.2,
+      "text": "First, the definition. Take random samples of size n, from any population."
+    },
+    {
+      "scene": "definition",
+      "at": 4.5,
+      "slot": 2.9,
+      "text": "Compute the mean of each sample."
+    },
+    {
+      "scene": "definition",
+      "at": 7.6,
+      "slot": 5.6,
+      "text": "As n grows, the distribution of those sample means gets closer and closer to a normal distribution..."
+    },
+    {
+      "scene": "definition",
+      "at": 13.5,
+      "slot": 4.3,
+      "text": "centered on the population mean, with a spread of sigma over root n."
+    },
+    {
+      "scene": "chapter1",
+      "at": 0.2,
+      "slot": 2.7,
+      "text": "Sounds abstract? Let's test it."
+    },
+    {
+      "scene": "population",
+      "at": 0.2,
+      "slot": 5.7,
+      "text": "Here's our population: waiting times. Most are short, a few are very long. Nowhere near normal."
+    },
+    {
+      "scene": "sample",
+      "at": 0.5,
+      "slot": 3.6,
+      "text": "Take five random values from it..."
+    },
+    {
+      "scene": "sample",
+      "at": 4.3,
+      "slot": 3.6,
+      "text": "average them... and drop that one number into a new histogram."
+    },
+    {
+      "scene": "repeat",
+      "at": 0.3,
+      "slot": 3.9,
+      "text": "Now repeat that. Again, and again... five thousand times."
+    },
+    {
+      "scene": "repeat",
+      "at": 4.4,
+      "slot": 4.5,
+      "text": "Each dot is one sample's average. Already, they pile up near the middle."
+    },
+    {
+      "scene": "slider",
+      "at": 0.2,
+      "slot": 2.9,
+      "text": "Now turn the one dial that matters: sample size."
+    },
+    {
+      "scene": "slider",
+      "at": 3.2,
+      "slot": 2.2,
+      "text": "At n equals one... it's just the population."
+    },
+    {
+      "scene": "slider",
+      "at": 5.6,
+      "slot": 2.9,
+      "text": "Five... the skew starts to melt."
+    },
+    {
+      "scene": "slider",
+      "at": 8.8,
+      "slot": 3.0,
+      "text": "Ten... more symmetric, and narrower."
+    },
+    {
+      "scene": "slider",
+      "at": 12.0,
+      "slot": 2.9,
+      "text": "Thirty... almost a bell."
+    },
+    {
+      "scene": "slider",
+      "at": 15.2,
+      "slot": 2.8,
+      "text": "A hundred. Tight around the true mean."
+    },
+    {
+      "scene": "chapter2",
+      "at": 0.1,
+      "slot": 2.4,
+      "text": "But does it work for any shape?"
+    },
+    {
+      "scene": "montage",
+      "at": 0.7,
+      "slot": 3.8,
+      "text": "A flat, uniform population... bell curve."
+    },
+    {
+      "scene": "montage",
+      "at": 4.7,
+      "slot": 3.8,
+      "text": "Two separate peaks... still a bell curve."
+    },
+    {
+      "scene": "montage",
+      "at": 8.7,
+      "slot": 3.9,
+      "text": "Even coin flips, just zeros and ones... bell curve."
+    },
+    {
+      "scene": "montage",
+      "at": 12.8,
+      "slot": 6.0,
+      "text": "One honest caveat: very skewed data needs bigger samples. Thirty is a rule of thumb, not a law."
+    },
+    {
+      "scene": "recap",
+      "at": 0.3,
+      "slot": 3.0,
+      "text": "So, what did we actually discover?"
+    },
+    {
+      "scene": "recap",
+      "at": 3.5,
+      "slot": 2.2,
+      "text": "The population never changed."
+    },
+    {
+      "scene": "recap",
+      "at": 5.8,
+      "slot": 2.4,
+      "text": "The averages became normal."
+    },
+    {
+      "scene": "recap",
+      "at": 8.3,
+      "slot": 2.6,
+      "text": "And their spread shrank, like sigma over root n."
+    },
+    {
+      "scene": "recap",
+      "at": 11.0,
+      "slot": 1.9,
+      "text": "That's the Central Limit Theorem."
+    },
+    {
+      "scene": "cta",
+      "at": 0.3,
+      "slot": 3.2,
+      "text": "And you don't have to take my word for it."
+    },
+    {
+      "scene": "cta",
+      "at": 2.4,
+      "slot": 5.8,
+      "text": "Use this exact tool yourself. Pick a population, drag the sample size, and watch it happen."
+    },
+    {
+      "scene": "cta",
+      "at": 8.6,
+      "slot": 3.2,
+      "text": "Curious Lab. Link in bio."
+    },
+    {
+      "scene": "outro",
+      "at": 0.2,
+      "slot": 2.8,
+      "text": "The data didn't change. What we measured did."
+    },
+    {
+      "scene": "outro",
+      "at": 3.2,
+      "slot": 3.6,
+      "text": "Follow for the next experiment. Don't memorize. Experiment."
+    }
+  ]
+}
