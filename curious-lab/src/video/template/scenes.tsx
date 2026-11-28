@@ -8,7 +8,12 @@ import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { brand, theme } from '../../theme/theme';
 import { clamp, easeInOut, easeOut } from '../../viz/scales';
 import { fonts } from './fonts';
-import { Chip, Headline, Logo, fade } from './ui';
+import { Chip, Headline as AbsHeadline, Logo, SceneStart, fade } from './ui';
+
+/** Template scenes time everything relative to their own start. */
+const Headline: React.FC<React.ComponentProps<typeof AbsHeadline>> = (p) => (
+  <SceneStart.Provider value={0}><AbsHeadline {...p} /></SceneStart.Provider>
+);
 
 const rise = (f: number, at: number, len = 18) => easeOut(clamp((f - at) / len));
 const riseStyle = (f: number, at: number, dy = 30): React.CSSProperties => ({ opacity: rise(f, at), transform: `translateY(${(1 - rise(f, at)) * dy}px)` });

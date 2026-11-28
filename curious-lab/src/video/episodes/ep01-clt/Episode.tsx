@@ -73,10 +73,10 @@ const Population: React.FC = () => {
   return (
     <AbsoluteFill style={{ opacity: fade(f, S.population[0], S.population[1] + 8, 14) }}>
       <Lab exp={e} progress={0} flight={1} width={WIDTH} height={LAB.height} layout="tall" showNormal={false} standardized={false} fs={LAB.fs} time={f / 60} yMaxOverride={yMaxOf(e)} hideCounter />
-      <Headline text="MEET THE POPULATION." from={S.population[0] + 6} to={S.population[1]} y={200} size={88} accent={['POPULATION.']} />
-      <div style={{ position: 'absolute', left: 300, top: 520, ...chip(60) }}><Chip color={theme.cyan}>most waits are short</Chip></div>
-      <div style={{ position: 'absolute', left: 560, top: 640, ...chip(150) }}><Chip color={theme.cyan}>a few are very long →</Chip></div>
-      <div style={{ position: 'absolute', left: 560, top: 740, ...chip(240) }}><Chip color={theme.gold}>skewness = 2.00</Chip></div>
+      <Headline text="THE COFFEE SHOP LINE." from={S.population[0] + 6} to={S.population[1]} y={210} size={78} accent={['COFFEE', 'SHOP']} />
+      <div style={{ position: 'absolute', left: 300, top: 520, ...chip(90) }}><Chip color={theme.cyan}>most waits are short</Chip></div>
+      <div style={{ position: 'absolute', left: 560, top: 640, ...chip(330) }}><Chip color={theme.cyan}>a few are very long →</Chip></div>
+      <div style={{ position: 'absolute', left: 470, top: 740, ...chip(510) }}><Chip color={theme.gold}>lopsided · skewness = 2.00</Chip></div>
     </AbsoluteFill>
   );
 };
@@ -225,11 +225,11 @@ export const Ep01CLT: React.FC<{ withAudio?: boolean }> = ({ withAudio = true })
         <DefinitionCard len={len('definition')} title="The Central Limit Theorem"
           steps={[
             { at: sec(1.0), icon: <IconSamples />, text: <>Take random samples of size <b style={{ color: theme.gold }}>n</b> from <i>any</i> population.</> },
-            { at: sec(4.5), icon: <IconMean />, text: <>Compute the <b style={{ color: theme.cyan }}>mean</b> of each sample.</> },
-            { at: sec(7.6), icon: <IconBell />, text: <>As <b style={{ color: theme.gold }}>n</b> grows, those means become approximately <b style={{ color: theme.text }}>normal</b>.</> },
+            { at: sec(4.6), icon: <IconMean />, text: <>Compute the <b style={{ color: theme.cyan }}>mean</b> of each sample.</> },
+            { at: sec(6.5), icon: <IconBell />, text: <>As <b style={{ color: theme.gold }}>n</b> grows, those means become approximately <b style={{ color: theme.text }}>normal</b>.</> },
           ]}
-          formula={{ at: sec(13.5), node: <><XB /> ≈ N( μ , σ/√n )</>, caption: 'centred on the population mean · spread = standard error' }}
-          footnote={{ at: sec(15.5), text: 'Conditions: independent samples from a population with finite variance.' }} />
+          formula={{ at: sec(10.2), node: <><XB /> ≈ N( μ , σ/√n )</>, caption: 'centred on the population mean · spread = standard error' }}
+          footnote={{ at: sec(12.8), text: 'Conditions: independent samples from a population with finite variance.' }} />
       </Step>
       <Step id="chapter1"><ChapterCard len={len('chapter1')} kicker="EXPERIMENT 1" title="A VERY SKEWED POPULATION" /></Step>
       <Step id="population"><Population /></Step>
@@ -241,15 +241,15 @@ export const Ep01CLT: React.FC<{ withAudio?: boolean }> = ({ withAudio = true })
       <Step id="recap">
         <Recap len={len('recap')} title="The Central Limit Theorem"
           points={[
-            { at: sec(3.5), text: <>The population <b style={{ color: theme.cyan }}>never changed</b>.</> },
-            { at: sec(5.8), text: <>The <b style={{ color: theme.cyan }}>averages</b> became approximately normal.</> },
-            { at: sec(8.3), text: <>Their spread shrank like <b style={{ color: theme.gold, fontFamily: fonts.mono }}>σ/√n</b>.</> },
+            { at: sec(1.8), text: <>The population <b style={{ color: theme.cyan }}>never changed</b>. Not one customer.</> },
+            { at: sec(4.7), text: <>We only changed what we measured: <b style={{ color: theme.cyan }}>averages</b>.</> },
+            { at: sec(7.1), text: <>Averages drift toward a <b style={{ color: theme.cyan }}>bell</b>, with spread <b style={{ color: theme.gold, fontFamily: fonts.mono }}>σ/√n</b>.</> },
           ]}
-          closer={{ at: sec(11.0), text: "THAT'S THE CENTRAL LIMIT THEOREM." }} />
+          closer={{ at: sec(10.6), text: "THAT'S THE CENTRAL LIMIT THEOREM." }} />
       </Step>
       <Step id="cta"><ToolCTA len={len('cta')} headline="RUN THIS EXPERIMENT YOURSELF." sub="CURIOUS LAB · LINK IN BIO" screen={<AppDemo />} /></Step>
       <Step id="outro"><Outro len={len('outro')} lines={["THE DATA DIDN'T CHANGE.", 'WHAT WE MEASURED DID.']} next="Confidence intervals" /></Step>
-      <Captions lines={lines} top={inLab ? 1590 : 1640} highlight={['normal', 'bell', 'curve', 'mean', 'average', 'averages', 'experiment', 'experimenting', 'five', 'thousand', 'sample', 'size', 'yourself', 'caveat']} />
+      <Captions lines={lines} top={inLab ? 1590 : 1640} highlight={['coffee', 'lopsided', 'chaos', 'huddle', 'strange', 'magic', 'spell', 'normal', 'bell', 'curve', 'mean', 'average', 'averages', 'experiment', 'experimenting', 'five', 'thousand', 'sample', 'size', 'yourself', 'caveat']} />
       {withAudio && <Audio src={staticFile('audio/ep01-clt.wav')} />}
     </AbsoluteFill>
   );

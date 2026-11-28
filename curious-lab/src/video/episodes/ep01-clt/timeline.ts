@@ -13,16 +13,16 @@ export const N_STEPS = [1, 5, 10, 30, 100] as const;
 
 export const { S, total: DURATION } = buildTimeline([
   { id: 'hook', seconds: 5 },
-  { id: 'brand', seconds: 4 },
-  { id: 'definition', seconds: 18 },
+  { id: 'brand', seconds: 3.5 },
+  { id: 'definition', seconds: 15 },
   { id: 'chapter1', seconds: 3 },
-  { id: 'population', seconds: 6 },
+  { id: 'population', seconds: 12 },
   { id: 'sample', seconds: 8 },
   { id: 'repeat', seconds: 9 },
   { id: 'slider', seconds: 18 },
   { id: 'chapter2', seconds: 2.5 },
   { id: 'montage', seconds: 19 },
-  { id: 'recap', seconds: 13 },
+  { id: 'recap', seconds: 14.5 },
   { id: 'cta', seconds: 12 },
   { id: 'outro', seconds: 7 },
 ] as const);

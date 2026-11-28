@@ -31,7 +31,7 @@ def synth(text, ls):
     return x[max(0, nz[0] - 400): nz[-1] + 2400] if len(nz) else x
 
 for line in cfg['lines']:
-    ls = 1.08
+    ls = cfg['voice'].get('length_scale', 1.0)
     x = synth(line['text'], ls)
     while len(x) / SR > line['slot'] and ls > 0.84:
         ls = round(ls - 0.04, 2)
