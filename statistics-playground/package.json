@@ -1,0 +1,31 @@
+{
+  "name": "statistics-playground",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "audio": "tsx scripts/make-audio.ts",
+    "studio": "remotion studio src/video/index.ts",
+    "render": "remotion render src/video/index.ts CLTReel out/clt-reel-episode01.mp4",
+    "cover": "remotion still src/video/index.ts ReelCover out/clt-reel-cover.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.242",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.242"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
