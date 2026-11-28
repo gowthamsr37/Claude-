@@ -48,7 +48,7 @@ export const DefinitionCard: React.FC<{ len: number; title: string; steps: Defin
         <div style={{ fontFamily: fonts.mono, fontSize: 30, color: theme.cyan, letterSpacing: '0.2em' }}>THE DEFINITION</div>
         <div style={{ fontFamily: fonts.display, fontWeight: 700, fontSize: 84, lineHeight: 1.02, color: theme.text, marginTop: 14, letterSpacing: '-0.01em' }}>{title}</div>
       </div>
-      <div style={{ position: 'absolute', top: 520, left: 70, right: 70, display: 'flex', flexDirection: 'column', gap: 26 }}>
+      <div style={{ position: 'absolute', top: 540, left: 70, right: 70, display: 'flex', flexDirection: 'column', gap: 40 }}>
         {steps.map((s, i) => (
           <div key={i} style={{ ...riseStyle(f, s.at), display: 'flex', gap: 28, alignItems: 'center', padding: '26px 30px', borderRadius: 24,
             background: i === active ? 'rgba(56,189,248,0.10)' : 'rgba(13,33,59,0.85)', border: `2px solid ${i === active ? theme.cyan : theme.grid}`, transition: 'none' }}>
@@ -58,12 +58,12 @@ export const DefinitionCard: React.FC<{ len: number; title: string; steps: Defin
         ))}
       </div>
       {formula && (
-        <div style={{ position: 'absolute', top: 1235, left: 0, right: 0, textAlign: 'center', ...riseStyle(f, formula.at) }}>
+        <div style={{ position: 'absolute', top: 1300, left: 0, right: 0, textAlign: 'center', ...riseStyle(f, formula.at) }}>
           <div style={{ display: 'inline-block', fontFamily: fonts.mono, fontSize: 58, fontWeight: 600, color: theme.gold, padding: '18px 40px', borderRadius: 22, border: '2px solid rgba(251,191,36,0.5)', background: 'rgba(13,33,59,0.9)' }}>{formula.node}</div>
           {formula.caption && <div style={{ fontFamily: fonts.body, fontSize: 32, color: theme.text2, marginTop: 16 }}>{formula.caption}</div>}
         </div>
       )}
-      {footnote && <div style={{ position: 'absolute', top: 1470, left: 80, right: 80, textAlign: 'center', fontFamily: fonts.mono, fontSize: 27, color: theme.text2, ...riseStyle(f, footnote.at) }}>{footnote.text}</div>}
+      {footnote && <div style={{ position: 'absolute', top: 1540, left: 80, right: 80, textAlign: 'center', fontFamily: fonts.mono, fontSize: 27, color: theme.text2, ...riseStyle(f, footnote.at) }}>{footnote.text}</div>}
     </AbsoluteFill>
   );
 };
@@ -92,7 +92,7 @@ export const Recap: React.FC<{ len: number; title: string; points: { at: number;
         <div style={{ fontFamily: fonts.mono, fontSize: 30, color: theme.cyan, letterSpacing: '0.2em' }}>WHAT WE JUST DISCOVERED</div>
         <div style={{ fontFamily: fonts.display, fontWeight: 700, fontSize: 92, color: theme.text, marginTop: 12, lineHeight: 1.02 }}>{title}</div>
       </div>
-      <div style={{ position: 'absolute', top: 560, left: 70, right: 70, display: 'flex', flexDirection: 'column', gap: 30 }}>
+      <div style={{ position: 'absolute', top: 640, left: 70, right: 70, display: 'flex', flexDirection: 'column', gap: 64 }}>
         {points.map((p, i) => (
           <div key={i} style={{ ...riseStyle(f, p.at, 40), display: 'flex', gap: 30, alignItems: 'baseline' }}>
             <div style={{ flex: 'none', fontFamily: fonts.mono, fontWeight: 600, fontSize: 44, color: theme.gold }}>{i + 1}</div>
@@ -100,7 +100,7 @@ export const Recap: React.FC<{ len: number; title: string; points: { at: number;
           </div>
         ))}
       </div>
-      {closer && <Headline text={closer.text} from={closer.at} to={len + 20} y={1290} size={70} accent={closer.text.split(' ').slice(-2).map((w) => w.replace(/[.,]/g, ''))} />}
+      {closer && <Headline text={closer.text} from={closer.at} to={len + 20} y={1360} size={70} accent={closer.text.split(' ').slice(-2).map((w) => w.replace(/[.,]/g, ''))} />}
     </AbsoluteFill>
   );
 };
@@ -123,9 +123,9 @@ export const ToolCTA: React.FC<{ len: number; screen: React.ReactNode; headline:
     <AbsoluteFill style={{ opacity: fade(f, -10, len + 6, 14) }}>
       <Headline text={headline} from={4} to={len + 20} y={150} size={74} accent={['YOURSELF', 'YOURSELF.']} />
       <div style={{ position: 'absolute', inset: 0, transform: `translateY(${(1 - enter) * 300}px)`, opacity: enter }}>
-        <PhoneFrame x={250} y={380} w={580} h={1130}>{screen}</PhoneFrame>
+        <PhoneFrame x={250} y={360} w={580} h={1180}>{screen}</PhoneFrame>
       </div>
-      <div style={{ position: 'absolute', top: 1530, left: 0, right: 0, textAlign: 'center', ...riseStyle(f, 60) }}>
+      <div style={{ position: 'absolute', top: 1580, left: 0, right: 0, textAlign: 'center', ...riseStyle(f, 60) }}>
         <Chip color={theme.gold} style={{ fontSize: 34 }}>{sub}</Chip>
       </div>
     </AbsoluteFill>

@@ -7,6 +7,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import type { AudioCues } from '../src/video/template/audio';
 
 const ep = process.argv[2] ?? 'ep01-clt';
@@ -151,4 +152,12 @@ buf.writeUInt32LE(SR * 4, 28); buf.writeUInt16LE(4, 32); buf.writeUInt16LE(16, 3
 for (let i = 0; i < N; i++) { buf.writeInt16LE(Math.round(out.L[i] * gain * 32767), 44 + i * 4); buf.writeInt16LE(Math.round(out.R[i] * gain * 32767), 46 + i * 4); }
 mkdirSync(dirname(C.out), { recursive: true });
 writeFileSync(C.out, buf);
+// Loudness-normalise to −14 LUFS (Instagram/TikTok target) when ffmpeg is available.
+try {
+  const tmp = C.out.replace(/\.wav$/, '.tmp.wav');
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', C.out, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', String(SR), tmp]);
+  execFileSync('mv', [tmp, C.out]);
+} catch {
+  console.warn('ffmpeg not found: skipped loudness normalisation');
+}
 console.log(`${C.out} · ${DUR.toFixed(1)} s · voiceover: ${voice ? 'mixed' : 'none'} · landings: ${C.landings.length}`);

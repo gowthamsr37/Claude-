@@ -15,7 +15,7 @@ import measured from './voiceover-timing.json';
 import { AppDemo } from './AppDemo';
 import { MONTAGE, MONTAGE_REPS, N_STEPS, REPS, S, SAMPLE_JOURNEY, expN, expOf, hookClock, montageClock, repeatClock, sampleClock, sliderState, type SceneId } from './timeline';
 
-const LAB = { top: 400, height: 1060, fs: 1.85 };
+const LAB = { top: 410, height: 1150, fs: 1.85 };
 const sec = (s: number) => Math.round(s * FPS);
 
 const fullHist = (e: Experiment) => histogram(e.means, e.reps, makeBinning(e, false));
@@ -41,7 +41,7 @@ const Hook: React.FC = () => {
   const c = hookClock(f);
   return (
     <AbsoluteFill style={{ opacity: fade(f, S.hook[0] - 30, S.hook[1] + 6, 12) }}>
-      <Lab exp={e} progress={c.progress} flight={c.flight} width={WIDTH} height={LAB.height} top={520} layout="tall" showNormal={false} standardized={false}
+      <Lab exp={e} progress={c.progress} flight={c.flight} width={WIDTH} height={1180} top={500} layout="tall" showNormal={false} standardized={false}
         fs={LAB.fs} time={f / 60} showSamplePanel={false} hideCounter yMaxOverride={yMaxOf(e)} />
       <Headline text="STOP MEMORIZING" from={S.hook[0] - 30} to={S.hook[0] + 140} y={170} size={92} />
       <Headline text="THE CENTRAL LIMIT THEOREM." from={S.hook[0] - 30} to={S.hook[0] + 140} y={290} size={74} accent={['CENTRAL', 'LIMIT', 'THEOREM']} />
@@ -75,8 +75,8 @@ const Population: React.FC = () => {
       <Lab exp={e} progress={0} flight={1} width={WIDTH} height={LAB.height} layout="tall" showNormal={false} standardized={false} fs={LAB.fs} time={f / 60} yMaxOverride={yMaxOf(e)} hideCounter />
       <Headline text="THE COFFEE SHOP LINE." from={S.population[0] + 6} to={S.population[1]} y={210} size={78} accent={['COFFEE', 'SHOP']} />
       <div style={{ position: 'absolute', left: 300, top: 520, ...chip(90) }}><Chip color={theme.cyan}>most waits are short</Chip></div>
-      <div style={{ position: 'absolute', left: 560, top: 640, ...chip(330) }}><Chip color={theme.cyan}>a few are very long →</Chip></div>
-      <div style={{ position: 'absolute', left: 470, top: 740, ...chip(510) }}><Chip color={theme.gold}>lopsided · skewness = 2.00</Chip></div>
+      <div style={{ position: 'absolute', left: 560, top: 640, ...chip(342) }}><Chip color={theme.cyan}>a few are very long →</Chip></div>
+      <div style={{ position: 'absolute', left: 470, top: 740, ...chip(540) }}><Chip color={theme.gold}>lopsided · skewness = 2.00</Chip></div>
     </AbsoluteFill>
   );
 };
@@ -92,7 +92,7 @@ const OneSample: React.FC = () => {
       <Lab exp={e} progress={c.progress} flight={1} width={WIDTH} height={LAB.height} layout="tall" showNormal={false} standardized={false} fs={LAB.fs} time={f / 60} detailFlightLimit={3} yMaxOverride={yMaxOf(e)} hideCounter />
       <Headline text="TAKE A SAMPLE." from={S.sample[0] + 10} to={SAMPLE_JOURNEY[0] + 190} y={200} size={88} accent={['SAMPLE.']} />
       <Headline text="CALCULATE ITS MEAN." from={SAMPLE_JOURNEY[0] + 200} to={S.sample[1]} y={200} size={88} accent={['MEAN.']} />
-      <div style={{ position: 'absolute', left: 40, right: 40, top: 1470, display: 'flex', justifyContent: 'center', opacity: showSum }}>
+      <div style={{ position: 'absolute', left: 40, right: 40, top: 1575, display: 'flex', justifyContent: 'center', opacity: showSum }}>
         <div style={{ fontFamily: fonts.mono, fontSize: 32, color: theme.text, background: 'rgba(13,33,59,0.92)', border: `2px solid ${theme.gridStrong}`, borderRadius: 18, padding: '12px 22px', whiteSpace: 'nowrap' }}>
           (<span style={{ color: theme.gold }}>{values.map((v) => v.toFixed(2)).join(' + ')}</span>) / 5 = <span style={{ color: theme.cyan, fontWeight: 600 }}>{e.means[0].toFixed(3)}</span>
         </div>
@@ -110,7 +110,7 @@ const Repeat: React.FC = () => {
     <AbsoluteFill style={{ opacity: fade(f, S.repeat[0] - 8, S.repeat[1] + 6, 12) }}>
       <Lab exp={e} progress={c.progress} flight={c.flight} width={WIDTH} height={LAB.height} layout="tall" showNormal={false} standardized={false} fs={LAB.fs} time={f / 60} detailFlightLimit={2.2} yMaxOverride={yMaxOf(e)} hideCounter />
       <Headline text="REPEAT 5,000 TIMES." from={S.repeat[0] + 30} to={S.repeat[1]} y={200} size={92} accent={['5,000']} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 1470, display: 'flex', justifyContent: 'center' }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1575, display: 'flex', justifyContent: 'center' }}>
         <Chip color={theme.cyan} style={{ fontSize: 34 }}>
           <span style={{ color: theme.text, minWidth: 120, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{count.toLocaleString('en-US')}</span> sample means · n = 5
         </Chip>
@@ -159,12 +159,12 @@ const SliderScene: React.FC = () => {
       <Lab exp={e} progress={REPS} flight={1} width={WIDTH} height={LAB.height} layout="tall" showNormal standardized={false} normalOpacity={clamp((st.morph - 0.7) / 0.3)}
         fs={LAB.fs} time={f / 60} showSamplePanel={false} histOverride={hist} yMaxOverride={yMax} hideCounter />
       <SliderUI i={st.i} knob={st.knob} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 1470, display: 'flex', gap: 18, justifyContent: 'center' }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1575, display: 'flex', gap: 18, justifyContent: 'center' }}>
         <Chip color={theme.gold}>SE = σ/√n = <span style={{ color: theme.text, fontVariantNumeric: 'tabular-nums' }}>{se.toFixed(3)}</span></Chip>
         <Chip color={theme.cyan} style={{ opacity: st.morph }}>skew = <span style={{ color: theme.text }}>{skewness(e.means).toFixed(2)}</span></Chip>
       </div>
       <div style={{ position: 'absolute', right: 56, top: LAB.top + 6, fontFamily: fonts.mono, fontSize: 24, color: theme.text2, background: 'rgba(7,20,38,0.8)', padding: '6px 12px', borderRadius: 10, border: `1px solid ${theme.gridStrong}` }}>population unchanged ✓</div>
-      <div style={{ position: 'absolute', right: 56, top: 960, fontFamily: fonts.mono, fontSize: 22, color: theme.text2, textAlign: 'right', lineHeight: 1.4 }}>
+      <div style={{ position: 'absolute', right: 56, top: 1040, fontFamily: fonts.mono, fontSize: 22, color: theme.text2, textAlign: 'right', lineHeight: 1.4 }}>
         x-axis fixed · y-axis rescales<br /><span style={{ color: theme.text }}>- - -</span> normal approximation
       </div>
     </AbsoluteFill>
@@ -181,7 +181,7 @@ const MontageCell: React.FC<{ k: number; x: number; y: number; f: number }> = ({
   const done = clamp((local - 190) / 30);
   const sk = skewness(e.means);
   const caveat = m.id === 'exponential';
-  const W = 480, H = 520;
+  const W = 480, H = 540;
   return (
     <div style={{ position: 'absolute', left: x, top: y, width: W, height: H + 110, opacity: 0.25 + 0.75 * on }}>
       <div style={{ fontFamily: fonts.display, fontWeight: 700, fontSize: 34, color: caveat ? theme.gold : theme.text }}>{m.label}</div>
@@ -200,11 +200,11 @@ const Montage: React.FC = () => {
   const f = useAbs('montage');
   return (
     <AbsoluteFill style={{ opacity: fade(f, S.montage[0], S.montage[1] + 8, 14) }}>
-      <div style={{ position: 'absolute', top: 160, left: 0, right: 0, textAlign: 'center', fontFamily: fonts.mono, fontSize: 26, color: theme.text2, letterSpacing: '0.12em' }}>TOP: POPULATION · BOTTOM: SAMPLE MEANS</div>
-      <MontageCell k={0} x={40} y={230} f={f} />
-      <MontageCell k={1} x={560} y={230} f={f} />
-      <MontageCell k={2} x={40} y={880} f={f} />
-      <MontageCell k={3} x={560} y={880} f={f} />
+      <div style={{ position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', fontFamily: fonts.mono, fontSize: 26, color: theme.text2, letterSpacing: '0.12em' }}>TOP: POPULATION · BOTTOM: SAMPLE MEANS</div>
+      <MontageCell k={0} x={40} y={215} f={f} />
+      <MontageCell k={1} x={560} y={215} f={f} />
+      <MontageCell k={2} x={40} y={975} f={f} />
+      <MontageCell k={3} x={560} y={975} f={f} />
     </AbsoluteFill>
   );
 };
@@ -225,11 +225,11 @@ export const Ep01CLT: React.FC<{ withAudio?: boolean }> = ({ withAudio = true })
         <DefinitionCard len={len('definition')} title="The Central Limit Theorem"
           steps={[
             { at: sec(1.0), icon: <IconSamples />, text: <>Take random samples of size <b style={{ color: theme.gold }}>n</b> from <i>any</i> population.</> },
-            { at: sec(4.6), icon: <IconMean />, text: <>Compute the <b style={{ color: theme.cyan }}>mean</b> of each sample.</> },
-            { at: sec(6.5), icon: <IconBell />, text: <>As <b style={{ color: theme.gold }}>n</b> grows, those means become approximately <b style={{ color: theme.text }}>normal</b>.</> },
+            { at: sec(5.9), icon: <IconMean />, text: <>Compute the <b style={{ color: theme.cyan }}>mean</b> of each sample.</> },
+            { at: sec(7.7), icon: <IconBell />, text: <>As <b style={{ color: theme.gold }}>n</b> grows, those means become approximately <b style={{ color: theme.text }}>normal</b>.</> },
           ]}
-          formula={{ at: sec(10.2), node: <><XB /> ≈ N( μ , σ/√n )</>, caption: 'centred on the population mean · spread = standard error' }}
-          footnote={{ at: sec(12.8), text: 'Conditions: independent samples from a population with finite variance.' }} />
+          formula={{ at: sec(12.0), node: <><XB /> ≈ N( μ , σ/√n )</>, caption: 'centred on the population mean · spread = standard error' }}
+          footnote={{ at: sec(14.8), text: 'Conditions: independent samples from a population with finite variance.' }} />
       </Step>
       <Step id="chapter1"><ChapterCard len={len('chapter1')} kicker="EXPERIMENT 1" title="A VERY SKEWED POPULATION" /></Step>
       <Step id="population"><Population /></Step>
@@ -241,15 +241,15 @@ export const Ep01CLT: React.FC<{ withAudio?: boolean }> = ({ withAudio = true })
       <Step id="recap">
         <Recap len={len('recap')} title="The Central Limit Theorem"
           points={[
-            { at: sec(1.8), text: <>The population <b style={{ color: theme.cyan }}>never changed</b>. Not one customer.</> },
-            { at: sec(4.7), text: <>We only changed what we measured: <b style={{ color: theme.cyan }}>averages</b>.</> },
-            { at: sec(7.1), text: <>Averages drift toward a <b style={{ color: theme.cyan }}>bell</b>, with spread <b style={{ color: theme.gold, fontFamily: fonts.mono }}>σ/√n</b>.</> },
+            { at: sec(1.9), text: <>The population <b style={{ color: theme.cyan }}>never changed</b>. Not one customer.</> },
+            { at: sec(5.2), text: <>We only changed what we measured: <b style={{ color: theme.cyan }}>averages</b>.</> },
+            { at: sec(7.9), text: <>Averages drift toward a <b style={{ color: theme.cyan }}>bell</b>, with spread <b style={{ color: theme.gold, fontFamily: fonts.mono }}>σ/√n</b>.</> },
           ]}
-          closer={{ at: sec(10.6), text: "THAT'S THE CENTRAL LIMIT THEOREM." }} />
+          closer={{ at: sec(12.9), text: "THAT'S THE CENTRAL LIMIT THEOREM." }} />
       </Step>
       <Step id="cta"><ToolCTA len={len('cta')} headline="RUN THIS EXPERIMENT YOURSELF." sub="CURIOUS LAB · LINK IN BIO" screen={<AppDemo />} /></Step>
       <Step id="outro"><Outro len={len('outro')} lines={["THE DATA DIDN'T CHANGE.", 'WHAT WE MEASURED DID.']} next="Confidence intervals" /></Step>
-      <Captions lines={lines} top={inLab ? 1590 : 1640} highlight={['coffee', 'lopsided', 'chaos', 'huddle', 'strange', 'magic', 'spell', 'normal', 'bell', 'curve', 'mean', 'average', 'averages', 'experiment', 'experimenting', 'five', 'thousand', 'sample', 'size', 'yourself', 'caveat']} />
+      <Captions lines={lines} top={1665} highlight={['coffee', 'lopsided', 'chaos', 'huddle', 'strange', 'magic', 'spell', 'normal', 'bell', 'curve', 'mean', 'average', 'averages', 'experiment', 'experimenting', 'five', 'thousand', 'sample', 'size', 'yourself', 'caveat']} />
       {withAudio && <Audio src={staticFile('audio/ep01-clt.wav')} />}
     </AbsoluteFill>
   );

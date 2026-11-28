@@ -33,7 +33,7 @@ npm run build      # static site in dist/ (works from any sub-path)
 ## Render the episode
 
 ```bash
-npm run voice      # optional: scratch TTS narration (PIPER_MODEL=/path/to/en_US-libritts_r-medium.onnx)
+npm run voice      # narration with Kokoro af_heart (KOKORO_DIR=folder with kokoro-v1.0.onnx + voices-v1.0.bin)
 npm run audio      # music + SFX + voice → public/audio/ep01-clt.wav
 npm run render     # → out/ep01-clt.mp4 (1080×1920, 60 fps)
 npm run cover      # → out/ep01-clt-cover.png
@@ -83,7 +83,6 @@ theory = white) live in `src/theme/theme.ts` — keep them consistent across epi
 ## Audio & licensing
 * Music and sound effects: generated procedurally by `scripts/make-audio.ts` — original, no samples.
 * Fonts: Inter, Space Grotesk, JetBrains Mono — SIL Open Font License.
-* Scratch voiceover: Piper `libritts_r` voice (LibriTTS-R dataset, CC BY 4.0; the model was
-  fine-tuned from Piper's `lessac` voice, whose dataset terms are more restrictive).
-  **For commercial publication, replace it with a human recording or a commercially
-  licensed TTS voice.**
+* Voiceover: Kokoro-82M, voice `af_heart` (Apache-2.0 model, commercial use allowed), run through
+  `kokoro-onnx` (`pip install kokoro-onnx`; model files: kokoro-v1.0.onnx + voices-v1.0.bin from the
+  kokoro-onnx GitHub releases). A human recording can replace it at any time.

@@ -1,6 +1,7 @@
 """Synthesise the narration with Piper TTS and lay each line at its start time.
 
-Usage: python3 scripts/make_voiceover.py <episode> /path/to/en_US-libritts_r-medium.onnx
+Usage: python3 scripts/make_voiceover.py <episode> <model>
+  model = folder with kokoro-v1.0.onnx + voices-v1.0.bin (engine "kokoro"), or a Piper .onnx (engine "piper")
   e.g. python3 scripts/make_voiceover.py ep01-clt ~/piper/en_US-libritts_r-medium.onnx
 Reads src/video/episodes/<episode>/narration.json (lines anchored to scenes),
 writes public/audio/<episode>-voice.wav (48 kHz mono) and the measured line
@@ -19,11 +20,23 @@ out = np.zeros(int(SR * TOTAL))
 timing = []
 tmp = tempfile.mkdtemp()
 
+ENGINE = cfg['voice']['engine']
+if ENGINE == 'kokoro':
+    # Kokoro-82M (Apache-2.0) via kokoro-onnx; `model` is the folder holding
+    # kokoro-v1.0.onnx and voices-v1.0.bin.
+    from kokoro_onnx import Kokoro
+    kok = Kokoro(os.path.join(model, 'kokoro-v1.0.onnx'), os.path.join(model, 'voices-v1.0.bin'))
+
 def synth(text, ls):
     raw, res = os.path.join(tmp, 'r.wav'), os.path.join(tmp, 'o.wav')
-    subprocess.run(['python3', '-m', 'piper', '-m', model, '-s', str(cfg['voice']['speaker']),
-                    '--length-scale', str(ls), '--sentence-silence', '0.18', '-f', raw],
-                   input=text.encode(), check=True, capture_output=True)
+    if ENGINE == 'kokoro':
+        a, sr = kok.create(text, voice=cfg['voice']['voice'], speed=round(1 / ls, 3), lang='en-us')
+        w = wave.open(raw, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
+    else:
+        subprocess.run(['python3', '-m', 'piper', '-m', model, '-s', str(cfg['voice']['speaker']),
+                        '--length-scale', str(ls), '--sentence-silence', '0.18', '-f', raw],
+                       input=text.encode(), check=True, capture_output=True)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-ar', str(SR), '-ac', '1', res], check=True)
     w = wave.open(res)
     x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768

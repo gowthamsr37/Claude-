@@ -29,7 +29,7 @@ Every episode reuses the same template, so the series looks and sounds like one 
 5. **Register** the composition and cover in `src/video/Root.tsx`.
 6. **Build:**
    ```bash
-   python3 scripts/make_voiceover.py epNN-topic <voice-model.onnx>   # or record a human take
+   python3 scripts/make_voiceover.py epNN-topic <kokoro-dir>   # af_heart voice, or record a human take
    npx tsx scripts/make-audio.ts epNN-topic
    npx remotion render src/video/index.ts EpNN-Topic out/epNN-topic.mp4 --audio-codec=aac
    npx remotion still src/video/index.ts EpNN-Cover out/epNN-topic-cover.png

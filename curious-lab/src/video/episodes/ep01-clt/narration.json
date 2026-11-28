@@ -1,219 +1,219 @@
 {
   "voice": {
-    "engine": "piper",
-    "model": "en_US-libritts_r-medium",
-    "speaker": 109,
-    "length_scale": 1.05
+    "engine": "kokoro",
+    "model": "kokoro-v1.0",
+    "voice": "af_heart",
+    "length_scale": 1.0
   },
   "lines": [
     {
       "scene": "hook",
       "at": 0.2,
-      "slot": 6.0,
+      "slot": 7.0,
       "text": "Every stats class makes you memorize this. Today... we're going to watch it happen."
     },
     {
       "scene": "brand",
       "at": 0.3,
-      "slot": 6.0,
+      "slot": 7.0,
       "text": "Welcome to Curious Lab."
     },
     {
       "scene": "definition",
       "at": 0.3,
-      "slot": 4.15,
+      "slot": 5.5,
       "text": "Here's the textbook version. Take random samples, of size n, from any population."
     },
     {
       "scene": "definition",
-      "at": 4.6,
-      "slot": 1.75,
+      "at": 5.9,
+      "slot": 1.7,
       "text": "Work out the mean of each sample."
     },
     {
       "scene": "definition",
-      "at": 6.5,
-      "slot": 3.55,
+      "at": 7.7,
+      "slot": 4.2,
       "text": "And as n grows, those means start to form a normal distribution..."
     },
     {
       "scene": "definition",
-      "at": 10.2,
-      "slot": 6.0,
+      "at": 12.0,
+      "slot": 7.0,
       "text": "centered on the true mean, with a spread of sigma over root n."
     },
     {
       "scene": "chapter1",
       "at": 0.2,
-      "slot": 6.0,
+      "slot": 7.0,
       "text": "Sounds like a magic spell? Let's cast it."
     },
     {
       "scene": "population",
       "at": 0.2,
-      "slot": 3.15,
+      "slot": 3.4,
       "text": "Picture a coffee shop. Most customers wait a minute or two..."
     },
     {
       "scene": "population",
-      "at": 3.5,
-      "slot": 4.45,
+      "at": 3.7,
+      "slot": 4.9,
       "text": "but every so often, someone orders six custom lattes... and the wait explodes."
     },
     {
       "scene": "population",
-      "at": 8.1,
-      "slot": 6.0,
+      "at": 8.7,
+      "slot": 7.0,
       "text": "That's our population. Lopsided. Nothing like a bell."
     },
     {
       "scene": "sample",
       "at": 0.4,
-      "slot": 2.85,
+      "slot": 2.9,
       "text": "Now, grab five customers at random."
     },
     {
       "scene": "sample",
       "at": 3.4,
-      "slot": 6.0,
+      "slot": 7.0,
       "text": "Add up their waits, divide by five. One average... one single dot."
     },
     {
       "scene": "repeat",
       "at": 0.3,
-      "slot": 3.55,
+      "slot": 3.6,
       "text": "Do it again. And again. Five thousand random groups..."
     },
     {
       "scene": "repeat",
       "at": 4.0,
-      "slot": 6.0,
+      "slot": 7.0,
       "text": "and something strange happens. The averages refuse to be extreme. They huddle in the middle."
     },
     {
       "scene": "slider",
       "at": 0.2,
-      "slot": 2.65,
+      "slot": 3.0,
       "text": "Now for the fun part. How many customers in each group?"
     },
     {
       "scene": "slider",
-      "at": 3.0,
-      "slot": 2.45,
+      "at": 3.3,
+      "slot": 2.2,
       "text": "One... that's just the raw chaos again."
     },
     {
       "scene": "slider",
       "at": 5.6,
-      "slot": 3.05,
+      "slot": 3.1,
       "text": "Five... the long tail starts to fade."
     },
     {
       "scene": "slider",
       "at": 8.8,
-      "slot": 3.05,
+      "slot": 3.1,
       "text": "Ten... it's balancing out."
     },
     {
       "scene": "slider",
       "at": 12.0,
-      "slot": 3.05,
+      "slot": 3.1,
       "text": "Thirty... there it is. A bell."
     },
     {
       "scene": "slider",
       "at": 15.2,
-      "slot": 6.0,
+      "slot": 7.0,
       "text": "A hundred. Sharp, narrow, and sure of itself."
     },
     {
       "scene": "chapter2",
       "at": 0.1,
-      "slot": 6.0,
+      "slot": 7.0,
       "text": "But was that just coffee shop magic?"
     },
     {
       "scene": "montage",
       "at": 0.7,
-      "slot": 3.85,
+      "slot": 3.9,
       "text": "A flat, boring, uniform population... bell."
     },
     {
       "scene": "montage",
       "at": 4.7,
-      "slot": 3.85,
+      "slot": 3.9,
       "text": "Two completely separate crowds... bell."
     },
     {
       "scene": "montage",
       "at": 8.7,
-      "slot": 3.95,
+      "slot": 4.0,
       "text": "Coin flips. Just zeros and ones... still a bell."
     },
     {
       "scene": "montage",
       "at": 12.8,
-      "slot": 6.0,
+      "slot": 7.0,
       "text": "But here's the fine print. When data is wildly lopsided, you need bigger groups. Thirty is a habit, not a law."
     },
     {
       "scene": "recap",
       "at": 0.3,
-      "slot": 1.35,
+      "slot": 1.5,
       "text": "So what actually happened?"
     },
     {
       "scene": "recap",
-      "at": 1.8,
-      "slot": 2.75,
+      "at": 1.9,
+      "slot": 3.2,
       "text": "The coffee shop never changed. Not one customer."
     },
     {
       "scene": "recap",
-      "at": 4.7,
-      "slot": 2.25,
+      "at": 5.2,
+      "slot": 2.6,
       "text": "We changed what we looked at: the averages."
     },
     {
       "scene": "recap",
-      "at": 7.1,
-      "slot": 3.35,
+      "at": 7.9,
+      "slot": 4.9,
       "text": "And averages always drift toward a bell, getting tighter like sigma over root n."
     },
     {
       "scene": "recap",
-      "at": 10.6,
-      "slot": 6.0,
+      "at": 12.9,
+      "slot": 7.0,
       "text": "That's the Central Limit Theorem. And it's why bell curves show up everywhere."
     },
     {
       "scene": "cta",
       "at": 0.3,
-      "slot": 2.45,
+      "slot": 2.7,
       "text": "And here's the best part. You don't have to trust me."
     },
     {
       "scene": "cta",
-      "at": 2.9,
-      "slot": 5.15,
+      "at": 3.1,
+      "slot": 5.9,
       "text": "Open the lab, pick any population, drag that slider... and watch the bell appear, with your own eyes."
     },
     {
       "scene": "cta",
-      "at": 8.2,
-      "slot": 6.0,
+      "at": 9.1,
+      "slot": 7.0,
       "text": "Curious Lab. The link is in my bio."
     },
     {
       "scene": "outro",
       "at": 0.2,
-      "slot": 2.65,
+      "slot": 2.7,
       "text": "The data never changed. What we measured did."
     },
     {
       "scene": "outro",
       "at": 3.0,
-      "slot": 6.0,
+      "slot": 7.0,
       "text": "Follow for the next experiment. And remember: don't memorize... experiment."
     }
   ]
