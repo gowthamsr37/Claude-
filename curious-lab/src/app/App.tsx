@@ -102,9 +102,9 @@ export function App() {
       </header>
 
       <section className="hero">
-        <p className="kicker">{brand.motto}</p>
+        <p className="kicker">Curious Lab · Experiment 01 · {brand.motto}</p>
         <h1>The Central Limit Theorem</h1>
-        <p className="lede">Draw samples from a population that looks nothing like a bell curve. Average each one. Watch what the <em>averages</em> do.</p>
+        <p className="lede">Welcome to the lab. Draw samples from a population that looks nothing like a bell curve. Average each one. Watch what the <em>averages</em> do.</p>
       </section>
 
       <main className="workspace">

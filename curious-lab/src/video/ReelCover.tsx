@@ -19,7 +19,7 @@ export const ReelCover: React.FC = () => {
     <AbsoluteFill>
       <Backdrop glow={1.5} />
       <div style={{ position: 'absolute', top: 330, left: 0, right: 0, textAlign: 'center' }}>
-        <div style={{ fontFamily: fonts.mono, fontSize: 34, color: theme.cyan, letterSpacing: '0.16em' }}>STATISTICS PLAYGROUND · EP 01</div>
+        <div style={{ fontFamily: fonts.mono, fontSize: 34, color: theme.cyan, letterSpacing: '0.16em' }}>CURIOUS LAB · EP 01</div>
         <div style={{ fontFamily: fonts.display, fontWeight: 700, fontSize: 132, lineHeight: 0.98, color: theme.text, marginTop: 30, letterSpacing: '-0.02em' }}>
           WHERE DOES<br />THE <span style={{ color: theme.gold }}>BELL CURVE</span><br />COME FROM?
         </div>

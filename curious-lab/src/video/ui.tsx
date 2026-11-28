@@ -57,6 +57,6 @@ export const fade = (f: number, a: number, b: number, len = 18) =>
 export const BrandBug: React.FC = () => (
   <div style={{ position: 'absolute', left: 60, top: 70, display: 'flex', alignItems: 'center', gap: 16, fontFamily: fonts.body, color: theme.text2, fontSize: 28 }}>
     <svg viewBox="0 0 32 32" width={44} height={44}><circle cx="16" cy="16" r="15" fill="none" stroke={theme.cyan} strokeWidth="2" /><path d="M6 22 C 11 22, 12 9, 16 9 S 21 22, 26 22" fill="none" stroke={theme.gold} strokeWidth="2.4" strokeLinecap="round" /></svg>
-    <span><b style={{ color: theme.text, fontFamily: fonts.display }}>Statistics Playground</b> · Ep 01</span>
+    <span><b style={{ color: theme.text, fontFamily: fonts.display }}>Curious Lab</b> · Ep 01</span>
   </div>
 );

@@ -1,12 +1,12 @@
-# Statistics Playground · Episode 01 — The Central Limit Theorem
+# Curious Lab · Episode 01 — The Central Limit Theorem
 
 *Curious Data Scientist · @curious_datascientist · Don't memorize. Experiment.*
 
-An interactive simulator of the Central Limit Theorem, plus a 40-second vertical reel
+An interactive simulator of the Central Limit Theorem, plus a 56-second vertical reel
 rendered from **the same simulation code and the same visual components**.
 
 ```
-statistics-playground/
+curious-lab/
 ├─ src/engine/        statistics core (no React): seeded RNG, distributions, experiment, histograms, stats + tests
 ├─ src/viz/           pure SVG components: PopulationChart, SamplingHistogram, SamplingLab (signature 3-stage animation)
 ├─ src/theme/         brand tokens shared by app and video
@@ -21,7 +21,7 @@ statistics-playground/
 ## Run the app
 
 ```bash
-cd statistics-playground
+cd curious-lab
 npm install
 npm run dev        # http://localhost:5173
 npm test           # engine correctness tests (moments, normalisation, σ/√n, reproducibility)
@@ -42,7 +42,7 @@ pre-installed browser set `REMOTION_CHROME=/path/to/chrome-headless-shell`.
 **Voiceover.** `python3 scripts/make_voiceover.py en_US-libritts_r-medium.onnx` builds a
 scratch narration with [Piper](https://github.com/rhasspy/piper) (`pip install piper-tts`;
 the voice model is in `rhasspy/piper-voices` on Hugging Face). To use a human recording,
-drop a 48 kHz/16-bit 40 s `public/voiceover.wav` in place (see `docs/narration-script.md`),
+drop a 48 kHz/16-bit 56 s `public/voiceover.wav` in place (see `docs/narration-script.md`),
 then `npm run audio && npm run render`. Music is ducked automatically under the voice.
 
 ## How the statistics are kept honest

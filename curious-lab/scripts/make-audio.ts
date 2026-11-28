@@ -9,10 +9,12 @@
  * mixed in and the music is ducked under it.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { FPS, S, expN, landingEvents, pickEvents, sliderSnapFrames } from '../src/video/timeline';
+import { DURATION, FPS, S, SAMPLE_JOURNEY, expN, landingEvents, pickEvents, sliderSnapFrames } from '../src/video/timeline';
 
 const SR = 48000;
-const DUR = 40;
+const DUR = DURATION / FPS;
+const sec = (f: number) => f / FPS;
+const OUT = sec(S.outro[0]);
 const N = SR * DUR;
 const L = new Float32Array(N);
 const R = new Float32Array(N);
@@ -38,12 +40,14 @@ const roots = [45, 41, 48, 43];
 
 function intensity(t: number) {
   // 0..1 energy curve following the story
-  if (t < 4) return 0.35;
-  if (t < 10) return 0.45;
-  if (t < 17) return 0.45 + 0.4 * ((t - 10) / 7);
-  if (t < 27) return 0.75;
-  if (t < 34) return 0.9;
-  return 0.6 * Math.max(0, 1 - (t - 37) / 3) + 0.25;
+  const [h, sm, rp, sl, rv] = [S.hook[0], S.sample[0], S.repeat[0], S.slider[0], S.reveal[0]].map(sec);
+  if (t < h) return 0.3;
+  if (t < sm) return 0.38;
+  if (t < rp) return 0.45;
+  if (t < sl) return 0.45 + 0.35 * ((t - rp) / (sl - rp));
+  if (t < rv) return 0.75;
+  if (t < OUT) return 0.9;
+  return 0.6 * Math.max(0, 1 - (t - (DUR - 3)) / 3) + 0.25;
 }
 
 // Pad: detuned saws through a one-pole low-pass, slow crossfades between chords
@@ -54,7 +58,7 @@ function intensity(t: number) {
     const t = i / SR;
     const ci = Math.floor(t / bar) % 4;
     const local = (t % bar) / bar;
-    const chord = t >= 34 ? [48, 55, 60, 64, 67] : chords[ci];
+    const chord = t >= OUT ? [48, 55, 60, 64, 67] : chords[ci];
     let sL = 0, sR = 0;
     chord.forEach((m, k) => {
       for (let d = 0; d < 2; d++) {
@@ -88,11 +92,11 @@ function intensity(t: number) {
   }
   for (let s = 0; s * beat / 2 < DUR; s++) {
     const t0 = (s * beat) / 2;
-    if (t0 < 10 || (t0 > 33.6 && t0 < 34.4)) continue;
+    if (t0 < sec(S.repeat[0]) || (t0 > OUT - 0.4 && t0 < OUT + 0.4)) continue;
     const ci = Math.floor(t0 / bar) % 4;
-    const notes = t0 >= 34 ? [60, 64, 67, 72] : chords[ci];
+    const notes = t0 >= OUT ? [60, 64, 67, 72] : chords[ci];
     const m = notes[[0, 2, 1, 3, 2, 1, 3, 2][s % 8]] + 12;
-    const amp = 0.045 * intensity(t0) * (t0 > 34 ? 0.6 : 1);
+    const amp = 0.045 * intensity(t0) * (t0 > OUT ? 0.6 : 1);
     const pan = s % 2 ? 0.35 : -0.35;
     for (let j = 0; j < SR * 0.35; j++) {
       const t = j / SR;
@@ -148,7 +152,10 @@ function whoosh(t0: number, len: number, amp: number, rising = true) {
 // Observations being picked (scene 2)
 pickEvents().forEach((f, k) => blip(f / FPS, 1300 + k * 90, 900 + k * 60, 0.12, 0.16, -0.4 + k * 0.2));
 // Mean computed (scene 2)
-blip((276 + 0.5 * 294) / FPS, 660, 990, 0.25, 0.14);
+blip(sec(SAMPLE_JOURNEY[0] + 0.5 * (SAMPLE_JOURNEY[1] - SAMPLE_JOURNEY[0])), 660, 990, 0.25, 0.14);
+// Lab intro: logo shimmer
+bell(0.15, midi(69), 0.07);
+bell(0.25, midi(76), 0.05);
 
 // Sample means landing — one click per landing while sparse, a soft "rain" when dense.
 const e5 = expN(5), e30 = expN(30);
@@ -173,8 +180,8 @@ for (const ev of landingEvents()) {
 }
 
 // Acceleration riser in scene 3, a gentle one in the hook
-whoosh((S.repeat[0] + 110) / FPS, 4.3, 0.22);
-whoosh(0.4, 3.0, 0.08);
+whoosh(sec(S.repeat[0] + 160), 4.5, 0.22);
+whoosh(sec(S.hook[0]) + 0.6, 3.2, 0.08);
 // Slider: tick on each snap + swoosh as the distribution re-forms
 sliderSnapFrames.forEach((f, k) => {
   click(f / FPS, 2600, 0.45);

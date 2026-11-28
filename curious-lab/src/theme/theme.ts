@@ -27,6 +27,6 @@ export const theme = {
 export const brand = {
   name: 'Curious Data Scientist',
   handle: '@curious_datascientist',
-  product: 'Statistics Playground',
+  product: 'Curious Lab',
   motto: "Don't memorize. Experiment.",
 };

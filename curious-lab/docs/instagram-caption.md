@@ -1,6 +1,6 @@
 # Instagram caption — Episode 01
 
-This population is wildly skewed. So why does a perfect bell curve appear? 🔔
+Welcome to Curious Lab 🧪 This population is wildly skewed. So why does a perfect bell curve appear? 🔔
 
 We didn't change the data. We changed what we measured: instead of single values, we looked at the **average of each sample**, then repeated the experiment 5,000 times.
 
@@ -13,11 +13,11 @@ That's the Central Limit Theorem:
 
 Every number in this video comes from a real seeded simulation. Nothing is faked or hand-drawn.
 
-Statistics Playground · Episode 01
+Curious Lab · Episode 01
 Don't memorize. Experiment. 🧪
 
 💬 What should we experiment with next — p-values, confidence intervals, or overfitting?
 
 .
 .
-#statistics #datascience #centrallimittheorem #machinelearning #probability #statisticsstudent #datascientist #learnstatistics #math #mathematics #dataanalytics #datavisualization #stem #engineering #python #ai #studytips #education #curiousdatascientist #statisticsplayground
+#statistics #datascience #centrallimittheorem #machinelearning #probability #statisticsstudent #datascientist #learnstatistics #math #mathematics #dataanalytics #datavisualization #stem #engineering #python #ai #studytips #education #curiousdatascientist #curiouslab

@@ -10,7 +10,7 @@ import numpy as np
 
 model = sys.argv[1]
 cfg = json.load(open('scripts/narration.json'))
-SR, TOTAL = 48000, 40.0
+SR, TOTAL = 48000, 56.0
 out = np.zeros(int(SR * TOTAL))
 timing = []
 tmp = tempfile.mkdtemp()

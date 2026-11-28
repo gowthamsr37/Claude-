@@ -21,18 +21,48 @@ const Lab: React.FC<React.ComponentProps<typeof SamplingLab> & { opacity?: numbe
   </div>
 );
 
+/* ---------------- Scene 0 — welcome to the lab ---------------- */
+const Intro: React.FC = () => {
+  const f = useCurrentFrame();
+  const pe = expN(1);
+  const dom = pe.dist.range(pe.params);
+  const logo = easeOut(clamp((f - 4) / 26));
+  const reveal = easeInOut(clamp((f - 110) / 90));
+  const rect = { x: 110, y: 60, w: 860, h: 360 };
+  return (
+    <AbsoluteFill style={{ opacity: fade(f, -30, S.intro[1] + 8, 16) }}>
+      <div style={{ position: 'absolute', top: 300, left: 0, right: 0, textAlign: 'center', opacity: logo, transform: `scale(${0.9 + 0.1 * logo})` }}>
+        <svg viewBox="0 0 32 32" width={130} height={130}><circle cx="16" cy="16" r="15" fill="none" stroke={theme.cyan} strokeWidth="1.4" /><path d="M6 22 C 11 22, 12 9, 16 9 S 21 22, 26 22" fill="none" stroke={theme.gold} strokeWidth="1.8" strokeLinecap="round" strokeDasharray="40" strokeDashoffset={40 * (1 - logo)} /></svg>
+        <div style={{ fontFamily: fonts.mono, fontSize: 32, color: theme.text2, letterSpacing: '0.2em', marginTop: 30 }}>WELCOME TO</div>
+        <div style={{ fontFamily: fonts.display, fontWeight: 700, fontSize: 150, lineHeight: 1, color: theme.text, letterSpacing: '-0.02em', marginTop: 10 }}>CURIOUS <span style={{ color: theme.cyan }}>LAB</span></div>
+      </div>
+      <Headline text="TODAY'S EXPERIMENT:" from={60} to={S.intro[1]} y={830} size={44} weight={500} color={theme.text2} />
+      <Headline text="WHERE DOES THE BELL CURVE COME FROM?" from={78} to={S.intro[1]} y={900} size={76} accent={['BELL', 'CURVE']} />
+      <svg width={WIDTH} height={520} style={{ position: 'absolute', top: 1110, left: 0 }}>
+        <defs><clipPath id="introclip"><rect x={0} y={0} width={rect.x + rect.w * reveal + 40} height={520} /></clipPath></defs>
+        <g clipPath="url(#introclip)" opacity={reveal > 0 ? 1 : 0}>
+          <PopulationChart dist={pe.dist} params={pe.params} rect={rect} domain={dom} fs={1.6} time={f / 60} particles={180} />
+        </g>
+      </svg>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1600, display: 'flex', justifyContent: 'center', opacity: clamp((f - 170) / 20) }}>
+        <Chip color={theme.gold}>EXPERIMENT 01 · REAL SIMULATION</Chip>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 /* ---------------- Scene 1 — the hook ---------------- */
 const Hook: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useCurrentFrame() + S.hook[0];
   const e = expN(30);
   const c = hookClock(f);
   return (
-    <AbsoluteFill style={{ opacity: fade(f, -30, S.hook[1], 16) }}>
+    <AbsoluteFill style={{ opacity: fade(f, S.hook[0], S.hook[1] + 8, 16) }}>
       <Lab exp={e} progress={c.progress} flight={c.flight} width={WIDTH} height={LAB.height} layout="tall" showNormal={false} standardized={false}
         fs={LAB.fs} time={f / 60} showSamplePanel={false} hideCounter yMaxOverride={yMaxOf(e)} />
-      <Headline text="THIS IS NOT A NORMAL DISTRIBUTION." from={8} to={112} y={190} size={80} accent={['NOT']} />
-      <Headline text="SO WHERE DID THE BELL CURVE COME FROM?" from={122} to={250} y={190} size={80} accent={['BELL', 'CURVE']} />
-      <div style={{ position: 'absolute', left: 60, top: 1600, opacity: fade(f, 20, 260) }}>
+      <Headline text="THIS IS NOT A NORMAL DISTRIBUTION." from={S.hook[0] + 8} to={S.hook[0] + 140} y={190} size={80} accent={['NOT']} />
+      <Headline text="SO WHERE DID THE BELL CURVE COME FROM?" from={S.hook[0] + 150} to={S.hook[1]} y={190} size={80} accent={['BELL', 'CURVE']} />
+      <div style={{ position: 'absolute', left: 60, top: 1600, opacity: fade(f, S.hook[0] + 20, S.hook[1] + 10) }}>
         <Chip color={theme.text2}>Top: population · Bottom: averages of samples</Chip>
       </div>
     </AbsoluteFill>
@@ -51,8 +81,8 @@ const OneSample: React.FC = () => {
     <AbsoluteFill style={{ opacity: fade(f, S.sample[0], S.sample[1] + 8, 16) }}>
       <Lab exp={e} progress={c.progress} flight={1} width={WIDTH} height={LAB.height} layout="tall" showNormal={false} standardized={false}
         fs={LAB.fs} time={f / 60} detailFlightLimit={3} yMaxOverride={yMaxOf(e)} />
-      <Headline text="TAKE A SAMPLE." from={S.sample[0] + 10} to={SAMPLE_JOURNEY[0] + 150} y={210} size={84} accent={['SAMPLE']} />
-      <Headline text="CALCULATE ITS MEAN." from={SAMPLE_JOURNEY[0] + 160} to={S.sample[1]} y={210} size={84} accent={['MEAN']} />
+      <Headline text="TAKE A SAMPLE." from={S.sample[0] + 10} to={SAMPLE_JOURNEY[0] + 165} y={210} size={84} accent={['SAMPLE']} />
+      <Headline text="CALCULATE ITS MEAN." from={SAMPLE_JOURNEY[0] + 175} to={S.sample[1]} y={210} size={84} accent={['MEAN']} />
       <div style={{ position: 'absolute', left: 50, right: 50, top: 1590, display: 'flex', justifyContent: 'center', opacity: showSum }}>
         <div style={{ fontFamily: fonts.mono, fontSize: 34, color: theme.text, background: 'rgba(13,33,59,0.9)', border: `2px solid ${theme.gridStrong}`, borderRadius: 20, padding: '16px 26px', whiteSpace: 'nowrap' }}>
           (<span style={{ color: theme.gold }}>{values.map((v) => v.toFixed(2)).join(' + ')}</span>) / 5 = <span style={{ color: theme.cyan, fontWeight: 600 }}>{e.means[0].toFixed(3)}</span>
@@ -72,7 +102,7 @@ const Repeat: React.FC = () => {
     <AbsoluteFill style={{ opacity: fade(f, S.repeat[0] - 8, S.repeat[1] + 6, 14) }}>
       <Lab exp={e} progress={c.progress} flight={c.flight} width={WIDTH} height={LAB.height} layout="tall" showNormal={false} standardized={false}
         fs={LAB.fs} time={f / 60} detailFlightLimit={2.2} yMaxOverride={yMaxOf(e)} hideCounter />
-      <Headline text="REPEAT 5,000 TIMES." from={S.repeat[0] + 70} to={S.repeat[1]} y={210} size={92} accent={['5,000']} />
+      <Headline text="REPEAT 5,000 TIMES." from={S.repeat[0] + 40} to={S.repeat[1]} y={210} size={92} accent={['5,000']} />
       <div style={{ position: 'absolute', left: 0, right: 0, top: 1588, display: 'flex', justifyContent: 'center' }}>
         <Chip color={theme.cyan} style={{ fontSize: 38 }}>
           <span style={{ color: theme.text, minWidth: 140, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{count.toLocaleString('en-US')}</span> sample means · n = 5
@@ -171,7 +201,7 @@ const Reveal: React.FC = () => {
           SE = σ / √n
         </div>
       </div>
-      <Headline text="The population never changed." from={S.reveal[0] + 170} to={S.reveal[1]} y={1420} size={60} weight={500} color={theme.text} accent={['never']} />
+      <Headline text="The population never changed." from={S.reveal[0] + 200} to={S.reveal[1]} y={1420} size={60} weight={500} color={theme.text} accent={['never']} />
     </AbsoluteFill>
   );
 };
@@ -188,9 +218,9 @@ const Outro: React.FC = () => {
       <div style={{ position: 'absolute', left: 0, right: 0, top: 640, textAlign: 'center', opacity: b, transform: `translateY(${(1 - b) * 30}px)` }}>
         <svg viewBox="0 0 32 32" width={150} height={150}><circle cx="16" cy="16" r="15" fill="none" stroke={theme.cyan} strokeWidth="1.4" /><path d="M6 22 C 11 22, 12 9, 16 9 S 21 22, 26 22" fill="none" stroke={theme.gold} strokeWidth="1.8" strokeLinecap="round" /></svg>
         <div style={{ fontFamily: fonts.display, fontWeight: 700, fontSize: 82, color: theme.text, letterSpacing: '0.04em', marginTop: 40 }}>CURIOUS DATA SCIENTIST</div>
-        <div style={{ fontFamily: fonts.mono, fontSize: 36, color: theme.cyan, letterSpacing: '0.14em', marginTop: 26 }}>STATISTICS PLAYGROUND · EPISODE 01</div>
+        <div style={{ fontFamily: fonts.mono, fontSize: 36, color: theme.cyan, letterSpacing: '0.14em', marginTop: 26 }}>CURIOUS LAB · EPISODE 01</div>
         <div style={{ fontFamily: fonts.display, fontWeight: 500, fontSize: 52, color: theme.gold, marginTop: 90 }}>DON'T MEMORIZE. EXPERIMENT.</div>
-        <div style={{ fontFamily: fonts.body, fontSize: 32, color: theme.text2, marginTop: 30 }}>{brand.handle}</div>
+        <div style={{ fontFamily: fonts.body, fontSize: 32, color: theme.text2, marginTop: 30 }}>{brand.handle} · try the experiment yourself</div>
       </div>
     </AbsoluteFill>
   );
@@ -201,7 +231,8 @@ export const CLTReel: React.FC<{ withAudio?: boolean }> = ({ withAudio = true })
   return (
     <AbsoluteFill style={{ background: theme.bg, width: WIDTH, height: HEIGHT }}>
       <Backdrop glow={f > S.reveal[0] ? 1.4 : 1} />
-      {f < S.outro[0] && <BrandBug />}
+      {f >= S.hook[0] && f < S.outro[0] && <BrandBug />}
+      <Sequence from={S.intro[0]} durationInFrames={S.intro[1] - S.intro[0] + 10}><SceneStart.Provider value={S.intro[0]}><Intro /></SceneStart.Provider></Sequence>
       <Sequence from={S.hook[0]} durationInFrames={S.hook[1] - S.hook[0] + 10}><SceneStart.Provider value={S.hook[0]}><Hook /></SceneStart.Provider></Sequence>
       <Sequence from={S.sample[0]} durationInFrames={S.sample[1] - S.sample[0] + 10}><SceneStart.Provider value={S.sample[0]}><OneSample /></SceneStart.Provider></Sequence>
       <Sequence from={S.repeat[0]} durationInFrames={S.repeat[1] - S.repeat[0] + 10}><SceneStart.Provider value={S.repeat[0]}><Repeat /></SceneStart.Provider></Sequence>
