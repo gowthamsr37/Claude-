@@ -1,4 +1,18 @@
-# Curious Lab · Episode 01 — The Central Limit Theorem
+# Curious Lab
+
+Interactive statistics and probability experiments. The home page lists every experiment; each opens at its own address (`#clt`, `#monty-hall`, `#roulette`).
+
+| # | Experiment | What you can do |
+|---|---|---|
+| 01 | Central Limit Theorem | Sample from five populations, change n, watch the sampling distribution form |
+| 02 | Monty Hall Problem | Play the game; simulate up to 10,000 games with 3–10 doors, stay vs switch |
+| 03 | Roulette Table | Bet on a European wheel with play credits; simulate up to 50 players × 10,000 spins against the house edge |
+
+Add an experiment: put its engine in `src/engine/` (with tests), its page in `src/app/experiments/<id>/`, and one entry in `src/app/registry.tsx`.
+
+---
+
+## Episode 01 — The Central Limit Theorem
 
 *Curious Data Scientist · @curious_datascientist · Don't memorize. Experiment.*
 
@@ -11,7 +25,7 @@ curious-lab/
 ├─ src/engine/                 statistics core (no React): seeded RNG, distributions, experiments, histograms + tests
 ├─ src/viz/                    pure SVG components shared by app and video (PopulationChart, SamplingHistogram, SamplingLab)
 ├─ src/theme/                  brand tokens
-├─ src/app/                    the interactive web app
+├─ src/app/                    the web app: Shell (home + routing), registry.tsx, experiments/<id>/ pages
 ├─ src/video/template/         series template: timeline, captions, brand intro, definition, chapter, recap, tool CTA, outro, cover
 ├─ src/video/episodes/ep01-clt/ Episode 01: timeline, scenes, narration.json, audio cues, app demo, cover
 ├─ scripts/                    make_voiceover.py (Piper TTS), make-audio.ts (procedural soundtrack), scene-times.ts

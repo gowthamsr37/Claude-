@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import type { DistributionId, HistogramResult, Params } from '../engine';
-import { DISTRIBUTIONS, defaultParams, histogram, lerpHistogram, liveMetrics, makeBinning, runExperiment } from '../engine';
-import { SamplingLab } from '../viz/SamplingLab';
-import { brand } from '../theme/theme';
+import type { DistributionId, HistogramResult, Params } from '../../../engine';
+import { DISTRIBUTIONS, defaultParams, histogram, lerpHistogram, liveMetrics, makeBinning, runExperiment } from '../../../engine';
+import { SamplingLab } from '../../../viz/SamplingLab';
+import { brand } from '../../../theme/theme';
 import { Controls } from './Controls';
 import { Metrics } from './Metrics';
 import { Explainer } from './Explainer';
@@ -23,7 +23,7 @@ function useWidth<T extends HTMLElement>() {
   return [ref, w] as const;
 }
 
-export function App() {
+export function CLTPage() {
   const [distId, setDistId] = useState<DistributionId>(DEFAULTS.dist);
   const [paramsById, setParamsById] = useState<Record<string, Params>>(() =>
     Object.fromEntries(Object.values(DISTRIBUTIONS).map((d) => [d.id, defaultParams(d)])));
@@ -87,19 +87,7 @@ export function App() {
   };
 
   return (
-    <div className="page">
-      <header className="top">
-        <div className="brand">
-          <span className="logo" aria-hidden>
-            <svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="15" fill="none" stroke="#38BDF8" strokeWidth="2" /><path d="M6 22 C 11 22, 12 9, 16 9 S 21 22, 26 22" fill="none" stroke="#FBBF24" strokeWidth="2.4" strokeLinecap="round" /></svg>
-          </span>
-          <div>
-            <strong>{brand.name}</strong>
-            <span>{brand.product}</span>
-          </div>
-        </div>
-        <span className="episode">Episode 01</span>
-      </header>
+    <div className="page-body">
 
       <section className="hero">
         <p className="kicker">Curious Lab · Experiment 01 · {brand.motto}</p>
@@ -132,7 +120,6 @@ export function App() {
       </main>
 
       <Explainer />
-      <footer className="foot">{brand.name} · {brand.handle} · {brand.product} · Episode 01</footer>
     </div>
   );
 }

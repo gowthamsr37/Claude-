@@ -1,7 +1,7 @@
 import React from 'react';
 import { XB } from './XB';
-import type { Experiment, LiveMetrics } from '../engine';
-import { fmt } from '../viz/scales';
+import type { Experiment, LiveMetrics } from '../../../engine';
+import { fmt } from '../../../viz/scales';
 
 function Metric({ label, value, sub, tone }: { label: React.ReactNode; value: string; sub?: string; tone?: 'cyan' | 'gold' | 'blue' }) {
   return (

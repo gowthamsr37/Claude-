@@ -1,6 +1,6 @@
 import React from 'react';
-import type { Distribution, DistributionId, Params } from '../engine';
-import { DISTRIBUTIONS } from '../engine';
+import type { Distribution, DistributionId, Params } from '../../../engine';
+import { DISTRIBUTIONS } from '../../../engine';
 import { SPEEDS } from './speed';
 
 type Props = {
