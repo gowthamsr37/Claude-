@@ -1,0 +1,501 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// ===== How Indian trains change tracks — deterministic animation, render(t) =====
+const W = 1280, H = 720, SC = 1.5;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const F = '"Inter", "DejaVu Sans", sans-serif';
+const C = {
+  bg1: '#0b1426', bg2: '#13233f', ballast: '#3a3a40', steel: '#9aa6b5', steelHi: '#e4ebf3',
+  sleeper: '#7c7a74', amber: '#ffb020', green: '#33d17a', red: '#ff4d4d', yellow: '#ffd23f',
+  text: '#f2f5fa', sub: '#9fb0c8', accent: '#4fc3ff', saffron: '#ff9933', igreen: '#138808'
+};
+const SCENES = [
+  ['Intro', 0], ['The wheel secret', 7], ['Anatomy of a point', 22], ['Throwing the points', 38],
+  ['Interlocking & signals', 54], ['Crossovers', 72], ['Recap', 88]
+];
+const TOTAL = 96;
+
+// ---------- utils ----------
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eout = x => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+// ballast pattern
+const bal = document.createElement('canvas'); bal.width = bal.height = 128;
+{ const b = bal.getContext('2d'), r = rng(7); b.fillStyle = '#3b3b41'; b.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 900; i++) { const g = 50 + r() * 70 | 0; b.fillStyle = `rgb(${g},${g - 2},${g - 4})`;
+    b.beginPath(); b.arc(r() * 128, r() * 128, .8 + r() * 2.2, 0, 7); b.fill(); } }
+const balPat = ctx.createPattern(bal, 'repeat');
+
+// background
+function bg(top = C.bg1, bot = C.bg2) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, top); g.addColorStop(1, bot);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = .06; ctx.strokeStyle = '#8fb4ff'; ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.restore();
+}
+function vignette() {
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .95);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function text(s, x, y, o = {}) {
+  ctx.save(); ctx.globalAlpha *= (o.a ?? 1);
+  ctx.font = `${o.w || 600} ${o.size || 24}px ${F}`; ctx.fillStyle = o.color || C.text;
+  ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'alphabetic';
+  if (o.shadow !== false) { ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 8; }
+  ctx.fillText(s, x + (o.dx || 0), y + (o.dy || 0)); ctx.restore();
+}
+function pill(x, y, w, h, fill, a = 1, r = 10) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); ctx.restore();
+}
+// caption bar at bottom
+function caption(t, a, b, s1, s2) {
+  const k = Math.min(seg(t, a, a + .5), 1 - seg(t, b - .5, b)); if (k <= 0) return;
+  const y = 640 + (1 - eout(k)) * 20;
+  ctx.save(); ctx.globalAlpha = k;
+  ctx.font = `600 25px ${F}`; const w1 = ctx.measureText(s1).width;
+  ctx.font = `500 19px ${F}`; const w2 = s2 ? ctx.measureText(s2).width : 0;
+  const w = Math.max(w1, w2) + 60, hh = s2 ? 74 : 50;
+  pill(W / 2 - w / 2, y - hh / 2, w, hh, 'rgba(8,14,28,.82)', 1, 14);
+  ctx.fillStyle = C.amber; ctx.fillRect(W / 2 - w / 2, y - hh / 2 + 10, 4, hh - 20);
+  text(s1, W / 2, s2 ? y - 6 : y + 9, { align: 'center', size: 25 });
+  if (s2) text(s2, W / 2, y + 24, { align: 'center', size: 19, w: 500, color: C.sub });
+  ctx.restore();
+}
+function heading(t, a, s, sub) {
+  const k = eout(seg(t, a, a + .8));
+  text(s, 60 - (1 - k) * 30, 92, { size: 40, w: 800, a: k });
+  ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = C.amber; ctx.fillRect(60, 104, 70 * k, 4); ctx.restore();
+  if (sub) text(sub, 60, 136, { size: 20, w: 500, color: C.sub, a: seg(t, a + .3, a + 1.1) });
+}
+
+// ---------- paths ----------
+class Path {
+  constructor(pts) { this.p = pts; this.L = [0];
+    for (let i = 1; i < pts.length; i++) this.L.push(this.L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    this.len = this.L[this.L.length - 1]; }
+  at(s) { const p = this.p, L = this.L;
+    if (s <= 0) { const a = Math.atan2(p[1][1] - p[0][1], p[1][0] - p[0][0]); return { x: p[0][0] + Math.cos(a) * s, y: p[0][1] + Math.sin(a) * s, a }; }
+    if (s >= this.len) { const n = p.length - 1, a = Math.atan2(p[n][1] - p[n - 1][1], p[n][0] - p[n - 1][0]), d = s - this.len; return { x: p[n][0] + Math.cos(a) * d, y: p[n][1] + Math.sin(a) * d, a }; }
+    let lo = 0, hi = L.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (L[m] <= s) lo = m; else hi = m; }
+    const k = (s - L[lo]) / (L[hi] - L[lo]), a = Math.atan2(p[hi][1] - p[lo][1], p[hi][0] - p[lo][0]);
+    return { x: lerp(p[lo][0], p[hi][0], k), y: lerp(p[lo][1], p[hi][1], k), a }; }
+  offset(d) { return this.p.map((q, i) => { const j = Math.min(i + 1, this.p.length - 1), h = Math.max(i - 1, 0);
+    const a = Math.atan2(this.p[j][1] - this.p[h][1], this.p[j][0] - this.p[h][0]); return [q[0] - Math.sin(a) * d, q[1] + Math.cos(a) * d]; }); }
+}
+function line(x1, y1, x2, y2, n = 40) { const r = []; for (let i = 0; i <= n; i++) r.push([lerp(x1, x2, i / n), lerp(y1, y2, i / n)]); return r; }
+function railStroke(pts, o = {}) {
+  if (pts.length < 2) return;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const tr = () => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const q of pts) ctx.lineTo(q[0], q[1]); };
+  if (o.hl) { ctx.shadowColor = C.amber; ctx.shadowBlur = 18; }
+  tr(); ctx.strokeStyle = o.hl ? '#a86a00' : '#4c5562'; ctx.lineWidth = (o.w || 5) + 2; ctx.stroke();
+  ctx.shadowBlur = 0;
+  tr(); ctx.strokeStyle = o.hl ? C.amber : (o.color || C.steel); ctx.lineWidth = o.w || 5; ctx.stroke();
+  tr(); ctx.strokeStyle = o.hl ? '#fff3cf' : C.steelHi; ctx.lineWidth = (o.w || 5) * .35; ctx.globalAlpha = .8; ctx.stroke();
+  ctx.restore();
+}
+function bed(path, w) { ctx.save(); ctx.lineCap = 'butt'; ctx.lineJoin = 'round'; ctx.strokeStyle = balPat; ctx.lineWidth = w;
+  ctx.beginPath(); path.p.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
+  ctx.globalAlpha = .35; ctx.strokeStyle = '#000'; ctx.lineWidth = w + 6; ctx.globalCompositeOperation = 'destination-over'; ctx.stroke(); ctx.restore(); }
+function sleepers(path, h, gap = 20) {
+  ctx.save(); ctx.fillStyle = C.sleeper;
+  for (let s = 6; s < path.len; s += gap) { const q = path.at(s); ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.a);
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(-4, -h - 9 + 2, 9, 2 * h + 18);
+    ctx.fillStyle = C.sleeper; ctx.fillRect(-5, -h - 10, 9, 2 * h + 20); ctx.restore(); }
+  ctx.restore();
+}
+function track(path, h, o = {}) { if (!o.noBed) bed(path, 2 * h + 44); sleepers(path, h, o.gap || 20);
+  railStroke(path.offset(-h), o); railStroke(path.offset(h), o); }
+
+// ---------- train ----------
+function drawTrain(path, head, cars, w) {
+  // cars: {len, type}; head = arc position of front of first vehicle
+  let s = head; const out = [];
+  for (const c of cars) { const f = path.at(s - c.len * .18), r = path.at(s - c.len * .82);
+    out.push({ c, x: (f.x + r.x) / 2, y: (f.y + r.y) / 2, a: Math.atan2(f.y - r.y, f.x - r.x) }); s -= c.len + 6; }
+  for (const o of out) { ctx.save(); ctx.translate(o.x + 4, o.y + 6); ctx.rotate(o.a); ctx.fillStyle = 'rgba(0,0,0,.35)';
+    ctx.beginPath(); ctx.roundRect(-o.c.len / 2, -w / 2, o.c.len, w, 6); ctx.fill(); ctx.restore(); }
+  out.forEach((o, i) => {
+    ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.a); const L = o.c.len;
+    if (i < out.length - 1) { ctx.fillStyle = '#222'; ctx.fillRect(-L / 2 - 7, -w * .3, 8, w * .6); }
+    if (o.c.type === 'loco') {
+      const g = ctx.createLinearGradient(0, -w / 2, 0, w / 2); g.addColorStop(0, '#e2483a'); g.addColorStop(.5, '#b8281e'); g.addColorStop(1, '#7d150f');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-L / 2, -w / 2, L, w, [4, 14, 14, 4]); ctx.fill();
+      ctx.fillStyle = '#f3e3c3'; ctx.fillRect(-L / 2, -2, L - 6, 4);
+      ctx.fillStyle = '#5b6470'; ctx.fillRect(-L * .25, -w * .32, L * .4, w * .64);
+      ctx.strokeStyle = '#2b2f36'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-L * .2, -w * .3); ctx.lineTo(-L * .05, w * .3); ctx.moveTo(-L * .05, -w * .3); ctx.lineTo(L * .1, w * .3); ctx.stroke();
+      ctx.fillStyle = '#1d2a3c'; ctx.fillRect(L / 2 - 12, -w * .38, 7, w * .76);
+      ctx.fillStyle = '#fff6c0'; ctx.shadowColor = '#fff2a0'; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(L / 2 - 2, 0, 3, 0, 7); ctx.fill();
+    } else {
+      const g = ctx.createLinearGradient(0, -w / 2, 0, w / 2); g.addColorStop(0, '#3f7fd6'); g.addColorStop(.5, '#2a5fae'); g.addColorStop(1, '#1b3f78');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-L / 2, -w / 2, L, w, 5); ctx.fill();
+      ctx.fillStyle = '#d9e6f7'; ctx.fillRect(-L / 2 + 4, -w * .08, L - 8, w * .16);
+      ctx.fillStyle = 'rgba(255,255,255,.18)'; for (let k = -L / 2 + 12; k < L / 2 - 8; k += 18) ctx.fillRect(k, -w * .38, 6, w * .2);
+    }
+    ctx.restore();
+  });
+}
+
+// ---------- turnout ----------
+function makeTurnout(x0, y0, R, h, xs, xe, bladeL = 150, gap = 9) {
+  const T = { x0, y0, R, h, xs, xe, bladeL, gap, cy: y0 - R };
+  T.thMax = Math.asin(Math.min(.98, (xe - x0) / R));
+  T.frogTh = Math.acos((R - h) / (R + h)); T.frogX = x0 + (R + h) * Math.sin(T.frogTh);
+  const arc = (r, n = 120) => { const a = []; for (let i = 0; i <= n; i++) { const th = T.thMax * i / n; a.push([x0 + r * Math.sin(th), T.cy + r * Math.cos(th)]); } return a; };
+  T.arc = arc;
+  T.straight = new Path(line(xs - 400, y0, xe + 400, y0, 200));
+  const div = line(xs - 400, y0, x0, y0, 80).concat(arc(R).slice(1));
+  const n = div.length - 1, a = Math.atan2(div[n][1] - div[n - 1][1], div[n][0] - div[n - 1][0]);
+  for (let i = 1; i <= 40; i++) div.push([div[n][0] + Math.cos(a) * i * 15, div[n][1] + Math.sin(a) * i * 15]);
+  T.diverge = new Path(div);
+  return T;
+}
+function drawTurnout(T, s, hl = {}) {
+  const { x0, y0, R, h, xs, xe, bladeL, gap, cy } = T;
+  // ballast bed for both routes
+  bed(new Path(line(xs, y0, xe, y0)), 2 * h + 50);
+  bed(new Path(T.arc(R)), 2 * h + 50);
+  // long timbers
+  ctx.save();
+  const yB = x => x < x0 ? y0 - h : cy + Math.sqrt(Math.max(0, (R - h) ** 2 - (x - x0) ** 2));
+  for (let x = xs + 6; x < xe; x += 19) {
+    let top = yB(x) - 11, bot = y0 + h + 11;
+    if (x > T.frogX + 90) { // separate sleepers once routes part
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(x - 3, y0 - h - 9, 9, 2 * h + 20);
+      ctx.fillStyle = C.sleeper; ctx.fillRect(x - 5, y0 - h - 11, 9, 2 * h + 22);
+      continue;
+    }
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(x - 3, top + 2, 9, bot - top);
+    ctx.fillStyle = x > x0 - 10 ? '#8a7f6e' : C.sleeper; ctx.fillRect(x - 5, top, 9, bot - top);
+  }
+  // diverging separate sleepers
+  const dp = new Path(T.arc(R));
+  for (let ss = 6; ss < dp.len; ss += 19) { const q = dp.at(ss); if (q.x < T.frogX + 90) continue;
+    ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.a); ctx.fillStyle = C.sleeper; ctx.fillRect(-5, -h - 11, 9, 2 * h + 22); ctx.restore(); }
+  ctx.restore();
+
+  // A: straight lower stock rail (fixed)
+  railStroke(line(xs, y0 + h, xe, y0 + h), { hl: hl.stock });
+  // B: curved upper stock rail
+  railStroke(line(xs, y0 - h, x0, y0 - h, 10).concat(T.arc(R - h)), { hl: hl.stock });
+  // C: straight upper inner rail (blade movable near toe)
+  const C1 = [], D1 = [];
+  for (let x = x0; x <= T.frogX - 8; x += 3) { const u = (x - x0) / bladeL; const off = u < 1 ? gap * s * (1 - u) ** 1.3 : 0; C1.push([x, y0 - h + off]); }
+  // D: curved lower inner rail (blade movable near toe)
+  for (const q of T.arc(R + h, 240)) { if (q[0] > T.frogX - 8) break; const u = (q[0] - x0) / bladeL; const off = u < 1 ? -gap * (1 - s) * (1 - u) ** 1.3 : 0; D1.push([q[0], q[1] + off]); }
+  const isBlade = q => q[0] - x0 < bladeL;
+  railStroke(C1.filter(q => !isBlade(q) || true).filter(q => q[0] - x0 >= bladeL - 3), { hl: hl.lead });
+  railStroke(D1.filter(q => q[0] - x0 >= bladeL - 3), { hl: hl.lead });
+  railStroke(C1.filter(isBlade), { hl: hl.blade, w: 4.5 });
+  railStroke(D1.filter(isBlade), { hl: hl.blade, w: 4.5 });
+  // frog (crossing) — nose & wing rails
+  const fx = T.frogX;
+  const Cafter = line(fx + 4, y0 - h, xe, y0 - h, 40);
+  const Dafter = T.arc(R + h, 240).filter(q => q[0] > fx + 4);
+  railStroke(Cafter, { hl: hl.lead2 }); railStroke(Dafter, { hl: hl.lead2 });
+  ctx.save(); if (hl.frog) { ctx.shadowColor = C.amber; ctx.shadowBlur = 22; }
+  ctx.fillStyle = hl.frog ? C.amber : '#7f8b99';
+  const dy = (cy + Math.sqrt((R + h) ** 2 - (fx + 60 - x0) ** 2)) - (y0 - h);
+  ctx.beginPath(); ctx.moveTo(fx - 4, y0 - h); ctx.lineTo(fx + 60, y0 - h + 3); ctx.lineTo(fx + 60, y0 - h + dy - 3); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // check rails
+  const ck = { hl: hl.check, w: 3.5 };
+  railStroke(line(fx - 50, y0 + h - 6, fx + 50, y0 + h - 6, 10), ck);
+  railStroke(T.arc(R - h + 6, 240).filter(q => q[0] > fx - 50 && q[0] < fx + 50), ck);
+  // tie bar + point machine
+  const tx = x0 + 14, u = 14 / bladeL, cY = y0 - h + gap * s * (1 - u) ** 1.3, dY = y0 + h - gap * (1 - s) * (1 - u) ** 1.3;
+  ctx.save(); if (hl.pm) { ctx.shadowColor = C.amber; ctx.shadowBlur = 18; }
+  ctx.strokeStyle = hl.pm ? C.amber : '#c0c8d2'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(tx, cY); ctx.lineTo(tx, y0 + h + 52); ctx.stroke();
+  ctx.fillStyle = hl.pm ? '#5a3b00' : '#283548'; ctx.strokeStyle = hl.pm ? C.amber : '#6d84a3'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(tx - 34, y0 + h + 52 + gap * s, 68, 44, 6); ctx.fill(); ctx.stroke();
+  ctx.restore();
+  text('M', tx, y0 + h + 81 + gap * s, { align: 'center', size: 17, w: 800, color: hl.pm ? C.amber : '#9fb6d6' });
+  return { tx, cY, dY };
+}
+
+// ---------- scene 1: intro ----------
+function scene1(t) {
+  bg('#081022', '#1a1430');
+  // sun glow
+  const g = ctx.createRadialGradient(1000, 260, 10, 1000, 260, 420); g.addColorStop(0, 'rgba(255,153,51,.35)'); g.addColorStop(1, 'rgba(255,153,51,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const p1 = new Path(line(-200, 560, 1500, 560, 100));
+  track(p1, 15);
+  const cars = [{ len: 120, type: 'loco' }, ...Array(9).fill({ len: 130, type: 'coach' })];
+  drawTrain(p1, -200 + t * 260, cars, 44);
+  const k = eout(seg(t, .3, 1.5));
+  ctx.save(); ctx.globalAlpha = k;
+  ctx.fillStyle = C.saffron; ctx.fillRect(W / 2 - 90, 168, 60, 5); ctx.fillStyle = '#fff'; ctx.fillRect(W / 2 - 30, 168, 60, 5); ctx.fillStyle = C.igreen; ctx.fillRect(W / 2 + 30, 168, 60, 5);
+  ctx.restore();
+  text('HOW DO TRAINS', W / 2, 250 + (1 - k) * 30, { align: 'center', size: 64, w: 900, a: k });
+  text('CHANGE TRACKS?', W / 2, 322 + (1 - k) * 30, { align: 'center', size: 64, w: 900, a: k, color: C.amber });
+  text('A visual guide to points, crossings & interlocking on Indian Railways', W / 2, 372, { align: 'center', size: 22, w: 500, color: C.sub, a: seg(t, 1.2, 2.2) });
+  caption(t, 3, 6.8, 'Indian Railways moves 20+ million passengers a day…', 'and thousands of trains switch tracks every hour without a steering wheel.');
+}
+
+// ---------- scene 2: wheels ----------
+function rail2D(x, top, hl) {
+  ctx.save(); ctx.fillStyle = hl ? C.amber : '#a9b4c2';
+  ctx.beginPath(); ctx.roundRect(x - 18, top, 36, 26, 5); ctx.fill();
+  ctx.fillRect(x - 6, top + 24, 12, 52); ctx.beginPath(); ctx.moveTo(x - 6, top + 70); ctx.lineTo(x - 34, top + 82); ctx.lineTo(x - 34, top + 92); ctx.lineTo(x + 34, top + 92); ctx.lineTo(x + 34, top + 82); ctx.lineTo(x + 6, top + 70); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(x - 15, top + 2, 30, 4); ctx.restore();
+}
+function wheel2D(xr, top, side, hlF, hlT) {
+  // side = +1 if flange on the right of the rail centre (left wheel), -1 otherwise
+  const wTop = top - 230, tread = 64, fl = 16;
+  const xin = xr + side * 22, xout = xr - side * (tread - 22);
+  ctx.save();
+  const g = ctx.createLinearGradient(xout, 0, xin, 0); g.addColorStop(0, '#55606e'); g.addColorStop(1, '#8794a5');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.moveTo(xout, wTop); ctx.lineTo(xin + side * fl, wTop); ctx.lineTo(xin + side * fl, top + 6); // flange
+  ctx.quadraticCurveTo(xin + side * fl * .5, top + 26, xin, top + 6);
+  ctx.lineTo(xin, top); ctx.lineTo(xout, top - 7); ctx.closePath(); ctx.fill();
+  if (hlF) { ctx.shadowColor = C.amber; ctx.shadowBlur = 20; ctx.fillStyle = C.amber;
+    ctx.beginPath(); ctx.moveTo(xin, top - 14); ctx.lineTo(xin + side * fl, top - 14); ctx.lineTo(xin + side * fl, top + 6); ctx.quadraticCurveTo(xin + side * fl * .5, top + 26, xin, top + 6); ctx.closePath(); ctx.fill(); }
+  if (hlT) { ctx.shadowColor = C.accent; ctx.shadowBlur = 16; ctx.strokeStyle = C.accent; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(xout, top - 7); ctx.lineTo(xin, top); ctx.stroke(); }
+  ctx.restore();
+  return { cx: (xin + xout) / 2, cy: wTop + 110 };
+}
+function label(x, y, tx, ty, s, a, color = C.amber, align = 'left') {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = color; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
+  ctx.font = `700 20px ${F}`; const w = ctx.measureText(s).width;
+  const bx = align === 'left' ? tx : tx - w - 24;
+  pill(bx, ty - 17, w + 24, 34, 'rgba(8,14,28,.88)', 1, 8); ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(bx, ty - 17, w + 24, 34, 8); ctx.stroke();
+  text(s, bx + 12, ty + 7, { size: 20, w: 700, color: '#fff', shadow: false }); ctx.restore();
+}
+function scene2(t) {
+  bg();
+  heading(t, 0, 'The secret is in the wheels', 'Train wheels are locked to a solid axle — there is no steering');
+  const top = 380, xL = 420, xR = 860;
+  // ground
+  ctx.fillStyle = balPat; ctx.fillRect(0, top + 92, W, H - top - 92);
+  ctx.fillStyle = '#6f6b63'; ctx.fillRect(300, top + 92, 680, 26);
+  const sway = t > 6 && t < 11 ? Math.sin((t - 6) * 2.6) * 10 * Math.sin(seg(t, 6, 11) * Math.PI) : 0;
+  rail2D(xL, top); rail2D(xR, top);
+  const hlF = t > 3 && t < 6.5, hlT = t > 6 && t < 11;
+  const w1 = wheel2D(xL + sway, top, 1, hlF, hlT), w2 = wheel2D(xR + sway, top, -1, hlF, hlT);
+  // axle
+  ctx.save(); const ag = ctx.createLinearGradient(0, w1.cy - 12, 0, w1.cy + 12); ag.addColorStop(0, '#9aa6b5'); ag.addColorStop(1, '#4a5360');
+  ctx.fillStyle = ag; ctx.fillRect(w1.cx, w1.cy - 12, w2.cx - w1.cx, 24); ctx.restore();
+  text('SOLID AXLE', (w1.cx + w2.cx) / 2, w1.cy + 6, { align: 'center', size: 14, w: 800, color: '#1b222c', shadow: false });
+  // gauge
+  const gk = seg(t, 1.2, 2.2);
+  if (gk > 0) { ctx.save(); ctx.globalAlpha = gk; ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.moveTo(xL + 18, top + 140); ctx.lineTo(xR - 18, top + 140); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(xL + 18, top + 128); ctx.lineTo(xL + 18, top + 152); ctx.moveTo(xR - 18, top + 128); ctx.lineTo(xR - 18, top + 152); ctx.stroke(); ctx.restore();
+    pill(W / 2 - 150, top + 122, 300, 36, '#0b1426', gk);
+    text('Broad Gauge  ·  1,676 mm', W / 2, top + 147, { align: 'center', size: 20, w: 700, color: C.accent, a: gk }); }
+  label(xL + 30, top + 4, 560, 300, 'Flange — on the INSIDE edge', seg(t, 3, 3.5) * (1 - seg(t, 10.6, 11)));
+  label(xL - 20, top - 4, 150, 300, 'Coned tread', seg(t, 6, 6.5) * (1 - seg(t, 10.6, 11)), C.accent);
+  // self-centering mini note
+  if (hlT) text('wider ↔ narrower radius keeps the axle centred', 150, 335, { size: 16, w: 500, color: C.sub, a: seg(t, 6.5, 7) * (1 - seg(t, 10.5, 11)) });
+  caption(t, 2.6, 6.2, 'A raised lip — the FLANGE — rides inside each rail', 'It stops the wheelset from sliding off sideways.');
+  caption(t, 6.4, 10.8, 'The tread is slightly cone-shaped', 'so the wheelset self-centres and follows curves on its own.');
+  caption(t, 11, 15, 'So the train can’t steer… the TRACK must steer it.', 'That job is done by a “point” (also called a turnout or switch).');
+}
+
+// ---------- scene 3: anatomy ----------
+const T3 = makeTurnout(230, 440, 1200, 22, 40, 1240, 170, 14);
+function scene3(t) {
+  bg();
+  heading(t, 0, 'Anatomy of a point', 'Top view of a left-hand turnout — the most common way to split one line into two');
+  const steps = [
+    ['stock', 1.6, 'Stock rails', 'The fixed outer rails — they never move.'],
+    ['blade', 3.6, 'Tongue (switch) rails', 'Tapered movable rails. THE key part.'],
+    ['pm', 5.6, 'Point machine + stretcher bar', 'An electric motor that pushes both tongues together.'],
+    ['lead', 7.6, 'Lead rails', 'Carry the wheels from the tongues to the crossing.'],
+    ['frog', 9.6, 'Crossing (frog)', 'Where two rails cross — a V-shaped cast-steel nose.'],
+    ['check', 11.6, 'Check rails', 'Hold the opposite wheel so the flange can’t hit the nose.'],
+  ];
+  let hl = {}, cur = null;
+  for (const st of steps) if (t >= st[1] && t < st[1] + 2) { hl[st[0]] = true; if (st[0] === 'lead') hl.lead2 = true; cur = st; }
+  drawTurnout(T3, 0, hl);
+  const { x0, y0, h, frogX } = T3;
+  const pos = { stock: [x0 - 120, y0 + h, 90, 565], blade: [x0 + 70, y0 - h + 3, 180, 250], pm: [x0 + 48, y0 + h + 74, 330, 565],
+    lead: [x0 + 250, y0 - h - 2, 440, 300], frog: [frogX + 20, y0 - h + 6, 700, 565], check: [frogX, y0 + h - 8, 930, 565] };
+  for (const st of steps) { const k = seg(t, st[1], st[1] + .4); const p = pos[st[0]];
+    label(p[0], p[1], p[2], p[3], st[2], k * (t < st[1] + 2 ? 1 : .55), t < st[1] + 2 ? C.amber : '#7a8aa3'); }
+  if (cur) caption(t, cur[1], cur[1] + 2, cur[2], cur[3]);
+  caption(t, 13.6, 16, 'Only the tongue rails move — just ~11–16 cm', 'Everything else is fixed steel bolted to the sleepers.');
+  text('MAIN LINE', 1230, y0 + 58, { align: 'right', size: 15, w: 800, color: C.sub, a: .8 });
+  text('BRANCH / LOOP', 1000, 110, { align: 'right', size: 15, w: 800, color: C.sub, a: .8 });
+}
+
+// ---------- scene 4: throw points + train ----------
+const T4 = makeTurnout(230, 440, 1200, 22, 40, 1240, 170, 14);
+function scene4(t) {
+  bg();
+  heading(t, 0, 'Throwing the points', 'The signal cabin commands the point machine to move the tongues');
+  const s = eio(seg(t, 2.4, 4.4));
+  drawTurnout(T4, s, { blade: t > 2.2 && t < 5.2, pm: t > 2.2 && t < 5.2 });
+  // magnifier
+  const mx = 600, my = 330, mr = 110, zx = T4.x0 + 40, zy = T4.y0, z = 3.2;
+  const mk = seg(t, 1, 1.6) * (1 - seg(t, 6.5, 7.2));
+  if (mk > 0) {
+    ctx.save(); ctx.globalAlpha = mk;
+    ctx.strokeStyle = 'rgba(255,176,32,.6)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.arc(zx, zy, mr / z, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(zx + mr / z * .7, zy - mr / z * .7); ctx.lineTo(mx - mr * .7, my + mr * .7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(mx, my, mr, 0, 7); ctx.clip();
+    ctx.fillStyle = C.bg1; ctx.fillRect(mx - mr, my - mr, 2 * mr, 2 * mr);
+    ctx.translate(mx, my); ctx.scale(z, z); ctx.translate(-zx, -zy);
+    drawTurnout(T4, s, {}); ctx.restore();
+    ctx.save(); ctx.globalAlpha = mk; ctx.strokeStyle = C.amber; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 7); ctx.stroke(); ctx.restore();
+    text(s < .5 ? 'SET: STRAIGHT' : 'SET: DIVERGE', mx + mr + 20, my + 6, { align: 'left', size: 17, w: 800, color: s < .5 ? C.text : C.amber, a: mk });
+  }
+  // lock badge
+  const lk = seg(t, 4.5, 4.9) * (1 - seg(t, 7, 7.5));
+  if (lk > 0) { pill(830, 210, 300, 64, 'rgba(10,40,25,.92)', lk, 12); ctx.save(); ctx.globalAlpha = lk; ctx.strokeStyle = C.green; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(830, 210, 300, 64, 12); ctx.stroke(); ctx.restore();
+    text('🔒  POINTS DETECTED & LOCKED', 980, 249, { align: 'center', size: 18, w: 800, color: C.green, a: lk }); }
+  // train
+  const cars = [{ len: 140, type: 'loco' }, ...Array(6).fill({ len: 150, type: 'coach' })];
+  const tt = Math.max(0, t - 6.8); const head = 0 + 330 * tt - 5 * tt * tt;
+  if (t > 6.8) drawTrain(T4.diverge, head, cars, 54);
+  caption(t, .3, 2.3, 'Initially the points are set for the main line', 'Left tongue pressed against its stock rail; right tongue open.');
+  caption(t, 2.4, 6.6, 'The point machine pushes BOTH tongues across together', 'Now the right tongue closes and the left one opens — the route is diverging.');
+  caption(t, 7.2, 11.6, 'Wheel flanges meet the closed tongue and are guided onto the new route', 'No steering — the rails do all the work.');
+  caption(t, 11.8, 16, 'Diverging speeds are limited by the turnout angle', 'Typical: 1 in 8½ ≈ 15 km/h · 1 in 12 ≈ 30 km/h · higher on special turnouts');
+}
+
+// ---------- scene 5: interlocking ----------
+function scene5(t) {
+  bg();
+  heading(t, 0, 'Interlocking & signals', 'The Station Master sets a ROUTE — not individual levers');
+  // panel
+  const px = 60, py = 170, pw = 560, ph = 360;
+  ctx.save(); ctx.fillStyle = '#0a0f18'; ctx.strokeStyle = '#2f4566'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 14); ctx.fill(); ctx.stroke(); ctx.restore();
+  text('ELECTRONIC INTERLOCKING · VDU PANEL', px + 20, py + 32, { size: 14, w: 800, color: '#6f8fbf', shadow: false });
+  const st = [[1.5, 'Station Master selects route: Main → Loop'], [3.3, 'Track circuits / axle counters: line is clear'], [5.1, 'Point machine throws P1 to "Reverse"'],
+    [6.9, 'Points detected & locked — no other route can use them'], [8.7, 'Signal clears: YELLOW + route indicator']];
+  const done = i => t >= st[i][0] + 1.2;
+  // schematic
+  const ly = py + 210, lx1 = px + 40, lx2 = px + pw - 40, jx = px + 250;
+  const routeK = seg(t, 1.5, 2.5);
+  const tc = done(1) ? C.green : (t > st[1][0] ? (Math.floor(t * 6) % 2 ? C.yellow : '#555') : '#777');
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 7;
+  ctx.strokeStyle = '#777'; ctx.beginPath(); ctx.moveTo(lx1, ly); ctx.lineTo(lx2, ly); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(jx, ly); ctx.lineTo(jx + 80, ly - 80); ctx.lineTo(lx2 - 120, ly - 80); ctx.lineTo(lx2 - 40, ly); ctx.stroke();
+  // route highlight
+  if (routeK > 0) { ctx.strokeStyle = tc; ctx.shadowColor = tc; ctx.shadowBlur = 12;
+    const pts = [[lx1 + 70, ly], [jx, ly], [jx + 80, ly - 80], [lx2 - 150, ly - 80]];
+    let total = 0; const L = []; for (let i = 1; i < pts.length; i++) { L.push(Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); total += L[i - 1]; }
+    let rem = total * routeK; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length && rem > 0; i++) { const k = Math.min(1, rem / L[i - 1]); ctx.lineTo(lerp(pts[i - 1][0], pts[i][0], k), lerp(pts[i - 1][1], pts[i][1], k)); rem -= L[i - 1]; }
+    ctx.stroke(); }
+  ctx.restore();
+  // point indicator
+  const rev = t > st[2][0] + .6;
+  text('P1', jx - 6, ly + 34, { size: 15, w: 800, color: '#9fb6d6', shadow: false });
+  pill(jx + 20, ly + 16, 60, 26, rev ? (done(3) ? C.green : C.amber) : '#334', 1, 6);
+  text(rev ? 'R' : 'N', jx + 50, ly + 35, { align: 'center', size: 15, w: 800, color: '#081022', shadow: false });
+  // panel signal
+  ctx.save(); ctx.fillStyle = done(4) ? C.yellow : C.red; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 12; ctx.beginPath(); ctx.arc(lx1 + 55, ly - 26, 9, 0, 7); ctx.fill(); ctx.restore();
+  text('S1', lx1 + 40, ly - 44, { size: 14, w: 800, color: '#9fb6d6', shadow: false });
+  text('MAIN', lx2 - 10, ly + 30, { align: 'right', size: 13, w: 700, color: '#6f8fbf', shadow: false });
+  text('LOOP', lx2 - 130, ly - 96, { align: 'right', size: 13, w: 700, color: '#6f8fbf', shadow: false });
+  // cursor click
+  if (t > 1 && t < 2.2) { const k = eout(seg(t, 1, 1.5)); const cx = lerp(px + 600, lx1 + 70, k), cy = lerp(py + 330, ly, k);
+    ctx.save(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 14, cy + 22); ctx.lineTo(cx + 5, cy + 19); ctx.lineTo(cx, cy + 28); ctx.closePath(); ctx.fill();
+    if (t > 1.5) { ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.globalAlpha = 1 - seg(t, 1.5, 2.2); ctx.beginPath(); ctx.arc(cx, cy, 30 * seg(t, 1.5, 2.2) + 5, 0, 7); ctx.stroke(); } ctx.restore(); }
+  // checklist
+  st.forEach((s, i) => { const a = seg(t, s[0], s[0] + .4); if (a <= 0) return; const y = py + ph + 34 + i * 0; });
+  const cy0 = 170;
+  st.forEach((s, i) => { const a = seg(t, s[0], s[0] + .4); const y = cy0 + 10 + i * 52;
+    ctx.save(); ctx.globalAlpha = .25 + .75 * a; pill(650, y, 430, 42, 'rgba(14,24,44,.9)', 1, 10);
+    const ok = done(i); ctx.fillStyle = ok ? C.green : (a > 0 ? C.amber : '#445'); ctx.beginPath(); ctx.arc(675, y + 21, 11, 0, 7); ctx.fill();
+    ctx.restore();
+    text(ok ? '✓' : String(i + 1), 675, y + 27, { align: 'center', size: 15, w: 900, color: '#081022', shadow: false, a: .25 + .75 * a });
+    text(s[1], 696, y + 27, { size: 15, w: 600, color: ok ? '#dff7e9' : C.text, a: .25 + .75 * a, shadow: false });
+  });
+  // real signal on right-bottom
+  const sx = 1185, sy = 330;
+  ctx.save(); ctx.fillStyle = '#596473'; ctx.fillRect(sx - 4, sy, 8, 200);
+  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.roundRect(sx - 26, sy, 52, 180, 12); ctx.fill();
+  const lamps = [[C.yellow, 'Y'], [C.green, 'G'], [C.red, 'R'], [C.yellow, 'Y2']];
+  lamps.forEach((l, i) => { const on = (l[1] === 'R' && !done(4)) || (l[1] === 'Y2' && done(4)); ctx.save();
+    ctx.fillStyle = on ? l[0] : '#2a2a2a'; if (on) { ctx.shadowColor = l[0]; ctx.shadowBlur = 30; }
+    ctx.beginPath(); ctx.arc(sx, sy + 26 + i * 43, 15, 0, 7); ctx.fill(); ctx.restore(); });
+  // route indicator (junction type) — five lamps at 45° to the left
+  for (let i = 0; i < 5; i++) { const on = t > st[4][0] + 1.4; ctx.save(); ctx.fillStyle = on ? '#fff8dc' : '#2a2a2a'; if (on) { ctx.shadowColor = '#fff'; ctx.shadowBlur = 18; }
+    ctx.beginPath(); ctx.arc(sx - 26 - i * 15, sy - 6 - i * 15, 6, 0, 7); ctx.fill(); ctx.restore(); }
+  ctx.restore();
+  if (t > st[4][0] + 1.6) label(sx - 92, sy - 52, 1070, 180, 'Route indicator', seg(t, st[4][0] + 1.6, st[4][0] + 2), '#fff8dc');
+  caption(t, 11.2, 18, 'Interlocking makes a wrong or conflicting route impossible', 'A signal cannot clear unless every point on the route is set, locked & the line is clear.');
+}
+
+// ---------- scene 6: crossover ----------
+function scene6(t) {
+  bg();
+  heading(t, 0, 'Crossovers', 'Two turnouts back-to-back let a train hop between parallel lines');
+  const y1 = 330, y2 = 480, a = 430, b = 850;
+  const up = new Path(line(-200, y1, 1500, y1, 150)), dn = new Path(line(-200, y2, 1500, y2, 150));
+  const xo = []; for (let i = 0; i <= 100; i++) { const u = i / 100, x = lerp(a, b, u), k = u * u * (3 - 2 * u); xo.push([x, lerp(y2, y1, k)]); }
+  const xoP = new Path(xo);
+  bed(up, 74); bed(dn, 74); bed(xoP, 74);
+  sleepers(up, 15); sleepers(dn, 15); sleepers(xoP, 15);
+  const glow = seg(t, 2, 3) * (1 - seg(t, 13, 14));
+  railStroke(up.offset(-15)); railStroke(up.offset(15)); railStroke(dn.offset(-15)); railStroke(dn.offset(15));
+  const xr1 = xoP.offset(-15).filter(q => q[1] < y2 - 18 && q[1] > y1 + 18 || (q[0] > a + 60 && q[0] < b - 60));
+  const xr2 = xoP.offset(15).filter(q => q[1] < y2 - 18 && q[1] > y1 + 18 || (q[0] > a + 60 && q[0] < b - 60));
+  railStroke(xr1, { hl: glow > .5 }); railStroke(xr2, { hl: glow > .5 });
+  // point markers
+  [[a + 20, y2, 'P1'], [b - 20, y1, 'P2']].forEach(p => { pill(p[0] - 20, p[1] + (p[1] === y2 ? 34 : -60), 40, 26, glow > .5 ? C.amber : '#334', 1, 6);
+    text(p[2], p[0], p[1] + (p[1] === y2 ? 53 : -41), { align: 'center', size: 14, w: 800, color: '#081022', shadow: false }); });
+  text('UP LINE', 60, y1 - 46, { size: 15, w: 800, color: C.sub });
+  text('DOWN LINE', 60, y2 + 58, { size: 15, w: 800, color: C.sub });
+  // full route for train: down line → crossover → up line
+  const route = new Path(line(-1100, y2, a, y2, 100).concat(xo.slice(1)).concat(line(b, y1, 2400, y1, 120).slice(1)));
+  const cars = [{ len: 105, type: 'loco' }, ...Array(7).fill({ len: 115, type: 'coach' })];
+  drawTrain(route, 300 + 150 * Math.max(0, t - 1.2), cars, 40);
+  // other train on up line, parked far right? skip
+  caption(t, 1, 5, 'Both points of the crossover are thrown together', 'Interlocking treats them as a single pair.');
+  caption(t, 5.2, 10.4, 'The train curves gently from the DOWN line to the UP line', 'Used to bypass a blocked line or reach another platform.');
+  caption(t, 10.6, 16, 'A big junction is just many of these building blocks', 'Points, crossings and crossovers — all controlled by interlocking.');
+}
+
+// ---------- scene 7: recap ----------
+function scene7(t) {
+  bg('#081022', '#1a1430');
+  heading(t, 0, 'Recap', '');
+  const items = [['Flanged, coned wheels', 'Fixed axles — the track does the steering'], ['Tongue rails move', 'A point machine slides them ~11–16 cm'],
+    ['Crossing & check rails', 'Let wheels pass where rails intersect'], ['Interlocking + signals', 'Route set → points locked → signal clears']];
+  items.forEach((it, i) => { const k = eout(seg(t, .5 + i * .6, 1.2 + i * .6)); const x = 60 + i * 295, y = 220 + (1 - k) * 30;
+    ctx.save(); ctx.globalAlpha = k; pill(x, y, 275, 230, 'rgba(18,30,56,.9)', 1, 18); ctx.fillStyle = C.amber; ctx.fillRect(x, y, 275, 5); ctx.restore();
+    text(String(i + 1).padStart(2, '0'), x + 22, y + 70, { size: 46, w: 900, color: C.amber, a: k });
+    text(it[0], x + 22, y + 120, { size: 22, w: 800, a: k });
+    wrap(it[1], x + 22, y + 156, 230, 18, k); });
+  text('Next time your train sways at a junction — you’ll know why!', W / 2, 560, { align: 'center', size: 26, w: 700, a: seg(t, 3.5, 4.5) });
+  const k = seg(t, 4.5, 5.5); ctx.save(); ctx.globalAlpha = k;
+  ctx.fillStyle = C.saffron; ctx.fillRect(W / 2 - 90, 590, 60, 5); ctx.fillStyle = '#fff'; ctx.fillRect(W / 2 - 30, 590, 60, 5); ctx.fillStyle = C.igreen; ctx.fillRect(W / 2 + 30, 590, 60, 5); ctx.restore();
+}
+function wrap(s, x, y, maxW, size, a) { ctx.font = `500 ${size}px ${F}`; const words = s.split(' '); let ln = '', yy = y;
+  for (const w of words) { const test = ln ? ln + ' ' + w : w; if (ctx.measureText(test).width > maxW) { text(ln, x, yy, { size, w: 500, color: C.sub, a }); ln = w; yy += size * 1.4; } else ln = test; }
+  text(ln, x, yy, { size, w: 500, color: C.sub, a }); }
+
+const FNS = [scene1, scene2, scene3, scene4, scene5, scene6, scene7];
+function render(t) {
+  ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.globalAlpha = 1;
+  let i = SCENES.length - 1; while (i > 0 && t < SCENES[i][1]) i--;
+  const st = SCENES[i][1], en = i + 1 < SCENES.length ? SCENES[i + 1][1] : TOTAL;
+  ctx.save(); FNS[i](t - st); ctx.restore();
+  vignette();
+  // chapter tag + progress
+  if (i > 0 && i < SCENES.length - 1) { text(`${String(i).padStart(2, '0')} / 05`, W - 60, 50, { align: 'right', size: 14, w: 800, color: C.amber }); }
+  ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(0, H - 4, W, 4); ctx.fillStyle = C.amber; ctx.fillRect(0, H - 4, W * t / TOTAL, 4);
+  // fades
+  const f = Math.max(1 - seg(t - st, 0, .45), seg(t, en - .45, en));
+  if (f > 0) { ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, W, H); }
+}
+window.render = render; window.TOTAL = TOTAL;
+document.fonts.load(`600 20px Inter`).then(() => { window.ready = true; });
+</script></body></html>
