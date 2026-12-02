@@ -1,0 +1,16 @@
+I: How much water do your two goats drink?
+F: The brown one or the grey one?
+I: The brown one.
+F: About two buckets a day.
+I: And the grey one?
+F: Also two buckets.
+I: How long do you let them sleep?
+F: The brown one or the grey one?
+I: The grey one.
+F: Ten hours.
+I: And the brown one?
+F: Also ten hours.
+I: Why do you keep asking which one?!
+F: Because the brown one is mine.
+I: And the grey one?
+F: Also mine.
