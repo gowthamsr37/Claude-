@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" height="200">
   <defs>
     <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#FFC24B"/>
@@ -9,7 +9,7 @@
       <stop offset="1" stop-color="#0A1B33"/>
     </linearGradient>
   </defs>
-  <rect width="640" height="200" fill="#FFFFFF"/>
+  <rect width="760" height="200" fill="#FFFFFF"/>
 
   <!-- Icon: rounded tile with portfolio bars, rising trend line ending in a spark -->
   <rect x="24" y="24" width="152" height="152" rx="34" fill="url(#tile)"/>
