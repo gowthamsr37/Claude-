@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+  <defs>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC24B"/>
+      <stop offset="1" stop-color="#FF7A1A"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14325C"/>
+      <stop offset="1" stop-color="#0A1B33"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="200" fill="#FFFFFF"/>
+
+  <!-- Icon: rounded tile with portfolio bars, rising trend line ending in a spark -->
+  <rect x="24" y="24" width="152" height="152" rx="34" fill="url(#tile)"/>
+  <rect x="50"  y="120" width="16" height="32" rx="4" fill="#3E6AA8"/>
+  <rect x="76"  y="104" width="16" height="48" rx="4" fill="#4F82C7"/>
+  <rect x="102" y="86"  width="16" height="66" rx="4" fill="#6A9BE0"/>
+  <polyline points="50,112 82,94 108,100 134,70" fill="none" stroke="#FFFFFF"
+            stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- four-point spark -->
+  <path d="M140 38 L147 58 L167 65 L147 72 L140 92 L133 72 L113 65 L133 58 Z" fill="url(#spark)"/>
+  <circle cx="160" cy="44" r="4" fill="#FFC24B"/>
+
+  <!-- Wordmark -->
+  <text x="204" y="112" font-family="Montserrat, 'Segoe UI', Arial, sans-serif"
+        font-size="76" font-weight="800" letter-spacing="4" fill="#0A1B33">SPAR<tspan fill="#FF7A1A">C</tspan></text>
+  <text x="207" y="146" font-family="Montserrat, 'Segoe UI', Arial, sans-serif"
+        font-size="15.5" font-weight="600" letter-spacing="1.6" fill="#5A6B82">SERVICE-CONTRACT PORTFOLIO ANALYTICS &amp; RISK CONSOLE</text>
+</svg>
