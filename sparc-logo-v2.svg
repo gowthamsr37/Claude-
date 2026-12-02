@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" width="820" height="220">
+  <defs>
+    <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1E4FA0"/>
+      <stop offset="0.6" stop-color="#2F7BE0"/>
+      <stop offset="1" stop-color="#4FA3FF"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD166"/>
+      <stop offset="1" stop-color="#FF6B00"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFB547" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFB547" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="820" height="220" fill="#FFFFFF"/>
+
+  <!-- Icon: risk-gauge arc (the "ARC" in SPARC) sweeping up into a spark -->
+  <g transform="translate(118,124) scale(0.88)">
+    <!-- gauge track -->
+    <path d="M -72 30 A 78 78 0 1 1 62 -46" fill="none" stroke="#E6ECF5" stroke-width="16" stroke-linecap="round"/>
+    <!-- gauge value arc -->
+    <path d="M -72 30 A 78 78 0 1 1 62 -46" fill="none" stroke="url(#arc)" stroke-width="16" stroke-linecap="round"/>
+    <!-- portfolio bars inside the gauge -->
+    <rect x="-34" y="4"   width="16" height="30" rx="4" fill="#1E4FA0"/>
+    <rect x="-8"  y="-14" width="16" height="48" rx="4" fill="#2A66C2"/>
+    <rect x="18"  y="-32" width="16" height="66" rx="4" fill="#3B86E8"/>
+    <!-- spark at the tip of the arc -->
+    <circle cx="62" cy="-46" r="30" fill="url(#glow)"/>
+    <path d="M62 -72 L68 -52 L88 -46 L68 -40 L62 -20 L56 -40 L36 -46 L56 -52 Z" fill="url(#spark)"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="236" y="122" font-family="Montserrat, 'Segoe UI', Arial, sans-serif"
+        font-size="84" font-weight="800" letter-spacing="6" fill="#0B1F3A">SPAR<tspan fill="#FF7A1A">C</tspan></text>
+  <rect x="240" y="140" width="56" height="4" rx="2" fill="#FF7A1A"/>
+  <text x="240" y="170" font-family="Montserrat, 'Segoe UI', Arial, sans-serif"
+        font-size="14" font-weight="600" letter-spacing="1.8" fill="#5A6B82">SERVICE-CONTRACT PORTFOLIO ANALYTICS &amp; RISK CONSOLE</text>
+</svg>
