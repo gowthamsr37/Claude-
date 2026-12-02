@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>overthinking. ep001</title>
+<style>html,body{margin:0;background:#111116}canvas{display:block;width:min(100vw,calc(100vh*9/16));margin:auto}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="engine.js"></script>
+<script src="episode001.js"></script>
+<script>
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+window.renderAt=(t)=>{OT.EP.render(ctx,t);};
+window.frameJPEG=(i,q)=>{OT.EP.render(ctx,i/OT.FPS);return cv.toDataURL('image/jpeg',q||0.93);};
+window.coverPNG=()=>{OT.EP.renderCover(ctx);return cv.toDataURL('image/png');};
+// live preview when opened in a browser: index.html?play
+if(location.search.includes('play')){const t0=performance.now();(function loop(){renderAt(((performance.now()-t0)/1000)%OT.EP.DURATION);requestAnimationFrame(loop)})();}
+else if(location.search.includes('t=')){renderAt(parseFloat(location.search.split('t=')[1]));}
+</script></body></html>
