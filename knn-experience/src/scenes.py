@@ -304,7 +304,8 @@ class Director:
         el = st["el"]
         fogf = 1 - smooth((el - 30) / 45)
         fog_d = 24.0 / max(1e-3, fogf) if fogf > 1e-3 else 0.0
-        fade_r = 15.0 if t < s[5] else 22.0
+        # grid fade radius: eased out for the map scenes, eased back for the ending (seamless loop)
+        fade_r = 15.0 + 7.0 * smooth(lin(t, s[5] - 0.2, s[5] + 0.6)) - 7.0 * smooth(lin(t, s[7] + 1.2, self.T_END - 0.3))
         return np.array([1.0, 0.55 * S, GRID[0] * 1.2, GRID[1] * 1.2, GRID[2] * 1.2, g, fade_r, fog_d, minor, 0, 0],
                         np.float64)
 
@@ -428,7 +429,9 @@ class Director:
         # near-camera fade, size clamp
         inten *= np.clip(zc / 1.2, 0, 1)
         rad = np.minimum(rad, 150 * S)
-        glow = np.ones(n) * (1.0 if t < s[5] else 0.7)
+        # halo strength: eased down for the map scenes, eased back for the ending (seamless loop)
+        glow = np.ones(n) * (1.0 - 0.3 * smooth(lin(t, s[5] - 0.2, s[5] + 0.6))
+                             + 0.3 * smooth(lin(t, s[7] + 1.2, self.T_END - 0.3)))
         if fx.get("darken_orbs", 0) > 0:
             for i in range(n):
                 if zc[i] > 0.1:
@@ -730,7 +733,7 @@ class Director:
         if t > t0 and a > 0:
             T.draw_line(L, [("CYAN", RGB8["cyan"]), ("OR", W8), ("ORANGE?", RGB8["orange"])], "black", 100 * S,
                         540 * S, 400 * S, t - t0, S, alpha=a, glow=WH, glow_amt=0.18, stagger=0.12)
-            fx["scrim_top"] = max(fx["scrim_top"], 0.3 * a)
+            fx["scrim_top"] = max(fx["scrim_top"], 0.3 * a * smooth(lin(t, t0, t0 + 0.35)))  # eased in, no pop
 
     # rulers ----------------------------------------------------------
     def ov_rulers(self, t, cam, st, R, L, fx):
