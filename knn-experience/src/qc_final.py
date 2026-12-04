@@ -69,12 +69,47 @@ def main():
                   f"* loudness: {I:.1f} LUFS integrated, LRA {lra:.1f} LU, true peak {tp:.1f} dBFS", ""]
     main_file = os.path.join(DELIV, "knn_experience_1080x1920_60fps.mp4")
     if os.path.exists(main_file):
-        # loop seam: first frame vs last frame
-        f0 = frame_at(main_file, 0.0).astype(np.float32)
-        f1 = frame_at(main_file, 0.0, last=True).astype(np.float32)
-        seam = float(np.abs(f0 - f1).mean())
-        lines += ["## Loop seam", "", f"* mean |first - last frame| = {seam:.2f} / 255 "
-                  f"({'seamless' if seam < 4 else 'visible cut'})", ""]
+        # whole-file scan: grain-free frame-to-frame change, loop seam, one-frame jumps
+        W2, H2 = 270, 480
+        n2 = W2 * H2 * 3
+        proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", main_file, "-an", "-vf", f"scale={W2}:{H2}:flags=area",
+                                 "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        frames = []
+        while True:
+            raw = proc.stdout.read(n2)
+            if len(raw) < n2:
+                break
+            frames.append(cv2.GaussianBlur(np.frombuffer(raw, np.uint8).reshape(H2, W2, 3).astype(np.float32), (0, 0), 1.2))
+        d = np.array([float(np.abs(frames[i + 1] - frames[i]).mean()) for i in range(len(frames) - 1)])
+        seam = float(np.abs(frames[0] - frames[-1]).mean())
+        step0 = float(np.median(d[:30]))
+        lines += ["## Loop seam", "",
+                  f"* last frame -> first frame: {seam:.2f} (blurred mean abs difference, 0-255)",
+                  f"* a normal frame step over the first 0.5 s: {step0:.2f}",
+                  f"* verdict: {'seamless (the seam is smaller than a normal frame step)' if seam <= step0 else 'visible cut'}",
+                  ""]
+        E, A = tl.E, tl.A
+        accents = {"neighbour 3 detected": E["det3"][2], "BUT WAIT freeze": E["t_freeze"], "K starts rolling": E["roll0"],
+                   "neighbour 7 detected": E["det7"][3], "stored examples flash": A["examples"] - 0.05}
+        for j, td in enumerate(E["det3"][:2]):
+            accents[f"neighbour {j + 1} detected"] = td
+        for j, td in enumerate(E["det7"][:3]):
+            accents[f"neighbour {j + 4} detected"] = td
+        lines += ["## One-frame jumps", "",
+                  f"Median frame-to-frame change: {np.median(d):.2f}. Jumps more than 2.2x the local median:", ""]
+        found = 0
+        for i in range(len(d)):
+            nb = np.r_[d[max(0, i - 6):i], d[i + 1:i + 7]]
+            ref = float(np.median(nb))
+            if d[i] > 2.2 * ref + 0.6:
+                t = (i + 1) / 60
+                name = next((k for k, v in accents.items() if -0.03 <= t - v <= 0.09), None)
+                lines.append(f"* {t:6.3f} s: {d[i]:.2f} vs {ref:.2f} -> "
+                             + (f"designed accent ({name})" if name else "UNEXPECTED"))
+                found += 1
+        if not found:
+            lines.append("* none")
+        lines.append("")
         # contact sheet: the middle of each scene
         tiles = []
         for name, a, b in tl.scenes:

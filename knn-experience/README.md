@@ -14,6 +14,7 @@ Every frame is rendered from code by a custom Python/Numba engine. The mathemati
 | `deliverables/cover_2160x3840.png`, `cover_1080x1920.png` | Reel cover rendered by the same engine with the same dataset. Key content stays inside the 3:4 profile-grid crop. |
 | `deliverables/instagram_caption.txt` | Caption with hashtags. |
 | `deliverables/qc_math.txt` | Output of the mathematical verification. |
+| `deliverables/qc_report.md`, `contact_sheet.jpg` | Checks run on the final file (format, loudness, loop seam, frame-jump scan) and one frame per scene. |
 
 ## Rebuild
 
@@ -157,9 +158,24 @@ All text was checked on an overlay of Instagram's Reels interface at 1080 × 192
 * Nothing important sits in the right action rail (x > 940, y 1050–1750).
 * On the cover, the headline, subject and title stay inside the central 3:4 crop (y 240–1680) that the profile grid shows.
 
-## QC performed
+## QC results (the brief's 12 checks)
 
-See the "QC results" section at the end, which is filled in from the final files.
+| # | Check | Result |
+|---|---|---|
+| 1 | Dataset and both votes | K = 3 → cyan (2 : 1), K = 7 → orange (3 : 4). scikit-learn agrees (`qc_math.txt`). |
+| 2 | Neighbour distances and order | 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, all exact. The nearest other point is 2.652. Stable sort. |
+| 3 | Boundary calculations | The K = 1/3/7/15 maps show 0 disagreements with scikit-learn on a 200 × 200 grid. Cached render maps match direct KNN at 5,000 random cells. |
+| 4 | Frames from every scene | Stills inspected at 540p, 1080p and 4K throughout development. `contact_sheet.jpg` shows the final file. |
+| 5 | Mobile composition | Every scene was checked at phone size against an overlay of Instagram's interface (see "Mobile safe zones"). |
+| 6 | Weak scenes improved | Several rounds: bigger labels, scrims behind text, slower eased camera moves, fixes for a map transition and a stray highlight. |
+| 7 | Narration and sync | Whisper transcribes the final mix correctly. Every animation is anchored to its spoken word. |
+| 8 | Subtitles | Built from the same word timestamps: 32 cues, none overlapping, at most 32 characters. |
+| 9 | Smoothness | A full-file frame-difference scan finds no unplanned one-frame jumps. The 9 flagged jumps are all scripted accents. The neighbour detections, the "BUT WAIT" freeze and the K roll land on their sound effects. The 44.47 s flash lands on the spoken word "examples" (`qc_report.md`). |
+| 10 | Text and safe zones | All text sits clear of the top bar, the right action rail and the bottom caption area. |
+| 11 | Resolution, duration, fps, audio | 1080×1920 and 2160×3840, 60.000 fps, 3,268 frames, 54.47 s. AAC 48 kHz stereo at −14.3 LUFS, true peak −1.5 dBTP. |
+| 12 | Reason to follow | The ending is a brand lock-up and the spoken CTA "Follow Curious Data Scientist, to see algorithms come alive". The last frame flows back into the first, so the loop is seamless. |
+
+The final-file checks are re-run by `python3 src/qc_final.py`. It writes `deliverables/qc_report.md`.
 
 ## Limitations, stated plainly
 
