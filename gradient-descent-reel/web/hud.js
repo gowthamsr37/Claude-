@@ -125,7 +125,7 @@ export function drawHUD(c, t, st, env) {
     // footnote: two parameters vs billions
     const fn = seg(t, 10.3, 10.7) * (1 - seg(t, 12.3, 12.6));
     if (fn > 0) {
-      const y0 = 1395 + (1 - easeOut(fn)) * 30;
+      const y0 = 1335 + (1 - easeOut(fn)) * 30;
       glass(c, 80, y0, 860, 150, 26, fn);
       text(c, 'Only 2 parameters shown, so we can see it.', 118, y0 + 60, { size: 33, weight: 600, fam: BODY, color: '#e8f0ff', alpha: fn });
       text(c, 'Real models have millions — even billions.', 118, y0 + 110, { size: 33, weight: 700, fam: BODY, color: CYAN, alpha: fn });
@@ -134,7 +134,7 @@ export function drawHUD(c, t, st, env) {
   // illustrative tag (scenes 2–3)
   {
     const a = seg(t, 7.6, 8.2) * (1 - seg(t, 20.0, 20.4));
-    if (a > 0) tag(c, 'ILLUSTRATIVE LOSS LANDSCAPE', 80, 1585, a, VIOLET);
+    if (a > 0) tag(c, 'ILLUSTRATIVE LOSS LANDSCAPE', 80, 1532, a, VIOLET);
   }
 
   // ================================================================= SCENE 3
@@ -151,7 +151,7 @@ export function drawHUD(c, t, st, env) {
       }
       if (ar.nA > 0.05) {
         const [x, y] = P(ar.tipN);
-        const xx = clamp(x, 260, 820), yy = clamp(y + 50, 560, 1280);
+        const xx = clamp(x, 260, 820), yy = clamp(y + 50, 560, 1225);
         text(c, 'NEGATIVE GRADIENT', xx, yy, { size: 40, weight: 800, color: GREEN, align: 'center', alpha: ar.nA * out, glow: 20, stroke: 7, ls: 2 });
         text(c, 'steepest decrease', xx, yy + 40, { size: 28, weight: 600, fam: BODY, color: '#c8ffe6', align: 'center', alpha: ar.nA * out, stroke: 6 });
       }
@@ -160,7 +160,7 @@ export function drawHUD(c, t, st, env) {
     drawFormula(c, t, out);
     // loss readout
     const la = seg(t, 12.9, 13.4) * out;
-    if (la > 0 && st.lossNow !== undefined) lossCard(c, 80, 1340, st.lossNow, st.lossStart, la, 'LOSS (illustrative)');
+    if (la > 0 && st.lossNow !== undefined) lossCard(c, 80, 1300, st.lossNow, st.lossStart, la, 'LOSS (illustrative)');
   }
 
   // ================================================================= SCENE 4

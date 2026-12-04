@@ -8,7 +8,7 @@ the scripts in this folder.
 
 | File | What it is |
 |---|---|
-| `deliverables/gradient_descent_reel.mp4` | Upload-ready video: H.264 High, 1080×1920, 60 fps, AAC 48 kHz stereo, −14 LUFS |
+| `deliverables/gradient_descent_reel.mp4` | Upload-ready video: H.264 High, 1080×1920, 60 fps (3240 frames, 54.0 s), ~10.7 Mbps, AAC 256 kbps 48 kHz stereo, −14 LUFS / −0.9 dBTP |
 | `deliverables/gradient_descent_reel_captioned.mp4` | Same video with subtitles burned in |
 | `deliverables/narration.wav` | Narration only (24-bit WAV) |
 | `deliverables/gradient_descent.srt` | Subtitles, timed from the actual narration clips |
@@ -45,6 +45,7 @@ python3 src/subtitles.py
 for i in 0 1 2; do node src/render.cjs video $((i*18)) $(((i+1)*18)) build/chunks/c$i.mp4 & done; wait
 node src/render.cjs stills 46.6 2 cover    # cover at 2160×3840
 ./src/finalize.sh                          # concatenate, mux, normalise loudness, burn captions
+./src/remux_audio.sh                       # optional: swap in a new mix without re-encoding video
 ```
 
 `web/three.module.js` is `three/build/three.module.min.js`, and `web/jsm` is `three/examples/jsm`.

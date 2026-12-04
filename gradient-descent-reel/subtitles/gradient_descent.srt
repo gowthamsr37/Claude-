@@ -1,92 +1,120 @@
 1
-00:00:00,550 --> 00:00:03,566
-How does an AI model know how to improve itself?
+00:00:00,550 --> 00:00:02,001
+How does an AI model know
 
 2
-00:00:04,200 --> 00:00:07,523
-Imagine every possible combination of model parameters,
+00:00:02,021 --> 00:00:03,566
+how to improve itself?
 
 3
-00:00:07,543 --> 00:00:09,580
-forming a landscape of errors.
+00:00:04,200 --> 00:00:05,533
+Imagine every possible
 
 4
+00:00:05,553 --> 00:00:07,501
+combination of model parameters,
+
+5
+00:00:07,521 --> 00:00:09,580
+forming a landscape of errors.
+
+6
 00:00:09,600 --> 00:00:11,415
 Higher means worse predictions.
 
-5
+7
 00:00:11,435 --> 00:00:12,809
 Lower means better.
 
-6
-00:00:12,900 --> 00:00:15,447
-The gradient tells the model which direction
-
-7
-00:00:15,467 --> 00:00:17,280
-increases its error fastest.
-
 8
-00:00:17,300 --> 00:00:20,202
-So the model takes a step in the opposite direction.
+00:00:12,900 --> 00:00:14,181
+The gradient tells the
 
 9
+00:00:14,201 --> 00:00:15,424
+model which direction
+
+10
+00:00:15,444 --> 00:00:17,280
+increases its error fastest.
+
+11
+00:00:17,300 --> 00:00:18,580
+So the model takes a step
+
+12
+00:00:18,600 --> 00:00:20,202
+in the opposite direction.
+
+13
 00:00:20,400 --> 00:00:22,393
 But the size of each step matters.
 
-10
+14
 00:00:22,600 --> 00:00:24,861
 Too small, and learning takes forever.
 
-11
+15
 00:00:25,100 --> 00:00:27,029
 Too large, and it can overshoot,
 
-12
+16
 00:00:27,049 --> 00:00:28,274
 or even diverge.
 
-13
-00:00:28,600 --> 00:00:30,653
-The right learning rate helps the model
-
-14
-00:00:30,673 --> 00:00:32,039
-converge efficiently.
-
-15
-00:00:33,800 --> 00:00:36,448
-Every step updates the model's parameters.
-
-16
-00:00:36,500 --> 00:00:38,447
-Predictions improve, errors shrink,
-
 17
-00:00:38,467 --> 00:00:41,247
-and the model gradually learns from the data.
+00:00:28,600 --> 00:00:29,553
+The right learning
 
 18
+00:00:29,573 --> 00:00:30,634
+rate helps the model
+
+19
+00:00:30,654 --> 00:00:32,039
+converge efficiently.
+
+20
+00:00:33,800 --> 00:00:35,067
+Every step updates the
+
+21
+00:00:35,087 --> 00:00:36,448
+model's parameters.
+
+22
+00:00:36,500 --> 00:00:38,472
+Predictions improve, errors shrink,
+
+23
+00:00:38,492 --> 00:00:39,782
+and the model gradually
+
+24
+00:00:39,802 --> 00:00:41,247
+learns from the data.
+
+25
 00:00:42,400 --> 00:00:44,480
 Predict. Measure the error.
 
-19
+26
 00:00:44,500 --> 00:00:46,078
 Calculate the gradient.
 
-20
+27
 00:00:46,100 --> 00:00:47,930
 Update. Repeat.
 
-21
+28
 00:00:47,950 --> 00:00:49,568
 That's gradient descent.
 
-22
+29
 00:00:49,750 --> 00:00:51,371
 Follow Curious Data Scientist
 
-23
+30
 00:00:51,391 --> 00:00:53,677
 to see machine learning differently.
 

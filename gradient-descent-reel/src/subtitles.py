@@ -18,6 +18,17 @@ SPLITS = {
 MERGE = [["s6a", "s6b"], ["s6c"], ["s6d", "s6e"], ["s6f"]]
 
 
+def wrap(p, n=38):
+    """Split a caption into single-line cards of at most n characters (at a comma or space)."""
+    if len(p) <= n:
+        return [p]
+    mid = len(p) // 2
+    cands = [i for i, ch in enumerate(p) if ch == ' ']
+    commas = [i + 1 for i, ch in enumerate(p) if ch == ',' and abs(i - mid) < len(p) * 0.3]
+    cut = min(commas or cands, key=lambda i: abs(i - mid))
+    return wrap(p[:cut].strip(), n) + wrap(p[cut:].strip(), n)
+
+
 def ts(t):
     ms = int(round(t * 1000))
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
@@ -29,7 +40,9 @@ for key, t0 in TL["vo"].items():
     if key in merged:
         continue
     dur = D[key]["dur"]
-    parts = SPLITS.get(key, [D[key]["text"]])
+    parts = []
+    for p in SPLITS.get(key, [D[key]["text"]]):
+        parts += wrap(p)
     total = sum(len(p) for p in parts)
     t = t0
     for p in parts:
