@@ -2,3 +2,5 @@ build/
 models/
 __pycache__/
 *.pyc
+# 4K master exceeds GitHub's 100 MB file limit; rebuild it with the README commands
+deliverables/knn_experience_2160x3840_60fps.mp4
