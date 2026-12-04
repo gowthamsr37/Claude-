@@ -307,8 +307,9 @@ def main():
     win = int(0.25 * SR)
     env = np.convolve(env, np.ones(win) / win, mode='same')
     env = np.clip(env / (env.max() * 0.25), 0, 1)
-    duck = 1 - 0.55 * env
-    mix = vo * 1.0 + mus * duck[:, None] * 0.9 + fx * 0.9
+    duck = 1 - 0.7 * env
+    fxduck = 1 - 0.45 * env
+    mix = vo * 1.0 + mus * duck[:, None] * 0.55 + fx * fxduck[:, None] * 0.5
     mix /= np.abs(mix).max() / 0.89
     sf.write("audio/mix_raw.wav", mix.astype(np.float32), SR, subtype='FLOAT')
     v = vo / (np.abs(vo).max() / 0.89)

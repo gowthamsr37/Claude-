@@ -43,7 +43,7 @@ async function grab(ctx, t, scale) {
   await ctx.page.evaluate(async (tt) => { await window.renderFrame(tt); }, t);
   const r = await ctx.cdp.send('Page.captureScreenshot', {
     format: 'png', optimizeForSpeed: true, captureBeyondViewport: false,
-    clip: { x: 0, y: 0, width: 1080, height: 1920, scale: 1 },
+    clip: { x: 0, y: 0, width: 1080, height: 1920, scale: scale },
   });
   return Buffer.from(r.data, 'base64');
 }

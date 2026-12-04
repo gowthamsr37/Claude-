@@ -318,6 +318,12 @@ function drawExperiment(c, t, st, env) {
   const s = st.split || 0;
   if (s < 0.02 || !st.rects) return;
   const rects = st.rects;
+  // fade the outer worlds in from darkness while they open up (hides extreme-aspect frames)
+  const open = seg(s, 0.45, 1.0) * (t < 30 ? 1 : 1);
+  if (open < 1) {
+    c.fillStyle = `rgba(2,3,12,${1 - open})`;
+    for (const i of [0, 2]) { const r = rects[i]; if (r[3] > 0) c.fillRect(r[0], r[1], r[2], r[3]); }
+  }
   const after = 1 - seg(t, 32.95, 33.3);
   const la = seg(t, 22.0, 22.6) * after;
   // which panel is being talked about
