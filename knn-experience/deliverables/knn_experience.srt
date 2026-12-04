@@ -1,0 +1,128 @@
+1
+00:00:00,190 --> 00:00:01,330
+What if an AI could
+
+2
+00:00:01,350 --> 00:00:02,870
+make a prediction without
+
+3
+00:00:02,890 --> 00:00:04,300
+ever training a model?
+
+4
+00:00:04,554 --> 00:00:06,174
+This golden point belongs
+
+5
+00:00:06,194 --> 00:00:07,824
+to one of these two groups.
+
+6
+00:00:07,856 --> 00:00:08,616
+But how do we know
+
+7
+00:00:08,636 --> 00:00:09,506
+which one?
+
+8
+00:00:10,308 --> 00:00:11,268
+K-Nearest Neighbors
+
+9
+00:00:11,288 --> 00:00:12,518
+measures distances,
+
+10
+00:00:12,684 --> 00:00:13,964
+and finds the K closest
+
+11
+00:00:13,984 --> 00:00:14,914
+examples.
+
+12
+00:00:15,751 --> 00:00:16,821
+Two vote cyan.
+
+13
+00:00:16,989 --> 00:00:18,239
+One votes orange.
+
+14
+00:00:18,438 --> 00:00:19,468
+Cyan wins!
+
+15
+00:00:20,908 --> 00:00:22,109
+But what happens if we
+
+16
+00:00:22,129 --> 00:00:23,559
+change just one number?
+
+17
+00:00:25,395 --> 00:00:26,335
+Now four vote orange,
+
+18
+00:00:26,355 --> 00:00:28,005
+and three vote cyan.
+
+19
+00:00:28,270 --> 00:00:29,400
+Same data.
+
+20
+00:00:29,430 --> 00:00:30,270
+Different K.
+
+21
+00:00:30,290 --> 00:00:31,920
+Completely different prediction.
+
+22
+00:00:32,859 --> 00:00:34,459
+Smaller K values react
+
+23
+00:00:34,479 --> 00:00:36,449
+strongly to individual points.
+
+24
+00:00:36,568 --> 00:00:38,108
+Larger K values usually
+
+25
+00:00:38,128 --> 00:00:39,908
+create smoother decisions,
+
+26
+00:00:39,928 --> 00:00:41,858
+but may miss important patterns.
+
+27
+00:00:42,428 --> 00:00:43,958
+No complex training.
+
+28
+00:00:44,015 --> 00:00:45,975
+Just stored examples, distances,
+
+29
+00:00:45,995 --> 00:00:46,665
+and votes.
+
+30
+00:00:46,830 --> 00:00:48,480
+That's K-Nearest Neighbors.
+
+31
+00:00:48,996 --> 00:00:50,656
+Follow Curious Data Scientist,
+
+32
+00:00:50,676 --> 00:00:52,986
+to see algorithms come alive.
+

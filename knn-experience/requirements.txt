@@ -1,0 +1,14 @@
+# Versions used to render the delivered video (Python 3.11+, ffmpeg 6+ on PATH).
+numpy>=2.0
+numba>=0.60
+scipy>=1.13
+opencv-python-headless>=4.10
+pillow>=10.0
+matplotlib>=3.8
+soundfile>=0.12
+pyloudnorm>=0.1.1
+scikit-learn>=1.4      # verify.py cross-checks only
+# narration (only needed to regenerate the voice track)
+kokoro-onnx>=0.4
+onnxruntime>=1.18
+faster-whisper>=1.0    # word timestamps + intelligibility check

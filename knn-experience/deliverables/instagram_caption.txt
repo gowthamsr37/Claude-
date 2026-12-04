@@ -1,0 +1,13 @@
+This AI never trains. 🤯
+
+K-Nearest Neighbors doesn't learn any weights. It stores the examples, measures distances, and lets the K closest points vote.
+
+Watch what happens at K = 3… then at K = 7. Same data. Different K. Different answer. 👀
+
+Small K reacts to every point. Large K smooths things out, but can miss real patterns. Which K would you pick? 👇
+
+(One catch: put your features on the same scale first, or the biggest number wins every distance.)
+
+Save this for your next ML interview, and follow Curious Data Scientist to see algorithms come alive.
+
+#machinelearning #datascience #knn #knearestneighbors #artificialintelligence #ai #datavisualization #learnmachinelearning #python #statistics

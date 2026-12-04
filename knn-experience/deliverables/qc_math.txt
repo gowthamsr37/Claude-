@@ -1,0 +1,29 @@
+dataset: 330 observations (170 cyan, 160 orange, 4 marked unusual), seed 20261204
+
+rank  point            class   distance
+   1  (+0.800, +0.600)  cyan    1.0000
+   2  (-1.200, +0.000)  cyan    1.2000
+   3  (+0.000, -1.400)  orange  1.4000
+   4  (+1.600, +0.000)  orange  1.6000
+   5  (+0.000, +1.800)  orange  1.8000
+   6  (-2.000, +0.000)  orange  2.0000
+   7  (+0.000, -2.200)  cyan    2.2000
+   8  (+0.942, -2.479)  cyan    2.6518
+   9  (-1.445, -2.257)  orange  2.6801
+
+nearest non-fixed observation: 2.652 (> 2.2 required)
+K=3: cyan 2, orange 1 -> CYAN
+K=7: cyan 3, orange 4 -> ORANGE
+scikit-learn K=3: CYAN
+scikit-learn K=7: ORANGE
+map K= 1: 0 disagreements with scikit-learn out of 40000
+map K= 3: 0 disagreements with scikit-learn out of 40000
+map K= 7: 0 disagreements with scikit-learn out of 40000
+map K=15: 0 disagreements with scikit-learn out of 40000
+cached render maps match direct KNN at 5000 random cells
+  unusual point (+2.08,+4.49) orange: K=1 predicts orange, K=15 predicts cyan
+  unusual point (-4.47,+6.89) orange: K=1 predicts orange, K=15 predicts cyan
+  unusual point (-4.08,-0.95) cyan  : K=1 predicts cyan, K=15 predicts orange
+  unusual point (+0.88,-6.41) cyan  : K=1 predicts cyan, K=15 predicts orange
+
+ALL CHECKS PASSED
