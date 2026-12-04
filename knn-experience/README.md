@@ -36,19 +36,26 @@ python3 -c "import sys; sys.path.insert(0,'src'); from timeline import Timeline;
 ```
 
 Render cost on 4 CPU cores: about 2 minutes for a 540p preview, about 10 minutes at 1080p and about 25–35 minutes at 4K.
-`--start/--end` render part of the timeline.
+`--start/--end` render part of the timeline, and `--tag` names its segments so two renders never collide.
+Memory: each 4K worker plus its x264 4:4:4 encoder takes about 3 GB, so `--jobs 4` at 4K needs about 13 GB of RAM.
+Use `--jobs 2` on a 8 GB machine.
 
 ### Final encode
 
+Both deliverables come from the CRF-12 4:4:4 master in one decode pass:
+
 ```bash
-ffmpeg -i build/video_2160_silent.mp4 -i build/mix.wav -map 0:v -map 1:a \
-  -c:v libx264 -preset slow -crf 17 -maxrate 60M -bufsize 120M -pix_fmt yuv420p -profile:v high -level 5.2 \
-  -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest deliverables/knn_experience_2160x3840_60fps.mp4
-ffmpeg -i build/video_2160_silent.mp4 -i build/mix.wav -map 0:v -map 1:a \
-  -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset slow -crf 16 -maxrate 25M -bufsize 50M \
-  -pix_fmt yuv420p -profile:v high -level 4.2 -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest \
-  deliverables/knn_experience_1080x1920_60fps.mp4
+ffmpeg -i build/video_2160_silent.mp4 -i build/mix.wav \
+  -filter_complex "[0:v]format=yuv420p,split=2[v4k][vx];[vx]scale=1080:1920:flags=lanczos[v1080]" \
+  -map "[v4k]" -map 1:a -c:v libx264 -preset medium -crf 17 -maxrate 60M -bufsize 120M -profile:v high -level 5.2 \
+     -g 120 -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest deliverables/knn_experience_2160x3840_60fps.mp4 \
+  -map "[v1080]" -map 1:a -c:v libx264 -preset slow -crf 17 -maxrate 13M -bufsize 26M -profile:v high -level 4.2 \
+     -g 120 -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest deliverables/knn_experience_1080x1920_60fps.mp4
+python3 src/qc_final.py      # format / loudness / loop-seam checks + contact sheet -> deliverables/qc_report.md
 ```
+
+The 1080p bitrate cap (13 Mbit/s) keeps the reel under GitHub's 100 MB file limit. That is still well above
+what Instagram keeps after its own re-encode.
 
 ## Source layout
 
