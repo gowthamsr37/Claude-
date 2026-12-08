@@ -19,17 +19,19 @@
   <!-- road swooshes -->
   <path d="M150 600 Q330 540 520 520 L520 540 Q340 565 150 625Z" fill="url(#gold)"/>
   <path d="M150 640 Q330 580 520 560 L520 572 Q340 600 150 658Z" fill="url(#gold)" opacity=".6"/>
-  <!-- truck (side profile, generic) -->
-  <g transform="translate(200,420)">
-   <rect x="70" y="0" width="200" height="105" rx="6" fill="#1c1c1c" stroke="url(#silver)" stroke-width="3"/>
-   <line x1="80" y1="92" x2="260" y2="92" stroke="#F5B400" stroke-width="3"/>
-   <path d="M0 105 L0 40 Q2 15 25 10 L60 8 L64 105Z" fill="url(#silver)"/>
-   <path d="M10 45 L10 25 Q12 18 22 17 L50 16 L50 45Z" fill="#0B0B0B"/>
-   <rect x="-4" y="88" width="10" height="8" rx="2" fill="#FFD966" filter="url(#glow)"/>
-   <rect x="0" y="105" width="275" height="10" fill="#555"/>
-   <g fill="#0B0B0B" stroke="url(#silver)" stroke-width="5">
-    <circle cx="35" cy="118" r="15"/><circle cx="190" cy="118" r="15"/><circle cx="228" cy="118" r="15"/>
-   </g>
+  <!-- truck (front view) -->
+  <g transform="translate(330,0)">
+   <path d="M-105 365 Q-105 345 -85 342 L85 342 Q105 345 105 365 L112 560 L-112 560Z" fill="url(#silver)"/>
+   <path d="M-88 362 L88 362 L96 440 L-96 440Z" fill="#0B0B0B" stroke="#666" stroke-width="2"/>
+   <path d="M-80 370 L-10 370 L-60 432 L-90 432Z" fill="#ffffff" opacity=".08"/>
+   <rect x="-122" y="390" width="14" height="34" rx="4" fill="#cfcfcf"/><rect x="108" y="390" width="14" height="34" rx="4" fill="#cfcfcf"/>
+   <g fill="#1a1a1a"><rect x="-70" y="452" width="140" height="8" rx="3"/><rect x="-70" y="466" width="140" height="8" rx="3"/><rect x="-70" y="480" width="140" height="8" rx="3"/><rect x="-70" y="494" width="140" height="8" rx="3"/><rect x="-70" y="508" width="140" height="8" rx="3"/></g>
+   <circle cx="0" cy="484" r="21" fill="#0B0B0B" stroke="#ffffff" stroke-width="3.5"/>
+   <path d="M0 465 L4 482 L18 494 L0 488 L-18 494 L-4 482Z" fill="#ffffff"/>
+   <path d="M-102 512 L-78 512 L-74 528 L-102 528Z" fill="#FFD966" filter="url(#glow)"/>
+   <path d="M102 512 L78 512 L74 528 L102 528Z" fill="#FFD966" filter="url(#glow)"/>
+   <rect x="-116" y="540" width="232" height="24" rx="4" fill="#3a3a3a"/>
+   <rect x="-110" y="564" width="34" height="34" rx="6" fill="#111"/><rect x="76" y="564" width="34" height="34" rx="6" fill="#111"/>
   </g>
  </g>
 </g>
