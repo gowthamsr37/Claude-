@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1a1a1a"/><stop offset="1" stop-color="#050505"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD966"/><stop offset=".5" stop-color="#F5B400"/><stop offset="1" stop-color="#C98A00"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9A9A9A"/></linearGradient>
+ <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8E8E8"/><stop offset="1" stop-color="#E8E8E8" stop-opacity=".15"/></linearGradient>
+ <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="hexclip"><polygon points="330,300 477,385 477,555 330,640 183,555 183,385"/></clipPath>
+ <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.6" fill="#ffffff" opacity=".05"/></pattern>
+</defs>
+<rect width="1536" height="1024" fill="url(#bg)"/>
+<rect width="1536" height="1024" fill="url(#dots)"/>
+
+<!-- EMBLEM -->
+<g>
+ <polygon points="330,250 520,360 520,580 330,690 140,580 140,360" fill="none" stroke="url(#gold)" stroke-width="16" stroke-linejoin="round" filter="url(#glow)"/>
+ <polygon points="330,300 477,385 477,555 330,640 183,555 183,385" fill="#0B0B0B" stroke="#F5B400" stroke-opacity=".5" stroke-width="2"/>
+ <g clip-path="url(#hexclip)">
+  <!-- road swooshes -->
+  <path d="M150 600 Q330 540 520 520 L520 540 Q340 565 150 625Z" fill="url(#gold)"/>
+  <path d="M150 640 Q330 580 520 560 L520 572 Q340 600 150 658Z" fill="url(#gold)" opacity=".6"/>
+  <!-- truck (side profile, generic) -->
+  <g transform="translate(200,420)">
+   <rect x="70" y="0" width="200" height="105" rx="6" fill="#1c1c1c" stroke="url(#silver)" stroke-width="3"/>
+   <line x1="80" y1="92" x2="260" y2="92" stroke="#F5B400" stroke-width="3"/>
+   <path d="M0 105 L0 40 Q2 15 25 10 L60 8 L64 105Z" fill="url(#silver)"/>
+   <path d="M10 45 L10 25 Q12 18 22 17 L50 16 L50 45Z" fill="#0B0B0B"/>
+   <rect x="-4" y="88" width="10" height="8" rx="2" fill="#FFD966" filter="url(#glow)"/>
+   <rect x="0" y="105" width="275" height="10" fill="#555"/>
+   <g fill="#0B0B0B" stroke="url(#silver)" stroke-width="5">
+    <circle cx="35" cy="118" r="15"/><circle cx="190" cy="118" r="15"/><circle cx="228" cy="118" r="15"/>
+   </g>
+  </g>
+ </g>
+</g>
+<!-- connector line -->
+<line x1="560" y1="300" x2="560" y2="660" stroke="#F5B400" stroke-width="2" opacity=".6"/>
+
+<!-- CHART -->
+<g transform="translate(640,170)">
+ <rect x="330" y="150" width="46" height="90" fill="url(#bar)"/>
+ <rect x="400" y="115" width="46" height="125" fill="url(#bar)"/>
+ <rect x="470" y="80" width="46" height="160" fill="url(#bar)"/>
+ <rect x="540" y="40" width="46" height="200" fill="url(#bar)"/>
+ <rect x="610" y="0" width="46" height="240" fill="url(#bar)"/>
+ <polyline points="0,230 150,170 260,190 390,110 500,135 680,20" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+ <g fill="#FFD966" filter="url(#glow)"><circle cx="150" cy="170" r="10"/><circle cx="390" cy="110" r="10"/><circle cx="500" cy="135" r="10"/><circle cx="680" cy="20" r="13"/></g>
+</g>
+
+<!-- WORDMARK -->
+<g font-family="Montserrat,Inter,Arial,Helvetica,sans-serif" font-weight="800" font-size="190" fill="url(#silver)" letter-spacing="10">
+ <text x="640" y="600">SP</text>
+ <g transform="translate(905,430)">
+  <path d="M0 170 L80 0 L160 170 L122 170 L80 80 L38 170Z" fill="url(#silver)"/>
+  <path d="M58 170 L80 124 L102 170Z" fill="url(#gold)" filter="url(#glow)"/>
+ </g>
+ <text x="1085" y="600">RC</text>
+</g>
+<g font-family="Inter,Arial,Helvetica,sans-serif" fill="#E6E6E6" font-size="30" letter-spacing="4" text-anchor="middle">
+ <text x="1015" y="680">SERVICE-CONTRACT PORTFOLIO ANALYTICS</text>
+ <text x="1015" y="730">AND RISK CONSOLE</text>
+</g>
+<line x1="640" y1="720" x2="830" y2="720" stroke="#F5B400" stroke-width="2"/>
+<line x1="1200" y1="720" x2="1390" y2="720" stroke="#F5B400" stroke-width="2"/>
+
+<!-- ENDORSEMENT -->
+<line x1="80" y1="865" x2="470" y2="865" stroke="#F5B400" stroke-width="2"/>
+<line x1="1066" y1="865" x2="1456" y2="865" stroke="#F5B400" stroke-width="2"/>
+<text x="768" y="878" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="38" fill="#F2F2F2" letter-spacing="16">DAIMLER TRUCK</text>
+</svg>
