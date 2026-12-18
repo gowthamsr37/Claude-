@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chat Wrapped · your WhatsApp chat, as a story</title>
+<meta name="description" content="Turn a WhatsApp chat export into shareable story cards. Runs entirely in your browser: your chat never leaves your phone.">
+<meta name="theme-color" content="#120b2e">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home" class="screen">
+  <header class="brand">chat<span>wrapped</span></header>
+  <section class="hero">
+    <h1>Your WhatsApp chat, wrapped.</h1>
+    <p class="lead">Who texts first, who replies fastest, your top emojis, your 2 a.m. chats. Story cards to share in a tap.</p>
+
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".txt,.zip,text/plain,application/zip">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6M9 13l3-3 3 3"/></svg>
+      <strong>Choose your chat export</strong>
+      <span>.txt or .zip, or drop it here</span>
+    </label>
+    <button class="link" id="demo" type="button">No export handy? Try a sample chat</button>
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <div class="privacy">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <p><strong>Private by design.</strong> Your chat is read on this device and never uploaded. Close the tab and it's gone.</p>
+    </div>
+  </section>
+
+  <details class="howto">
+    <summary>How do I export a WhatsApp chat?</summary>
+    <ol>
+      <li>Open the chat (personal or group) in WhatsApp.</li>
+      <li><b>Android:</b> tap ⋮ → More → Export chat → <b>Without media</b>.<br><b>iPhone:</b> tap the contact or group name → Export Chat → <b>Without Media</b>.</li>
+      <li>Save the file (or send it to yourself), then choose it above.</li>
+    </ol>
+  </details>
+</main>
+
+<main id="result" class="screen" hidden>
+  <div class="bar">
+    <button class="ghost" id="back" type="button" aria-label="Analyse another chat">← New chat</button>
+    <label class="year">Period
+      <select id="year"></select>
+    </label>
+  </div>
+  <div class="viewer">
+    <button class="nav prev" id="prev" type="button" aria-label="Previous card">‹</button>
+    <div class="stage"><canvas id="card" width="1080" height="1920" aria-live="polite"></canvas></div>
+    <button class="nav next" id="next" type="button" aria-label="Next card">›</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="actions">
+    <button class="primary" id="share" type="button">Share this card</button>
+    <button class="ghost" id="save" type="button">Download</button>
+    <button class="ghost" id="saveAll" type="button">Download all</button>
+  </div>
+  <p class="note">Names appear on the cards exactly as saved in the phone that exported the chat.</p>
+</main>
+
+<script src="analyzer.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

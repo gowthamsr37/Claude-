@@ -1,0 +1,52 @@
+@font-face {
+  font-family: 'Jakarta';
+  src: url('../fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800; font-display: swap;
+}
+:root {
+  --bg: #120b2e; --panel: #1d1446; --ink: #f6f3ff; --muted: #c4bce8;
+  --accent: #ff7a59; --accent2: #7c5cff; --line: #3a2f73;
+  font-family: Jakarta, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 700px at 80% -10%, #3b1f7a 0%, transparent 60%), var(--bg); color: var(--ink); }
+[hidden] { display: none !important; }
+.screen { max-width: 980px; margin: 0 auto; padding: 24px 20px 48px; }
+.brand { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+.brand span { color: var(--accent); }
+.hero { max-width: 560px; margin: 48px auto 0; text-align: center; }
+h1 { font-size: clamp(36px, 7vw, 56px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px; }
+.lead { color: var(--muted); font-size: 18px; line-height: 1.55; margin: 0 0 32px; }
+.drop { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 36px 20px; border: 2px dashed #6d5bd0; border-radius: 20px; background: rgba(124, 92, 255, 0.12); cursor: pointer; transition: background .2s, border-color .2s; }
+.drop:hover, .drop.over { background: rgba(124, 92, 255, 0.22); border-color: var(--accent); }
+.drop:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.drop strong { font-size: 19px; }
+.drop span { color: var(--muted); font-size: 14px; }
+.link { margin-top: 16px; background: none; border: 0; color: #ffb59f; font: inherit; font-size: 16px; text-decoration: underline; cursor: pointer; min-height: 44px; }
+.error { color: #ffb4b4; background: rgba(255, 80, 80, 0.12); border-radius: 12px; padding: 12px 16px; }
+.privacy { display: flex; gap: 12px; align-items: flex-start; text-align: left; margin-top: 28px; padding: 16px 18px; border-radius: 16px; background: var(--panel); color: var(--muted); font-size: 15px; line-height: 1.5; }
+.privacy svg { flex-shrink: 0; color: #7ee2b8; margin-top: 2px; }
+.privacy p { margin: 0; } .privacy strong { color: var(--ink); }
+.howto { max-width: 560px; margin: 28px auto 0; background: var(--panel); border-radius: 16px; padding: 4px 18px; }
+.howto summary { cursor: pointer; padding: 14px 0; font-weight: 600; min-height: 44px; }
+.howto ol { color: var(--muted); line-height: 1.6; padding-left: 20px; margin: 0 0 16px; }
+.howto b { color: var(--ink); }
+
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.year { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; }
+select { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; min-height: 44px; }
+.viewer { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; }
+.stage { width: min(380px, 78vw); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+.stage canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.nav { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 28px; line-height: 1; cursor: pointer; }
+.nav:disabled { opacity: .35; cursor: default; }
+.dots { display: flex; justify-content: center; gap: 6px; margin: 16px 0; flex-wrap: wrap; }
+.dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; }
+.dots button[aria-current="true"] { background: var(--accent); width: 24px; border-radius: 6px; }
+.actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.primary, .ghost { min-height: 48px; padding: 0 20px; border-radius: 12px; font: 600 16px Jakarta, system-ui, sans-serif; cursor: pointer; }
+.primary { background: var(--accent); color: #1a0d05; border: 0; }
+.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
+@media (max-width: 520px) { .nav { display: none; } .stage { width: 86vw; } }
