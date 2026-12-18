@@ -373,7 +373,19 @@
     if (e.key === 'ArrowRight') show(index + 1);
     if (e.key === 'ArrowLeft') show(index - 1);
   });
-  $('save').addEventListener('click', async () => download(await cardBlob(index), 'chat-wrapped-' + (index + 1) + '.png'));
+  let previewUrl = null;
+  async function openSave(i) {
+    const blob = await cardBlob(i);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(blob);
+    $('preview').src = previewUrl;
+    $('dl').href = previewUrl; $('dl').download = 'chat-wrapped-' + (i + 1) + '.png';
+    $('overlay').hidden = false; $('close').focus();
+  }
+  $('close').addEventListener('click', () => { $('overlay').hidden = true; $('save').focus(); });
+  $('overlay').addEventListener('click', (e) => { if (e.target.id === 'overlay') $('overlay').hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('overlay').hidden = true; });
+  $('save').addEventListener('click', () => openSave(index));
   $('saveAll').addEventListener('click', async () => {
     for (let i = 0; i < cards.length; i++) {
       download(await cardBlob(i), 'chat-wrapped-' + (i + 1) + '.png');
@@ -383,9 +395,13 @@
   $('share').addEventListener('click', async () => {
     const blob = await cardBlob(index);
     const file = new File([blob], 'chat-wrapped.png', { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: 'Our chat, wrapped' }); } catch (_) { /* cancelled */ }
-    } else download(blob, 'chat-wrapped-' + (index + 1) + '.png');
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Our chat, wrapped' });
+        return;
+      }
+    } catch (err) { if (err && err.name === 'AbortError') return; }
+    openSave(index); // no share sheet here: show the image to save instead
   });
 
   // Redraw once the web font is in, so the first card uses it.

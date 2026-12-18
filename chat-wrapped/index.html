@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chat Wrapped · your WhatsApp chat, as a story</title>
+<meta name="claude:search" content="A WhatsApp chat analyser that turns an exported chat into Instagram-story cards, like a year-in-review wrapped. You choose a chat export and swipe through colourful cards with message counts, peak hours, streaks, top emojis, reply speed and awards. Everything runs on the device.">
 <meta name="description" content="Turn a WhatsApp chat export into shareable story cards. Runs entirely in your browser: your chat never leaves your phone.">
 <meta name="theme-color" content="#120b2e">
 <link rel="stylesheet" href="style.css">
@@ -55,11 +56,19 @@
   <div class="dots" id="dots"></div>
   <div class="actions">
     <button class="primary" id="share" type="button">Share this card</button>
-    <button class="ghost" id="save" type="button">Download</button>
+    <button class="ghost" id="save" type="button">Save image</button>
     <button class="ghost" id="saveAll" type="button">Download all</button>
   </div>
   <p class="note">Names appear on the cards exactly as saved in the phone that exported the chat.</p>
 </main>
+
+<div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Save this card">
+  <div class="sheet">
+    <img id="preview" alt="Story card image">
+    <p>On a phone, long-press the image and choose <b>Save</b> or <b>Add to Photos</b>.</p>
+    <div class="actions"><a class="primary" id="dl" download="chat-wrapped.png" href="#">Download PNG</a><button class="ghost" id="close" type="button">Close</button></div>
+  </div>
+</div>
 
 <script src="analyzer.js"></script>
 <script src="sample.js"></script>

@@ -50,3 +50,8 @@ select { background: var(--panel); color: var(--ink); border: 1px solid var(--li
 .ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 .note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
 @media (max-width: 520px) { .nav { display: none; } .stage { width: 86vw; } }
+.overlay { position: fixed; inset: 0; background: rgba(8, 4, 24, 0.85); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+.sheet { background: var(--panel); border-radius: 20px; padding: 20px; max-width: 420px; width: 100%; text-align: center; max-height: 100%; overflow: auto; }
+.sheet img { width: min(260px, 60vw); border-radius: 14px; display: block; margin: 0 auto; }
+.sheet p { color: var(--muted); font-size: 15px; line-height: 1.5; }
+a.primary { display: inline-flex; align-items: center; text-decoration: none; }
