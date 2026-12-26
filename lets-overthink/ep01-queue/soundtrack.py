@@ -1,5 +1,5 @@
 """Original music + effects, mixed under the narration. Usage: soundtrack.py <narr.wav> <intro.wav> <out.wav>"""
-import sys, json, pathlib, numpy as np, soundfile as sf
+import sys, re, json, pathlib, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, resample_poly
 SR = 48000; D = pathlib.Path(__file__).parent; C = json.load(open(D/'cues.json')); N = int(C['END']*SR); rng = np.random.default_rng(3)
 mus = np.zeros((N, 2), 'f4'); fx = np.zeros((N, 2), 'f4'); tt = lambda s: np.arange(int(s*SR))/SR
@@ -50,8 +50,18 @@ P('f1', thud(42, 1.2), .9); P('f2.1', thud(50, .8), .6); P('f2.1', whoosh(.4), .
 for i in range(4): put(fx, C['f4']+.1+i*.62, pop(620), .16)
 P('f5.1', pop(500), .25, 1); P('f5.1', ding(1568, .7), .13, 2.6); P('f7.1', thud(80), .4); P('f8.1', thud(95), .4); P('f9', thud(60, .5), .6); P('f10', pop(380), .2, 1.2); [P('f11', tick(900+20*i), .16, 1.6+i*.09) for i in range(31)]; P('f12.1', ding(1047, 1.4), .26); P('f12.1', thud(60, .6), .5); P('f13.1', ding(784, 1.6), .18, .4); P('f13.1', whoosh(.3), .25, .9)
 [P('g1.1', pop(400+(i*137) % 400), .13, .35+i*.2) for i in range(7)]; P('g2', whoosh(2), .16, 1.6); [P('g3', pop(700-60*i), .13, .4+i*.15) for i in range(7)]; P('g4', thud(65, .5), .8, 1.9); P('g6', thud(50, .8), .4); P('g6.1', thud(50, .8), .5); flow(C['g7']+1.6, C['g8']+.6, .35, .05); P('g8', whoosh(1.6), .14, .3); P('g8.1', pop(560), .25); P('g8.1', pop(480), .25, .35)
-P('h1.1', pop(520), .28, .2); P('h2', pop(600), .28, .2); P('h3', pop(700), .28, .2); P('h4', ding(784), .14); P('h4.1', thud(60), .4, .6); P('h5', pop(520), .2)
-z = C['h6_end']-.1; P('h6', whoosh(.6), .2, 1.0); put(fx, z, thud(65), .55); flow(z+.3, C['END']-.5, .17, .07); put(fx, C['END']-.7, pop(1100, .06), .3); put(fx, C['END']-.45, thud(55, .4), .6)
+P('h1.1', pop(520), .28, .2); P('h2', pop(600), .28, .2); P('h3', pop(700), .28, .2); 
+# the ending: a fall, a landing on the button, a bell, cheers
+P('h4', whoosh(.9), .22, .1); P('h4', thud(55, .6), .95, 1.0); P('h4', pop(520), .3, 1.0); [P('h4', ding(f, 1.5), .16, 1.9+i*.09) for i, f in enumerate((1047, 1319, 1568))]
+for i in range(3): P('h4', ding(1760, .5), .07, 2.6+i*.18)
+[P('h4', pop(500+(i*173) % 500, .08), .10, 1.4+i*.13, (-1)**i*.5) for i in range(16)]; put(fx, C['END']-.75, whoosh(.5), .2); put(fx, C['END']-.22, thud(55, .2), .5)
+# title cards: whoosh in, dial swing, landing chord that climbs one step per level
+for i in range(5):
+    k = f'L{i+1}'; P(k, whoosh(.5), .3, -.12); P(k, thud(70), .6, .3); [P(k, tick(1300+120*j), .14, .38+j*.05) for j in range(8)]; [P(k, ding([523, 587, 659, 784, 554][i]*m, 1.2), .11, .5) for m in (1, 1.25 if i < 4 else 1.189, 1.5)]
+# a soft whoosh under every scene change
+for k, tr in re.findall(r"^\['([^']+)',\{tr:'(\w+)'", open(D/'film/scenes.js').read(), re.M):
+    if k[0] != 'L': P(k, whoosh({'iris': .45, 'push': .4, 'whip': .3, 'zoom': .3}[tr]), {'whip': .2}.get(tr, .12), -.14)
+P('e2.1', pop(640), .2, 2.4); P('e3', whoosh(.4), .15, -.2); [P('f6', tick(1700), .07, .8+i*.449) for i in range(20)]; P('f11', pop(300), .2, .75); P('c3.1', thud(60), .5, .75); P('b8', thud(110), .3, 1.75); P('b8', thud(110), .3, 1.95); P('g5.1', thud(55, .5), .6, 1.1); P('a7.1', whoosh(.5), .2, .9)
 # --- music: plucked loop, a different mood for each level ---
 def pluck(f, s=.5, b=.35): t = tt(s); return (np.sin(2*np.pi*f*t)+b*np.sin(4*np.pi*f*t)*np.exp(-t*14)+.12*np.sin(12*np.pi*f*t)*np.exp(-t*40))*np.exp(-t*8)*np.minimum(1, t*500)
 def bass(f, s=.38): t = tt(s); return np.tanh(1.6*np.sin(2*np.pi*f*t))*np.exp(-t*6)*np.minimum(1, t*200)
@@ -80,12 +90,12 @@ for i in range(int((C['g6']-1-C['f1'])/8)):       # level 5: low pulse and pads
     for k in range(8): put(mus, a+k, thud(48, .4).astype('f4'), .16 if k % 4 == 0 else .10)
 groove(C['f6'], C['f9'], MIN, 104, .6, 12, drums=1, bs=0); groove(C['g1'], C['g4']-.1, MAJ, 96, .8, 13)
 for m in (36, 48, 55, 60, 64): put(mus, C['g6']-.1, note(pad, m, 5.2), .06)
-groove(C['g7'], C['g8_end'], MAJ, 92, .75, 14, drums=0); groove(C['h1'], C['h6_end']-.3, MAJ, 104, 1, 15, lead=1)
+groove(C['g7'], C['g8_end'], MAJ, 92, .75, 14, drums=0); groove(C['h1'], C['END']-.35, MAJ, 104, 1, 15, lead=1)
 # --- mix: duck music under the voice ---
 v, r0 = sf.read(sys.argv[1]); v = resample_poly(v, 2, 1)[:N]; v = np.pad(v, (0, N-len(v)))
 v = sosfilt(butter(2, 75, 'high', fs=SR, output='sos'), v); rms = np.sqrt(np.mean(v[np.abs(v) > .01]**2)); v *= .16/rms
 env = np.sqrt(sosfilt(butter(1, 5, fs=SR, output='sos'), v**2).clip(0)); duck = 1/(1+env*13)
-IN, r1 = sf.read(sys.argv[2]); i0 = round(1774/60*SR); bus = mus*duck[:, None]*1.15+fx*(.55+.45*duck[:, None])*.75; bus[i0:i0+len(IN)] += IN*.62
+IN, r1 = sf.read(sys.argv[2]); i0 = round(round(C['INTRO']*60)/60*SR); bus = mus*duck[:, None]*1.15+fx*(.55+.45*duck[:, None])*.75; bus[i0:i0+len(IN)] += IN*.62
 y = np.tanh((bus+v[:, None])*1.05); y[-int(.05*SR):] *= np.linspace(1, 0, int(.05*SR))[:, None]
 sf.write(sys.argv[3], y, SR, subtype='PCM_24')
 q = env > .03; R = lambda x: 20*np.log10(np.sqrt(np.mean(x**2))+1e-9); print('voice %.1f dB, music+fx under voice %.1f dB, in gaps %.1f dB, peak %.2f' % (R(v[q]), R(bus[q]), R(bus[~q]), np.abs(y).max()))

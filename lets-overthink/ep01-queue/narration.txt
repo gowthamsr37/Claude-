@@ -13,7 +13,7 @@ You're not unlucky. You're not cursed. I simulated one million trips to the supe
 Let's overthink it.
 
 
-[0:30 Level 1: Normal Person]
+[0:32 Level 1: Normal Person]
 
 Let's start simple. Three lines. Five people in each. They look identical, so you pick one.
 
@@ -27,7 +27,7 @@ With ten lines, it's one in ten. So nine times out of ten, somebody, somewhere, 
 And here's the cruel part. You don't watch the average line. You watch the fastest one. Nobody has ever stood in a supermarket and whispered, "Wow. Look how slow line two is."
 
 
-[1:20 Level 2: Slightly Concerned]
+[1:11 Level 2: Slightly Concerned]
 
 Okay, but one in three isn't never. You should win sometimes. So why does it feel like you never do?
 
@@ -44,7 +44,7 @@ Why so low? Partly because you're up against two lines at once. But there's some
 Good queues are short memories. Bad queues are long ones. So your life in queues really is mostly made of the slow ones.
 
 
-[2:25 Level 3: Drawing Diagrams]
+[2:08 Level 3: Drawing Diagrams]
 
 And it's not just supermarkets. It's traffic, too.
 
@@ -58,7 +58,7 @@ Because when you overtake, five cars disappear behind you in a second. Done. Gon
 Your wins vanish behind you. Your losses park in front of you.
 
 
-[3:15 Level 4: Has a Spreadsheet]
+[2:52 Level 4: Has a Spreadsheet]
 
 So can we actually beat this? Yes. But you have to stop counting people.
 
@@ -76,7 +76,7 @@ I tested it a million times. If you just join the line with the fewest people, y
 Compared with picking at random, it saves you about two and a half minutes per trip. You'll spend all of it doing maths in public. Worth it.
 
 
-[4:50 Level 5: Please Go Outside]
+[4:12 Level 5: Please Go Outside]
 
 But now let's really overthink it. Because we've been trying to win the race. What if the problem... is the race?
 
@@ -95,7 +95,7 @@ With the snake? Zero. Not low. Zero. It can't happen.
 The snake barely fixes the waiting. It fixes the injustice.
 
 
-[5:55 The real answer]
+[5:12 The real answer]
 
 There's a famous story about an airport in Houston. Passengers kept complaining about waiting for their bags. So the airport supposedly moved the arrival gates further away. Same bags. Much longer walk. And the complaints almost disappeared.
 
@@ -105,11 +105,7 @@ We don't hate waiting. We hate waiting while somebody else isn't.
 So next time you're stuck, and the other line is flying, look a little closer. Because there's probably someone in that line, looking at yours, thinking exactly the same thing.
 
 
-[6:35 Payoff and tease]
+[5:53 Payoff and subscribe]
 
 So here's everything we learned. Don't count people: count items, and add fourteen for each person. If there's one big snake, trust the snake. And if you're losing? You're not cursed. You're just one of three.
-Next time: how many people should you date before you settle down? Mathematicians actually have a number. And it's a little bit terrifying.
-
-I'm going to go and buy milk. I'll see you in about six minutes.
-
-Eight, if I pick the line.
+Make sure to subscribe for more overthinking videos.

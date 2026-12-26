@@ -4,6 +4,7 @@
 **How to read this:** lines starting with `>` are spoken. Everything else is picture, sound or on-screen text.
 **Visual world:** flat yellow and ink. Shoppers are dots with one eye, like the logo. YOU are the red dot.
 **Running gag:** the Overthinking Level meter, top right.
+**Colour worlds:** every level has its own background and title card: 1 yellow, 2 orange, 3 cream, 4 teal, 5 dark. Houston is sky blue. The recap returns to yellow. YOU is always red with a white outline, and nobody in the crowd is red.
 
 ---
 
@@ -29,7 +30,7 @@
 
 **Play:** `intro/intro-4k60.mp4`
 
-## 0:30 Level 1: Normal Person
+## 0:32 Level 1: Normal Person
 
 **Meter:** NORMAL PERSON
 **Visual:** Three identical lines, five shoppers each. Finish-line tape at the exits, like a horse race.
@@ -50,7 +51,7 @@
 
 **On screen:** `Chance yours is fastest = 1 ÷ number of lines`
 
-## 1:20 Level 2: Slightly Concerned
+## 1:11 Level 2: Slightly Concerned
 
 **Meter:** SLIGHTLY CONCERNED
 **Visual:** One supermarket becomes ten, then a thousand, then a glowing field of a million tiny races.
@@ -77,7 +78,7 @@
 
 **On screen:** `52% behind | 36% tied | 12% winning`, small print: `share of waiting time, 1,000,000 simulated trips`
 
-## 2:25 Level 3: Drawing Diagrams
+## 2:08 Level 3: Drawing Diagrams
 
 **Meter:** DRAWING DIAGRAMS
 **Visual:** The checkout lines tilt and become two lanes of traffic. The dots become cars.
@@ -98,7 +99,7 @@
 
 **Beat:** two seconds of silence. This is the quote line, so let it land.
 
-## 3:15 Level 4: Has a Spreadsheet
+## 2:52 Level 4: Has a Spreadsheet
 
 **Meter:** HAS A SPREADSHEET
 **Visual:** Hard cut. Red dot now wears tiny glasses. Two lines: one shopper with a mountain of food, and four shoppers with small baskets.
@@ -129,7 +130,7 @@
 
 **On screen, small:** `Simulated: 3 lines, 2 to 6 people each. Real shops also have coupons.`
 
-## 4:50 Level 5: Please Go Outside
+## 4:12 Level 5: Please Go Outside
 
 **Meter:** PLEASE GO OUTSIDE
 **Visual:** The room goes dark. Only the lines glow. Music drops to a low pulse.
@@ -156,7 +157,7 @@
 >
 > The snake barely fixes the waiting. It fixes the *injustice*.
 
-## 5:55 The real answer
+## 5:12 The real answer
 
 **Meter:** needle trembles, then slowly falls
 **Visual:** An airport drawn in one continuous line. The path to the baggage belt stretches longer and longer.
@@ -171,21 +172,15 @@
 
 > So next time you're stuck, and the other line is flying, look a little closer. Because there's probably someone in *that* line, looking at yours, thinking exactly the same thing.
 
-## 6:35 Payoff and tease
+## 5:53 Payoff and subscribe
 
 **Visual:** Three rules stamp on screen, one per sentence.
 
 > So here's everything we learned. Don't count people: count items, and add fourteen for each person. If there's one big snake, trust the snake. And if you're losing? You're not cursed. You're just one of three.
 
-**Visual:** A heart-shaped queue appears. The red dot joins it and checks its watch.
+> Make sure to subscribe for more overthinking videos.
 
-> Next time: how many people should you date before you settle down? Mathematicians actually have a number. And it's a little bit terrifying.
->
-> I'm going to go and buy milk. I'll see you in about six minutes.
->
-> Eight, if I pick the line.
-
-**Visual:** The red dot picks a line. It freezes. The other line starts to fly. The eye slowly turns to camera. Blink. Cut to black.
+**Visual:** YOU drops from the sky onto a giant red SUBSCRIBE button, right on the word "subscribe". It turns to SUBSCRIBED, the bell swings, the crowd cheers. Hold about six seconds, which leaves room for a YouTube end screen. A circle closes on YOU.
 
 ---
 
@@ -204,9 +199,21 @@
 
 **Description:** You pick the shortest line, and it instantly stops moving. Bad luck, or maths? I simulated one million supermarket trips to find out why the other queue always feels faster, and the simple trick that helps you pick the right one.
 
+**Chapters (paste under the description):**
+```
+0:00 Why the other line always wins
+0:32 Level 1: Normal Person
+1:11 Level 2: Slightly Concerned
+2:08 Level 3: Drawing Diagrams
+2:52 Level 4: Has a Spreadsheet
+4:12 Level 5: Please Go Outside
+5:12 The airport story
+5:53 What we learned
+```
+
 **Pinned comment:** Be honest: Line A (1 person, 100 items) or Line B (4 people, 20 items each)? What did you pick before the answer?
 
-**Shorts to cut:** the 12% bar (1:20 to 2:25), the cart quiz (3:15 to 4:25), the snake (4:50 to 5:55)
+**Shorts to cut:** the 12% bar (1:11 to 2:08), the cart quiz (2:52 to 3:43), the snake (4:12 to 5:12)
 
 ---
 

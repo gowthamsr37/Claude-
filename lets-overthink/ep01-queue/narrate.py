@@ -47,7 +47,7 @@ t = 0.35; out = [np.zeros(int(t*SR), 'f4')]; cues = {}; subs = []
 def add(x):
     global t; out.append(x.astype('f4')); t += len(x)/SR
 for r, x, cut in zip(rows, audio, cuts):
-    if x is None: cues['INTRO'] = t; add(np.zeros(3*SR)); continue
+    if x is None: cues[r[0]] = round(t, 3); add(np.zeros(int((3 if r[0] == 'INTRO' else 1.55)*SR))); continue
     parts = r[1].split(' | '); b = [0]+cut+[len(x)]
     for i, p in enumerate(parts):
         key = r[0]+(f'.{i}' if i else ''); on = b[i]+int(np.argmax(np.abs(x[b[i]:b[i+1]]) > .02)); cues[key] = round(t+(on-b[i])/SR, 3); s = t

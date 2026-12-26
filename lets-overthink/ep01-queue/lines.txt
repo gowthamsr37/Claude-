@@ -9,6 +9,7 @@ c7 ~ I simulated one million trips to the supermarket, and the maths really is a
 c8 ~ But there's also a way to beat it. ~ .4
 c9 ~ Let's overthink it. ~ .35
 INTRO
+L1
 a1 ~ Let's start simple. Three lines. Five people in each. | They look identical, so you pick one. ~ .3
 a2 ~ What are the chances you picked the fastest? ~ .7
 a3 ~ One in three. ~ .5
@@ -17,6 +18,7 @@ a5 ~ And two times out of three, at least one of them beats you. ~ .5
 a6 ~ With ten lines, it's one in ten. | So nine times out of ten, somebody, somewhere, is having a better day than you. ~ .5
 a7 ~ And here's the cruel part. | You don't watch the average line. You watch the fastest one. ~ .3
 a8 ~ Nobody has ever stood in a supermarket and whispered, | "Wow. Look how slow line two is." ~ .7
+L2
 b1 ~ Okay, but one in three isn't never. You should win sometimes. | So why does it feel like you never do? ~ .45
 b2 ~ I ran those three lines one million times. | Every shopper got a random basket. | Every cashier got a random speed. ~ .3
 b3 ~ And I measured something slightly unhinged: | at any given moment, while you're standing there, are you winning? ~ .6
@@ -29,6 +31,7 @@ b9 ~ When your line is fast, you leave. | You pay, you walk out, you forget it e
 b10 ~ But when your line is slow, you live there. | You have an address now. | You get mail. ~ .6
 b11 ~ Good queues are short memories. Bad queues are long ones. ~ .3
 b12 ~ So your life in queues really is mostly made of the slow ones. ~ .7
+L3
 d1 ~ And it's not just supermarkets. It's traffic, too. ~ .4
 d2 ~ In 1999, two researchers looked at why the next lane always seems faster. ~ .3
 d3 ~ They showed student drivers a video, filmed from a car that was actually going slightly faster than the lane next to it. ~ .4
@@ -38,7 +41,8 @@ d6 ~ Because when you overtake, five cars disappear behind you in a second. | Do
 d7 ~ But when you get overtaken, those cars go past slowly. ~ .15
 d8 ~ One. | By one. | By one. ~ .3
 d9 ~ And then they sit there, in front of you, where you can see them. ~ .7
-d10 ~ Your wins vanish behind you. | Your losses park in front of you. ~ 1.9
+d10 ~ Your wins vanish behind you. | Your losses park in front of you. ~ 1.5
+L4
 e1 ~ So, can we actually beat this? | Yes. But you have to stop counting people. ~ .5
 e2 ~ Pop quiz. | Line A: one person, with a hundred items. A cart so full, it has its own weather. ~ .35
 e3 ~ Line B: four people, with just twenty items each. ~ .35
@@ -55,6 +59,7 @@ e13 ~ I tested it a million times. | If you just join the line with the fewest p
 e14 ~ With the cheat code? | Ninety-three. ~ .5
 e15 ~ Compared with picking at random, it saves you about two and a half minutes per trip. ~ .3
 e16 ~ You'll spend all of it doing maths in public. | Worth it. ~ .9
+L5
 f1 ~ But now, let's really overthink it. ~ .5
 f2 ~ Because we've been trying to win the race. | What if the problem, is the race? ~ .7
 f3 ~ Take three separate lines, and turn them into one. | One long snake. ~ .3
@@ -79,6 +84,4 @@ g8 ~ Because there's probably someone in that line, looking at yours, | thinking
 h1 ~ So here's everything we learned. | Don't count people. Count items, and add fourteen for each person. ~ .35
 h2 ~ If there's one big snake, trust the snake. ~ .35
 h3 ~ And if you're losing? You're not cursed. | You're just one of three. ~ .7
-h4 ~ Next time: how many people should you date, before you settle down? | Mathematicians actually have a number. And it's a little bit terrifying. ~ .6
-h5 ~ I'm going to go and buy milk. I'll see you in about six minutes. ~ .6
-h6 ~ Eight, if I pick the line. ~ 4.0
+h4 ~ Make sure to subscribe for more overthinking videos. ~ 6.0
