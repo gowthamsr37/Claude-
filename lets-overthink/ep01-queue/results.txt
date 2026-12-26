@@ -1,0 +1,16 @@
+A) 1,000,000 trips, 3 equal lines of 5: mine fastest 33.38%, slowest 33.33%, mean wait 8.42 min, fastest line 6.64 min, slowest 10.38, loss vs fastest 1.78 min
+   share of waiting minutes spent in a line that was not fastest: 73.67%
+B) random: mean wait 6.74 min, picked fastest 33.3%
+B) fewest people: mean wait 4.71 min, picked fastest 71.1%
+B) fewest items: mean wait 4.32 min, picked fastest 85.2%
+B) items + 14 per person: mean wait 4.23 min, picked fastest 92.6%
+   of waiting time: some line ahead 52.24%, tied for lead 36.03%, strictly winning 11.73%
+   2 lines -> chance yours is fastest 50.0%
+   3 lines -> chance yours is fastest 33.3%
+   5 lines -> chance yours is fastest 20.0%
+   10 lines -> chance yours is fastest 10.0%
+B) items + 10 per person: mean wait 4.23 min, picked fastest 92.1%
+B) perfect foresight: mean wait 4.20 min, picked fastest 100.0%
+C) 3 tills 85% busy, random: mean wait 6.48 min, sd 7.34, 95th pct 21.45, over 10 min 22.9%, someone who came later served first 57.5%
+C) 3 tills 85% busy, shortest: mean wait 2.09 min, sd 2.71, 95th pct 7.61, over 10 min 2.1%, someone who came later served first 30.8%
+C) 3 tills 85% busy, single: mean wait 1.89 min, sd 2.44, 95th pct 6.85, over 10 min 1.5%, someone who came later served first 0.0%
