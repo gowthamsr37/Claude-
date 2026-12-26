@@ -1,111 +1,114 @@
-[0:00 Cold open]
-
-You pick the shortest line. Instantly, it stops moving.
-
-The woman in front of you has a coupon. From 2009. The cashier is calling a manager. The manager is calling his manager.
-
-And the other line? Flying.
-
-So you switch. And now your old line is flying.
-
-You're not unlucky. You're not cursed. I simulated one million trips to the supermarket, and the maths really is against you. But there's also a way to beat it.
-
+This is you.
+This is Kevin.
+KEVIN: Hi!
+Kevin got in line after you. Kevin is leaving.
+KEVIN: Bye!
+You are still here. Behind a woman with a coupon. From 2009.
+CASHIER: Manager!
+MANAGER: Manager!
+MANAGER'S MANAGER: Yes?
+So you switch lines. And now, the old one is flying.
+This happens every single time. And it isn't bad luck. It's math.
+I simulated one million trips to the supermarket, to find out why you lose, how to win, and why the best line ever designed is one that nobody dares to use.
 Let's overthink it.
-
-
-[0:32 Level 1: Normal Person]
-
-Let's start simple. Three lines. Five people in each. They look identical, so you pick one.
-
+Three lines. Five people in each. They look identical, so you pick one. Kevin picks another.
+KEVIN: Hello again.
 What are the chances you picked the fastest?
-
 One in three.
-
-That's it. That's the first secret. You're not racing the other line. You're racing all the other lines. And two times out of three, at least one of them beats you.
+That's it. That's the first secret. You're not racing the other line. You're racing all the other lines.
+And two times out of three, at least one of them beats you.
 With ten lines, it's one in ten. So nine times out of ten, somebody, somewhere, is having a better day than you.
-
-And here's the cruel part. You don't watch the average line. You watch the fastest one. Nobody has ever stood in a supermarket and whispered, "Wow. Look how slow line two is."
-
-
-[1:11 Level 2: Slightly Concerned]
-
+And here's the cruel part. You don't watch the average line. You watch the fastest one. You watch Kevin.
+Nobody has ever stood in a supermarket and whispered, "Wow. Look how slow line two is."
 Okay, but one in three isn't never. You should win sometimes. So why does it feel like you never do?
-
-I ran those three lines one million times. Every shopper got a random basket. Every cashier got a random speed. And I measured something slightly unhinged: at any given moment while you're standing there, are you winning?
+I ran those three lines one million times. Every shopper got a random basket. Every cashier got a random speed.
+And I measured something slightly unhinged: at any given moment, while you're standing there, are you winning?
 Fifty-two percent of the time, at least one other line is ahead of you.
-
 Thirty-six percent of the time, you're tied for the lead.
-
-And you're clearly winning... twelve percent of the time.
-
+And you're clearly winning twelve percent of the time.
 Twelve!
-Why so low? Partly because you're up against two lines at once. But there's something sneakier. When your line is fast, you leave. You pay, you walk out, you forget it ever happened. But when your line is slow, you live there. You have an address now. You get mail.
-
-Good queues are short memories. Bad queues are long ones. So your life in queues really is mostly made of the slow ones.
-
-
-[2:08 Level 3: Drawing Diagrams]
-
+Partly, that's because you're up against two lines at once. But there's something sneakier.
+When your line is fast, you leave. You pay, you walk out, you forget it ever happened.
+But when your line is slow, you live there. You have an address now. You get mail.
+Good lines are short memories. Bad lines are long ones.
+So your life in lines really is mostly made of the slow ones.
+Fine. So when your line is slow, you switch. Obviously.
+Please don't.
+A Harvard professor put people in virtual lines, and let them change lines.
+Almost everyone who switched was standing in last place. And on average, the switchers waited fifty-seven seconds longer.
+So I tested it too. You spot a line that's moving faster, and you go for it. But if just one person gets there before you, you end up slower about seven times out of ten.
+Because you didn't join the front of the fast line. You joined the back of it.
+KEVIN: Nice try!
 And it's not just supermarkets. It's traffic, too.
-
-In 1999, two researchers looked at why the next lane always seems faster. They showed student drivers a video, filmed from a car that was actually going slightly faster than the lane next to it.
-
+In 1999, two researchers looked at why the next lane always seems faster.
+They showed student drivers a video, filmed from a car that was actually going slightly faster than the lane next to it.
 Seventy percent of them said the other lane was faster.
-
 They were winning. And they still felt like they were losing.
-Because when you overtake, five cars disappear behind you in a second. Done. Gone. But when you get overtaken, those cars go past slowly, one... by... one... and then they sit there, in front of you, where you can see them.
-
+Because when you pass people, five cars disappear behind you in a second. Done. Gone.
+But when people pass you, those cars go past slowly.
+One.
+By one.
+By one.
+And then they sit there, in front of you, where you can see them.
 Your wins vanish behind you. Your losses park in front of you.
-
-
-[2:52 Level 4: Has a Spreadsheet]
-
-So can we actually beat this? Yes. But you have to stop counting people.
-
-Pop quiz. Line A: one person, with a hundred items. A cart so full it has its own weather. Line B: four people, with just twenty items each.
-
+So, can we actually beat this? Yes. But you have to stop counting people.
+Pop quiz. Line A: one person, with a hundred items. A cart so full, it has its own weather.
+Line B: four people, with just twenty items each.
 Which one do you pick? You have three seconds.
-If you said Line B, congratulations. You're still in the shop.
-
-A maths teacher named Dan Meyer looked at real checkout data. Each item takes about three seconds. But each person costs around forty-one seconds before you even count their items. Hello. Do you have a card? Where's my card? It's in the other bag. Goodbye.
-So the monster cart takes about five minutes, forty seconds. The four small baskets? Six forty-five. The scary line wins by a minute.
-
-Which gives us a cheat code. One person costs about the same as fourteen items. So: count the items, then add fourteen for every person.
-I tested it a million times. If you just join the line with the fewest people, you find the fastest one seventy-one percent of the time. With the cheat code? Ninety-three.
-
-Compared with picking at random, it saves you about two and a half minutes per trip. You'll spend all of it doing maths in public. Worth it.
-
-
-[4:12 Level 5: Please Go Outside]
-
-But now let's really overthink it. Because we've been trying to win the race. What if the problem... is the race?
-
-Take three separate lines, and turn them into one. One long snake. Whoever's at the front goes to the next free cashier.
-It looks horrible. It looks like the queue for a theme park where the ride is paying for milk.
-
-So I simulated both. Same shoppers, same cashiers, more than a million visits. Average wait with separate lines, where everyone joins the shortest: two minutes, five seconds. With the snake: one minute, fifty-three.
-
+If you said Line B, congratulations. You're still in the store.
+A math teacher named Dan Meyer looked at real checkout data. Each item takes about three seconds.
+But each person costs around forty-one seconds, before you even count their items.
+CASHIER: Hello!
+CASHIER: Do you have a card?
+CUSTOMER: Where's my card? It's in the other bag.
+CASHIER: Goodbye!
+So the monster cart takes about five minutes, forty seconds. The four small baskets? Six forty-five.
+The scary line wins, by a minute.
+Which gives us a cheat code. One person costs about the same as fourteen items.
+So: count the items, then add fourteen for every person.
+I tested it a million times. If you just join the line with the fewest people, you find the fastest one seventy-one percent of the time.
+With the cheat code? Ninety-three.
+And that means the express lane can be a trap. Six people, six items each: almost six minutes.
+Two people with thirty-five items each? Under five.
+Compared with picking at random, the cheat code saves you about two and a half minutes per trip.
+You'll spend all of it doing math in public. Worth it.
+But now, let's really overthink it.
+Because we've been trying to win the race. What if the problem, is the race?
+Take three separate lines, and turn them into one. One long snake.
+Whoever's at the front goes to the next free cashier.
+It looks horrible. It looks like the line for a theme park, where the ride is paying for milk.
+So I simulated both. Same shoppers, same cashiers, more than a million visits.
+Average wait with separate lines, where everyone joins the shortest: two minutes, five seconds.
+With the snake: one minute, fifty-three.
 Twelve seconds. That's all you save. Almost nothing.
-
 So why do airports and banks love the snake? Look at this number instead.
-With separate lines, thirty-one percent of shoppers watched someone who arrived after them get served before them.
-
+With separate lines, thirty-one percent of shoppers watched someone who arrived after them, get served before them.
 With the snake? Zero. Not low. Zero. It can't happen.
-
 The snake barely fixes the waiting. It fixes the injustice.
-
-
-[5:12 The real answer]
-
-There's a famous story about an airport in Houston. Passengers kept complaining about waiting for their bags. So the airport supposedly moved the arrival gates further away. Same bags. Much longer walk. And the complaints almost disappeared.
-
-Now, I overthought that too, and I couldn't find solid proof it ever happened. But everyone who hears it believes it instantly. Because we all know it's true about us.
-
+And that should be the end of the video.
+But you clicked on a channel called Let's Overthink.
+Every line you've ever stood in has the same sacred rule. First come, first served.
+Two economists built a model where people choose when to show up, and compared that rule with the alternatives. It came out the worst.
+And the best? Last come, first served.
+You walk in. You're next. Someone walks in behind you. You are no longer next.
+It sounds insane. But if being early doesn't help you, nobody turns up early. No crowd at the door. No line for the line.
+And when researchers tried it with real people, the waits really did get shorter. But overall, people came out no better off.
+Because imagine it. You've waited ten minutes. You're finally at the front. And in walks...
+KEVIN: Hi!
+And that's why nobody dares to use it.
+There's a famous story about an airport in Houston. Passengers kept complaining about waiting for their bags.
+So the airport, supposedly, moved the arrival gates further away. Same bags. Much longer walk.
+And the complaints almost disappeared.
+Now, I overthought that too, and I couldn't find solid proof it ever happened.
+But everyone who hears it believes it instantly. Because we all know it's true about us.
 We don't hate waiting. We hate waiting while somebody else isn't.
-So next time you're stuck, and the other line is flying, look a little closer. Because there's probably someone in that line, looking at yours, thinking exactly the same thing.
-
-
-[5:53 Payoff and subscribe]
-
-So here's everything we learned. Don't count people: count items, and add fourteen for each person. If there's one big snake, trust the snake. And if you're losing? You're not cursed. You're just one of three.
+Which brings us back to Kevin.
+Because last Tuesday, Kevin was stuck in line. Behind a man with a coupon.
+And the line next to him was flying. And somebody walked straight past him, paid, and left.
+It was you.
+You don't remember that day. Of course you don't. You won.
+Everybody has a Kevin. And you are somebody's Kevin.
+So. Count the items, and add fourteen for each person.
+Trust the snake. And don't switch.
+And if you're losing? You're not cursed. You're just one of three.
 Make sure to subscribe for more overthinking videos.

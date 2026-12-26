@@ -19,6 +19,12 @@ def pick(_=0):
     T = (serve(r, it)*mask).sum(2); I = (it*mask).sum(2); idx = np.arange(N); best = T.min(1).mean()
     for name, s in (("random", r.random((N, 3))), ("fewest people", n+r.random((N, 3))*.01), ("fewest items", I+r.random((N, 3))*.01), ("items + 14 per person", I+14*n), ("items + 10 per person", I+10*n), ("perfect foresight", T)):
         p = s.argmin(1); print(f"B) {name}: mean wait {T[idx, p].mean()/60:.2f} min, picked fastest {np.mean(T[idx,p]==T.min(1)):.1%}")
+def switch(_=0):
+    """After 2 minutes another line is ahead, so you jump to it, with one newcomer already in front of you there."""
+    r = np.random.default_rng(7); n = 300_000; K = 5; c = serve(r, items(r, (n, 3, K+3))).cumsum(2); done = (c <= 120).sum(2)
+    me, o, w = done[:, 0], done[:, 1:].max(1), 1+done[:, 1:].argmax(1); jump = (o > me) & (me < K); stay = c[:, 0, K-1]; own = stay-c[:, 0, K-2]
+    sw = np.maximum(c[np.arange(n), w, K], 120)+own
+    print(f"D) switching after 2 min behind one newcomer: slower {np.mean(sw[jump] > stay[jump]):.1%} of the time, {np.mean((sw-stay)[jump]):.0f} s worse on average")
 def shop(a):
     mode, seed = a; r = np.random.default_rng(seed); n = 400_000; S = 3; rho = .85
     s = serve(r, items(r, n)); arr = np.cumsum(r.exponential(s.mean()/(S*rho), n)); free = [0.]*S; q = [[] for _ in range(S)]; start = np.empty(n)
@@ -39,7 +45,7 @@ def shop(a):
 if __name__ == "__main__":
     modes = ("random", "shortest", "single")
     with Ex() as ex:
-        a, b = ex.submit(race), ex.submit(pick); res = list(ex.map(shop, [(m, s) for m in modes for s in range(4)])); a.result(); b.result()
+        a, b = ex.submit(race), ex.submit(pick); d = ex.submit(switch); res = list(ex.map(shop, [(m, s) for m in modes for s in range(4)])); a.result(); b.result(); d.result()
     for m in modes:
         v = np.mean([x[1:] for x in res if x[0] == m], 0)
         print(f"C) 3 tills 85% busy, {m}: mean wait {v[0]:.2f} min, sd {v[1]:.2f}, 95th pct {v[2]:.2f}, over 10 min {v[3]:.1%}, someone who came later served first {v[4]:.1%}")

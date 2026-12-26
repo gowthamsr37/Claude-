@@ -1,4 +1,4 @@
-"""Voices lines.txt with Kokoro (af_heart). Usage: narrate.py <kokoro.onnx> <voices.bin> <out.wav>. Writes cues.json + subtitles.srt here."""
+"""Voices lines.txt with Kokoro (narrator af_heart, plus a small cast). Usage: narrate.py <kokoro.onnx> <voices.bin> <out.wav>. Writes cues.json + subtitles.srt here."""
 import sys, json, re, pathlib, numpy as np, soundfile as sf
 from concurrent.futures import ThreadPoolExecutor
 import onnxruntime as ort
@@ -7,14 +7,15 @@ D = pathlib.Path(__file__).parent; k = Kokoro(sys.argv[1], sys.argv[2]); SR = 24
 rows = [l.strip().split(' ~ ') for l in (D/'lines.txt').read_text().splitlines() if l.strip() and l[0] != '#']
 def trim(x):
     i = np.flatnonzero(np.abs(x) > .012); return x[max(0, i[0]-480):i[-1]+1700]
+CAST = {'N': ('af_heart', 'en-us'), 'K': ('am_puck', 'en-us'), 'C': ('af_bella', 'en-us'), 'M': ('am_michael', 'en-us'), 'B': ('am_onyx', 'en-us'), 'V': ('af_nova', 'en-us')}
 def voice(r):
-    if len(r) == 1: return None
-    x, _ = k.create(r[1].replace(' | ', ' '), voice='af_heart', speed=1.0, lang='en-us'); return trim(x.astype('f4'))
+    v, lang = CAST[r[3] if len(r) > 3 else 'N']; x, _ = k.create(r[1].replace(' | ', ' '), voice=v, speed=float(r[4]) if len(r) > 4 else 1.0, lang=lang)
+    x = trim(x.astype('f4')); return x*(.075/np.sqrt(np.mean(x[np.abs(x) > .01]**2)))
 C = pathlib.Path(sys.argv[3]).with_suffix('.cache'); C.mkdir(exist_ok=True); import hashlib
 _v = voice
 def voice(r):
     if len(r) == 1: return None
-    f = C/(hashlib.md5(r[1].encode()).hexdigest()+'.npy')
+    f = C/(hashlib.md5('~'.join([r[1]]+r[3:]+['v3']).encode()).hexdigest()+'.npy')
     if not f.exists(): np.save(f, _v(r))
     return np.load(f)
 with ThreadPoolExecutor(3) as ex: audio = list(ex.map(voice, rows))
@@ -37,7 +38,8 @@ def gaps(x, parts):
     out = []; idx = 0; lo = 0
     for p in parts[:-1]:
         idx += len(p.split()); j = at.get(idx); k0 = at.get(idx-1)
-        if j is None and k0 is not None: j = k0+1
+        if j is None: j = k0+1 if k0 is not None else round(len(ws)*idx/len(A))
+        j = min(max(j, 1), len(ws)-1)
         w = (ws[j-1].end+ws[j].start)/2
         z = min((z for z in g if z[0] >= lo), key=lambda z: (0 if z[0]-.12 <= w <= z[1]+.12 else abs((z[0]+z[1])/2-w)) - .3*(z[1]-z[0]))
         out.append(int((z[0]+z[1])/2*SR)); lo = z[1]
@@ -47,7 +49,7 @@ t = 0.35; out = [np.zeros(int(t*SR), 'f4')]; cues = {}; subs = []
 def add(x):
     global t; out.append(x.astype('f4')); t += len(x)/SR
 for r, x, cut in zip(rows, audio, cuts):
-    if x is None: cues[r[0]] = round(t, 3); add(np.zeros(int((3 if r[0] == 'INTRO' else 1.55)*SR))); continue
+    if x is None: cues[r[0]] = round(t, 3); add(np.zeros(int(({'INTRO': 1.4, 'L6': 3.4}.get(r[0], 1.5))*SR))); continue
     parts = r[1].split(' | '); b = [0]+cut+[len(x)]
     for i, p in enumerate(parts):
         key = r[0]+(f'.{i}' if i else ''); on = b[i]+int(np.argmax(np.abs(x[b[i]:b[i+1]]) > .02)); cues[key] = round(t+(on-b[i])/SR, 3); s = t

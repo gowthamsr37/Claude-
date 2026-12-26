@@ -14,3 +14,4 @@ B) perfect foresight: mean wait 4.20 min, picked fastest 100.0%
 C) 3 tills 85% busy, random: mean wait 6.48 min, sd 7.34, 95th pct 21.45, over 10 min 22.9%, someone who came later served first 57.5%
 C) 3 tills 85% busy, shortest: mean wait 2.09 min, sd 2.71, 95th pct 7.61, over 10 min 2.1%, someone who came later served first 30.8%
 C) 3 tills 85% busy, single: mean wait 1.89 min, sd 2.44, 95th pct 6.85, over 10 min 1.5%, someone who came later served first 0.0%
+D) switching after 2 min behind one newcomer: slower 72.9% of the time, 99 s worse on average

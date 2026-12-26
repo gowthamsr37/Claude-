@@ -1,87 +1,123 @@
-# id ~ text ~ pause after (s). "|" marks a beat inside a line: extra pause there, and its own cue (id.1, id.2 ...)
-c1 ~ You pick the shortest line. | Instantly, it stops moving. ~ .45
-c2 ~ The woman in front of you has a coupon. | From 2009. ~ .35
-c3 ~ The cashier is calling a manager. | The manager is calling his manager. ~ .5
-c4 ~ And the other line? | Flying. ~ .55
-c5 ~ So you switch. | And now, your old line is flying. ~ .55
-c6 ~ You're not unlucky. | You're not cursed. ~ .3
-c7 ~ I simulated one million trips to the supermarket, and the maths really is against you. ~ .3
-c8 ~ But there's also a way to beat it. ~ .4
-c9 ~ Let's overthink it. ~ .35
+# id ~ text ~ pause after (s) ~ voice ~ speed. "|" marks a beat inside a line: extra pause there, and its own cue (id.1, id.2 ...)
+# voices: N narrator, K Kevin, C cashier, M manager, B the manager's manager
+c1 ~ This is you. ~ .35 ~ N ~ .95
+c2 ~ This is Kevin. ~ .12 ~ N ~ .95
+k2 ~ Hi! ~ .3 ~ K ~ 1.0
+c3 ~ Kevin got in line after you. | Kevin is leaving. ~ .12
+k3 ~ Bye! ~ .4 ~ K ~ 1.0
+c4 ~ You are still here. Behind a woman with a coupon. | From 2009. ~ .3
+q1 ~ Manager! ~ .08 ~ C ~ 1.0
+q2 ~ Manager! ~ .15 ~ M ~ 1.0
+q3 ~ Yes? ~ .4 ~ B ~ .8
+c5 ~ So you switch lines. | And now, the old one is flying. ~ .45
+c6 ~ This happens every single time. | And it isn't bad luck. It's math. ~ .35
+c7 ~ I simulated one million trips to the supermarket, to find out why you lose, | how to win, | and why the best line ever designed is one that nobody dares to use. ~ .4
+c8 ~ Let's overthink it. ~ .25
 INTRO
 L1
-a1 ~ Let's start simple. Three lines. Five people in each. | They look identical, so you pick one. ~ .3
-a2 ~ What are the chances you picked the fastest? ~ .7
+a1 ~ Three lines. Five people in each. | They look identical, so you pick one. | Kevin picks another. ~ .15
+k4 ~ Hello again. ~ .4 ~ K ~ 1.0
+a2 ~ What are the chances you picked the fastest? ~ .6
 a3 ~ One in three. ~ .5
 a4 ~ That's it. That's the first secret. | You're not racing the other line. You're racing all the other lines. ~ .25
-a5 ~ And two times out of three, at least one of them beats you. ~ .5
-a6 ~ With ten lines, it's one in ten. | So nine times out of ten, somebody, somewhere, is having a better day than you. ~ .5
-a7 ~ And here's the cruel part. | You don't watch the average line. You watch the fastest one. ~ .3
+a5 ~ And two times out of three, at least one of them beats you. ~ .45
+a6 ~ With ten lines, it's one in ten. | So nine times out of ten, somebody, somewhere, is having a better day than you. ~ .45
+a7 ~ And here's the cruel part. | You don't watch the average line. You watch the fastest one. | You watch Kevin. ~ .5 ~ N ~ .97
 a8 ~ Nobody has ever stood in a supermarket and whispered, | "Wow. Look how slow line two is." ~ .7
 L2
-b1 ~ Okay, but one in three isn't never. You should win sometimes. | So why does it feel like you never do? ~ .45
+b1 ~ Okay, but one in three isn't never. You should win sometimes. | So why does it feel like you never do? ~ .4
 b2 ~ I ran those three lines one million times. | Every shopper got a random basket. | Every cashier got a random speed. ~ .3
 b3 ~ And I measured something slightly unhinged: | at any given moment, while you're standing there, are you winning? ~ .6
-b4 ~ Fifty-two percent of the time, at least one other line is ahead of you. ~ .4
-b5 ~ Thirty-six percent of the time, you're tied for the lead. ~ .4
-b6 ~ And you're clearly winning | twelve percent of the time. ~ .5
-b7 ~ Twelve! ~ .8
-b8 ~ Why so low? Partly because you're up against two lines at once. | But there's something sneakier. ~ .3
+b4 ~ Fifty-two percent of the time, at least one other line is ahead of you. ~ .35
+b5 ~ Thirty-six percent of the time, you're tied for the lead. ~ .35
+b6 ~ And you're clearly winning | twelve percent of the time. ~ .45
+b7 ~ Twelve! ~ .7
+b8 ~ Partly, that's because you're up against two lines at once. | But there's something sneakier. ~ .3
 b9 ~ When your line is fast, you leave. | You pay, you walk out, you forget it ever happened. ~ .35
-b10 ~ But when your line is slow, you live there. | You have an address now. | You get mail. ~ .6
-b11 ~ Good queues are short memories. Bad queues are long ones. ~ .3
-b12 ~ So your life in queues really is mostly made of the slow ones. ~ .7
+b10 ~ But when your line is slow, you live there. | You have an address now. | You get mail. ~ .6 ~ N ~ .95
+b11 ~ Good lines are short memories. Bad lines are long ones. ~ .3
+b12 ~ So your life in lines really is mostly made of the slow ones. ~ .7
+s1 ~ Fine. So when your line is slow, you switch. | Obviously. ~ .5
+s2 ~ Please don't. ~ .5 ~ N ~ .9
+s3 ~ A Harvard professor put people in virtual lines, and let them change lines. ~ .3
+s4 ~ Almost everyone who switched was standing in last place. | And on average, the switchers waited fifty-seven seconds longer. ~ .5
+s5 ~ So I tested it too. You spot a line that's moving faster, and you go for it. | But if just one person gets there before you, | you end up slower about seven times out of ten. ~ .45
+s6 ~ Because you didn't join the front of the fast line. | You joined the back of it. ~ .25
+k5 ~ Nice try! ~ .7 ~ K ~ 1.0
 L3
 d1 ~ And it's not just supermarkets. It's traffic, too. ~ .4
 d2 ~ In 1999, two researchers looked at why the next lane always seems faster. ~ .3
-d3 ~ They showed student drivers a video, filmed from a car that was actually going slightly faster than the lane next to it. ~ .4
-d4 ~ Seventy percent of them said the other lane was faster. ~ .5
-d5 ~ They were winning. | And they still felt like they were losing. ~ .6
-d6 ~ Because when you overtake, five cars disappear behind you in a second. | Done. Gone. ~ .4
-d7 ~ But when you get overtaken, those cars go past slowly. ~ .15
-d8 ~ One. | By one. | By one. ~ .3
-d9 ~ And then they sit there, in front of you, where you can see them. ~ .7
-d10 ~ Your wins vanish behind you. | Your losses park in front of you. ~ 1.5
+d3 ~ They showed student drivers a video, filmed from a car that was actually going slightly faster than the lane next to it. ~ .35
+d4 ~ Seventy percent of them said the other lane was faster. ~ .45
+d5 ~ They were winning. | And they still felt like they were losing. ~ .55
+d6 ~ Because when you pass people, five cars disappear behind you in a second. | Done. Gone. ~ .35
+d7 ~ But when people pass you, those cars go past slowly. ~ .15
+d8 ~ One. ~ .3 ~ N ~ .88
+d8.1 ~ By one. ~ .3 ~ N ~ .88
+d8.2 ~ By one. ~ .35 ~ N ~ .85
+d9 ~ And then they sit there, in front of you, where you can see them. ~ .6
+d10 ~ Your wins vanish behind you. | Your losses park in front of you. ~ 1.3 ~ N ~ .93
 L4
-e1 ~ So, can we actually beat this? | Yes. But you have to stop counting people. ~ .5
+e1 ~ So, can we actually beat this? | Yes. But you have to stop counting people. ~ .45
 e2 ~ Pop quiz. | Line A: one person, with a hundred items. A cart so full, it has its own weather. ~ .35
 e3 ~ Line B: four people, with just twenty items each. ~ .35
 e4 ~ Which one do you pick? You have three seconds. ~ 3.2
-e5 ~ If you said Line B, congratulations. | You're still in the shop. ~ .6
-e6 ~ A maths teacher named Dan Meyer looked at real checkout data. | Each item takes about three seconds. ~ .3
+e5 ~ If you said Line B, congratulations. | You're still in the store. ~ .6
+e6 ~ A math teacher named Dan Meyer looked at real checkout data. | Each item takes about three seconds. ~ .3
 e7 ~ But each person costs around forty-one seconds, before you even count their items. ~ .3
-e8 ~ Hello. | Do you have a card? | Where's my card? | It's in the other bag. | Goodbye. ~ .5
+e8 ~ Hello! ~ .1 ~ C ~ 1.05
+e8.1 ~ Do you have a card? ~ .08 ~ C ~ 1.05
+v1 ~ Where's my card? | It's in the other bag. ~ .08 ~ V ~ 1.05
+v2 ~ Goodbye! ~ .45 ~ C ~ 1.0
 e9 ~ So the monster cart takes about five minutes, forty seconds. | The four small baskets? Six forty-five. ~ .3
 e10 ~ The scary line wins, by a minute. ~ .6
 e11 ~ Which gives us a cheat code. | One person costs about the same as fourteen items. ~ .3
-e12 ~ So: count the items, | then add fourteen for every person. ~ .7
+e12 ~ So: count the items, | then add fourteen for every person. ~ .6
 e13 ~ I tested it a million times. | If you just join the line with the fewest people, you find the fastest one seventy-one percent of the time. ~ .35
 e14 ~ With the cheat code? | Ninety-three. ~ .5
-e15 ~ Compared with picking at random, it saves you about two and a half minutes per trip. ~ .3
-e16 ~ You'll spend all of it doing maths in public. | Worth it. ~ .9
+x1 ~ And that means the express lane can be a trap. | Six people, six items each: almost six minutes. ~ .3
+x2 ~ Two people with thirty-five items each? | Under five. ~ .5
+e15 ~ Compared with picking at random, the cheat code saves you about two and a half minutes per trip. ~ .3
+e16 ~ You'll spend all of it doing math in public. | Worth it. ~ .8
 L5
-f1 ~ But now, let's really overthink it. ~ .5
+f1 ~ But now, let's really overthink it. ~ .5 ~ N ~ .93
 f2 ~ Because we've been trying to win the race. | What if the problem, is the race? ~ .7
 f3 ~ Take three separate lines, and turn them into one. | One long snake. ~ .3
-f4 ~ Whoever's at the front goes to the next free cashier. ~ .5
-f5 ~ It looks horrible. | It looks like the queue for a theme park, where the ride is paying for milk. ~ .6
+f4 ~ Whoever's at the front goes to the next free cashier. ~ .45
+f5 ~ It looks horrible. | It looks like the line for a theme park, where the ride is paying for milk. ~ .55
 f6 ~ So I simulated both. Same shoppers, same cashiers, more than a million visits. ~ .35
 f7 ~ Average wait with separate lines, where everyone joins the shortest: | two minutes, five seconds. ~ .3
-f8 ~ With the snake: | one minute, fifty-three. ~ .5
+f8 ~ With the snake: | one minute, fifty-three. ~ .45
 f9 ~ Twelve seconds. | That's all you save. Almost nothing. ~ .5
 f10 ~ So why do airports and banks love the snake? | Look at this number instead. ~ .5
 f11 ~ With separate lines, thirty-one percent of shoppers watched someone who arrived after them, get served before them. ~ .5
 f12 ~ With the snake? | Zero. | Not low. Zero. It can't happen. ~ .6
-f13 ~ The snake barely fixes the waiting. | It fixes the injustice. ~ 1.1
+f13 ~ The snake barely fixes the waiting. | It fixes the injustice. ~ 1.0
+w1 ~ And that should be the end of the video. ~ .8
+w2 ~ But you clicked on a channel called Let's Overthink. ~ .5
+L6
+z1 ~ Every line you've ever stood in has the same sacred rule. | First come, first served. ~ .4
+z2 ~ Two economists built a model where people choose when to show up, and compared that rule with the alternatives. | It came out the worst. ~ .45
+z3 ~ And the best? | Last come, first served. ~ .7 ~ N ~ .95
+z4 ~ You walk in. You're next. | Someone walks in behind you. | You are no longer next. ~ .5
+z5 ~ It sounds insane. But if being early doesn't help you, nobody turns up early. | No crowd at the door. No line for the line. ~ .4
+z6 ~ And when researchers tried it with real people, the waits really did get shorter. | But overall, people came out no better off. ~ .5
+z7 ~ Because imagine it. You've waited ten minutes. You're finally at the front. | And in walks... ~ .2
+k6 ~ Hi! ~ .8 ~ K ~ .95
+z8 ~ And that's why nobody dares to use it. ~ .9
 g1 ~ There's a famous story about an airport in Houston. | Passengers kept complaining about waiting for their bags. ~ .3
 g2 ~ So the airport, supposedly, moved the arrival gates further away. | Same bags. Much longer walk. ~ .3
 g3 ~ And the complaints almost disappeared. ~ .5
 g4 ~ Now, I overthought that too, and I couldn't find solid proof it ever happened. ~ .3
-g5 ~ But everyone who hears it believes it instantly. | Because we all know it's true about us. ~ .8
-g6 ~ We don't hate waiting. | We hate waiting while somebody else isn't. ~ 1.3
-g7 ~ So next time you're stuck, and the other line is flying, look a little closer. ~ .4
-g8 ~ Because there's probably someone in that line, looking at yours, | thinking exactly the same thing. ~ 1.0
-h1 ~ So here's everything we learned. | Don't count people. Count items, and add fourteen for each person. ~ .35
-h2 ~ If there's one big snake, trust the snake. ~ .35
-h3 ~ And if you're losing? You're not cursed. | You're just one of three. ~ .7
+g5 ~ But everyone who hears it believes it instantly. | Because we all know it's true about us. ~ .7
+g6 ~ We don't hate waiting. | We hate waiting while somebody else isn't. ~ 1.2 ~ N ~ .92
+m1 ~ Which brings us back to Kevin. ~ .4
+m2 ~ Because last Tuesday, Kevin was stuck in line. | Behind a man with a coupon. ~ .35 ~ N ~ .95
+m3 ~ And the line next to him was flying. | And somebody walked straight past him, paid, and left. ~ .6 ~ N ~ .95
+m4 ~ It was you. ~ 1.0 ~ N ~ .88
+m5 ~ You don't remember that day. | Of course you don't. You won. ~ .9 ~ N ~ .93
+m6 ~ Everybody has a Kevin. | And you are somebody's Kevin. ~ 1.5 ~ N ~ .9
+h1 ~ So. Count the items, and add fourteen for each person. ~ .3
+h2 ~ Trust the snake. | And don't switch. ~ .3
+h3 ~ And if you're losing? You're not cursed. | You're just one of three. ~ .6
 h4 ~ Make sure to subscribe for more overthinking videos. ~ 6.0
