@@ -61,6 +61,7 @@ json.dump(cues, open(D/'cues.json', 'w'), indent=0)
 f = lambda s: '%02d:%02d:%02d,%03d' % (s//3600, s//60 % 60, s % 60, s*1000 % 1000)
 srt = []
 for a, z, p in subs:                                       # long sentences become two-line-friendly chunks
+    p = p.replace('nineteen ninety-nine', '1999')
     w = p.split(); n = max(1, round(len(p)/62)); c = [' '.join(w[len(w)*i//n:len(w)*(i+1)//n]) for i in range(n)]; tot = sum(map(len, c)); s = a
     for q in c: e = s+(z-a)*len(q)/tot; srt.append((s, e, q)); s = e
 (D/'subtitles.srt').write_text('\n'.join(f'{i+1}\n{f(a)} --> {f(b)}\n{q}\n' for i, (a, b, q) in enumerate(srt)))

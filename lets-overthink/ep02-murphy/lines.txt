@@ -86,7 +86,7 @@ d6 ~ The printer jams on relaxed days, too. | You just have time to fix it. ~ .4
 j10 ~ The universe is innocent. | This one was you. ~ .7 ~ J ~ .9
 y1 ~ Charge eleven: your keys. | They're always in the last place you look. ~ .4
 k4 ~ Of course they are. | Who keeps looking after they find them? ~ .5 ~ K ~ 1.0
-j11 ~ Case dismissed. ~ .35 ~ J ~ .9
+j11 ~ This case is dismissed. ~ .35 ~ J ~ 1.0
 y2 ~ I hate Kevin. ~ .8 ~ N ~ .93
 x1 ~ And before we move on, you brought a list. ~ .4
 x2 ~ Your food only arrives when you go to the bathroom. ~ .25
@@ -116,7 +116,7 @@ v1 ~ Twelve charges. Seven guilty. | You won. ~ .8
 v2 ~ So why does it feel like you didn't? ~ .7 ~ N ~ .93
 v3 ~ Because nobody has asked the only question that matters. | Who was Murphy? ~ .6
 L6
-m1 ~ The California desert. 1949. ~ .4
+m1 ~ The California desert. Nineteen forty-nine. ~ .4
 m2 ~ The Air Force straps people to a rocket sled, and slams on the brakes. | To find out how much a human body can take. ~ .35
 m3 ~ The man in the seat is a doctor. His name is John Stapp. ~ .35
 m4 ~ An engineer brings new sensors, to measure the force. | They run the test. The sled screams down the track. ~ .3
@@ -127,7 +127,7 @@ m8 ~ That's it. That's the law. It wasn't about the universe. | It was about one
 m9 ~ Although other people there remembered it differently, and some historians doubt the whole story. | Even the story of Murphy's law went wrong. ~ .6
 m10 ~ But here's what Stapp did with it. He turned it into a checklist. | Assume everything will go wrong. Then fix it, before you get in. ~ .5
 m11 ~ Then he got in. ~ .5 ~ N ~ .9
-m12 ~ December 1954. | Six hundred and thirty-two miles an hour. | To zero. In one point four seconds. ~ .6
+m12 ~ December nineteen fifty-four. | Six hundred and thirty-two miles an hour. | To zero. In one point four seconds. ~ .6
 m13 ~ Forty-six times the force of gravity. | He temporarily lost his sight. Then it came back. ~ .4
 m14 ~ And he lived to be eighty-nine. ~ .8 ~ N ~ .92
 m15 ~ Murphy's law was never bad luck. | It was the reason he survived. ~ 1.0 ~ N ~ .92

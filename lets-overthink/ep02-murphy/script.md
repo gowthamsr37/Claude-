@@ -1,6 +1,6 @@
 # Episode 2: Murphy's Law Is Real. I Did the Math.
 
-**Format:** 16:9, 4K60, 10:26. American English.
+**Format:** 16:9, 4K60, 10:25. American English.
 **Idea:** YOU sues the universe. Twelve charges, one verdict each, Kevin for the defense.
 **Running gags:** the score strip under every verdict; Kevin is always prepared (umbrella, short cable, folder at the DMV), which only pays off at the end.
 Lines starting with `>` are spoken.
@@ -196,7 +196,7 @@ Lines starting with `>` are spoken.
 >
 > **KEVIN:** Of course they are. Who keeps looking after they find them?
 >
-> **JUDGE:** Case dismissed.
+> **JUDGE:** This case is dismissed.
 >
 > I hate Kevin.
 >
@@ -257,7 +257,7 @@ Lines starting with `>` are spoken.
 > **JUDGE:** Guilty. On an enormous scale.
 >
 
-## 7:28 The verdict
+## 7:29 The verdict
 
 **Picture:** You won. So why does it feel like you did not?
 
@@ -303,7 +303,7 @@ Lines starting with `>` are spoken.
 > Murphy's law was never bad luck. It was the reason he survived.
 >
 
-## 9:02 Murphy's law, working for you
+## 9:01 Murphy's law, working for you
 
 **Picture:** Microwave, brake pedal, USB-C, the person at the desk.
 
@@ -378,7 +378,7 @@ Lines starting with `>` are spoken.
 5:59 Small claims
 6:37 Why everything breaks on the same day
 7:39 Who was Murphy?
-9:02 Murphy's law, working for you
+9:01 Murphy's law, working for you
 9:26 Kevin's perfect day
 10:09 What we learned
 ```

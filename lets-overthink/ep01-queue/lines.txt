@@ -46,7 +46,7 @@ s6 ~ Because you didn't join the front of the fast line. | You joined the back o
 k5 ~ Nice try! ~ .7 ~ K ~ 1.0
 L3
 d1 ~ And it's not just supermarkets. It's traffic, too. ~ .4
-d2 ~ In 1999, two researchers looked at why the next lane always seems faster. ~ .3
+d2 ~ In nineteen ninety-nine, two researchers looked at why the next lane always seems faster. ~ .3
 d3 ~ They showed student drivers a video, filmed from a car that was actually going slightly faster than the lane next to it. ~ .35
 d4 ~ Seventy percent of them said the other lane was faster. ~ .45
 d5 ~ They were winning. | And they still felt like they were losing. ~ .55
