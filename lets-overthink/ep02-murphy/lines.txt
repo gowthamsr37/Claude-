@@ -1,0 +1,151 @@
+# id ~ text ~ pause after (s) ~ voice ~ speed. "|" marks a beat inside a line, with its own cue (id.1, id.2 ...)
+# voices: N narrator, K Kevin (lawyer for the universe), J the judge, W the printer, C clerk
+c1 ~ Your toast is falling. | You already know which side it's going to land on. ~ .5 ~ N ~ .95
+c2 ~ Your phone is falling too. | You already know that one as well. ~ .35
+c3 ~ Every light is red. Your umbrella is at home. And it's starting to rain. ~ .35
+c4 ~ Anything that can go wrong, will go wrong. | It's called Murphy's law, and everyone thinks it's a joke. ~ .3
+c5 ~ But I ran the numbers. And some of it is real. | Actually, provably real. ~ .4
+c6 ~ So today, you're doing what any reasonable person would do. | You're suing the universe. ~ .5
+j0 ~ Order! ~ .25 ~ J ~ .9
+c7 ~ Twelve charges. One verdict each: | the universe did it, | or your brain made it up. ~ .35
+c8 ~ And representing the universe... | is Kevin. ~ .15 ~ N ~ .94
+k1 ~ Good morning! ~ .35 ~ K ~ 1.0
+c9 ~ Keep an eye on Kevin. | It matters. ~ .35 ~ N ~ .95
+c10 ~ Let's overthink it. ~ .25
+INTRO
+L1
+t1 ~ Seven a.m. Charge number one: the toast. ~ .3
+t2 ~ If you flip toast in the air like a coin, it's fair. Half and half. | The BBC tested that. ~ .3
+t3 ~ But nobody flips toast. | It slides off the edge of a table. And that changes everything. ~ .35
+t4 ~ As it tips over the edge, it starts to spin. Slowly. | And a table is just tall enough for about half a turn. ~ .3
+t5 ~ Butter up. | Half a turn. | Butter down. ~ .6 ~ N ~ .93
+t6 ~ A physicist named Robert Matthews got school kids to test it. | They dropped toast nearly ten thousand times. ~ .3
+t7 ~ Sixty-two percent landed butter side down. ~ .45
+t8 ~ To save your breakfast, you'd need a table about ten feet tall. | So it can finish the turn. ~ .4
+t9 ~ And tables aren't ten feet tall, because you aren't. | You are the wrong size for toast. ~ .5
+j1 ~ Guilty. ~ .35 ~ J ~ .85
+p1 ~ Charge two: your phone. Same crime. | It slips off your fingers, starts to spin, and runs out of air halfway around. ~ .3
+p2 ~ The same physicist studied that too. | Although a phone company did pay for it. ~ .3
+k2 ~ Objection! ~ .15 ~ K ~ 1.05
+j2 ~ Denied. | Guilty. ~ .6 ~ J ~ .9
+L2
+s1 ~ Charge three: the socks. ~ .3
+s2 ~ You own ten pairs. The dryer eats six socks. | Now, if you're lucky, it eats three matching pairs, and you never even notice. ~ .4
+s3 ~ If you're unlucky, all six come from different pairs. | Six widows. In your drawer. Staring at you. ~ .5
+s4 ~ So what are the odds? | The lucky version: about a third of one percent. ~ .35
+s5 ~ The worst possible version? | Thirty-five percent. ~ .5
+s6 ~ The worst outcome is a hundred times more likely than the best one. | Nobody planned that. It's just counting. ~ .4
+s7 ~ Because every time a sock vanishes, most of the socks left still have a partner to lose. ~ .5
+j3 ~ Guilty. ~ .45 ~ J ~ .85
+n1 ~ Charge four: every cable you own. ~ .3
+n2 ~ Two scientists put a piece of string in a box, and tumbled it for ten seconds. | Over three thousand times. ~ .35
+n3 ~ About half the time, it tied itself in a knot. | A real one. They counted a hundred and twenty different kinds. ~ .4
+n4 ~ Because there's only one way to be straight. | And there are millions of ways to be a mess. ~ .6 ~ N ~ .93
+n5 ~ And if the string was shorter than about a foot and a half? | No knots. Ever. ~ .4 ~ N ~ .95
+n6 ~ So the universe isn't tangling your headphones. | It's just shaking them. ~ .35
+j4 ~ Still guilty. ~ .7 ~ J ~ .9
+L3
+r1 ~ Eight fifteen. You're late. Charge five: | the lights. They know. ~ .5
+r2 ~ Ten lights. Each one red half the time. | The chance of hitting ten greens in a row is about one in a thousand. ~ .4
+r3 ~ But here's the thing. You drive through a green light in two seconds. | You sit at a red one long enough to read a bumper sticker. | Twice. ~ .5
+r4 ~ And on the days you're not late, you don't count them at all. ~ .4
+r5 ~ The lights don't know. | You just only keep score when you're losing. ~ .45
+j5 ~ Not guilty. ~ .2 ~ J ~ .9
+k3 ~ Yes! ~ .5 ~ K ~ 1.0
+b1 ~ Fine. Charge six: the airport shuttle. | It comes every ten minutes, on average. So you'll wait about five. Right? ~ .5
+b2 ~ I simulated a million people waiting for a shuttle that runs at random. ~ .3
+b3 ~ They waited ten. | Double. ~ .5
+b4 ~ Because the gaps aren't equal. Some are tiny. Some are huge. | And you're far more likely to show up in the middle of a huge one. ~ .35
+b5 ~ There's simply more of it to show up in. ~ .5
+j6 ~ Guilty. ~ .5 ~ J ~ .85
+u1 ~ Charge seven: the rain. | It only rains when you forget your umbrella. ~ .4
+u2 ~ Let's say it rains one hour in twelve, and the forecast is right eighty-three percent of the time. | So when it says rain, how often does it actually rain? ~ .9
+u3 ~ Thirty-one percent. ~ .4
+u4 ~ Because dry hours are so common, that even a few false alarms drown out the real ones. ~ .35
+u5 ~ So most days, you carry the umbrella for nothing. And you forget those days completely. | But the one day it's at home? You tell that story for years. ~ .45
+j7 ~ Not guilty. ~ .5 ~ J ~ .9
+w1 ~ Then explain this. Charge eight: | I wash my car, and it rains. ~ .35
+w2 ~ If there's a thirty percent chance of rain each day, then the chance of rain in the next week is ninety-two percent. ~ .4
+w3 ~ You didn't cause the rain. | You just parked a clean car in front of it. ~ .4
+j8 ~ Not guilty. ~ .8 ~ J ~ .9
+L4
+e1 ~ Work. Second floor. You want to go up. | And the elevator is going down. | It's always going down. ~ .5
+e2 ~ Two physicists noticed this in their own building, in the nineteen fifties. ~ .3
+e3 ~ Picture a ten floor building, with one elevator going up and down all day. | You're near the bottom. So almost the whole building is above you. ~ .35
+e4 ~ Which means the elevator is almost always above you too. And when it finally reaches you... | it's on its way down. ~ .4
+e5 ~ Eighty-nine percent of the time. ~ .5
+j9 ~ Guilty. ~ .45 ~ J ~ .85
+d1 ~ Charge ten: the printer. | It works for eleven months. And it dies nine minutes before your deadline. ~ .3
+q1 ~ Paper jam. ~ .15 ~ W ~ .9
+d2 ~ There's no paper in it. ~ .2
+q2 ~ Paper. Jam. ~ .5 ~ W ~ .75
+d3 ~ But why were you printing nine minutes before the deadline? ~ .7 ~ N ~ .93
+d4 ~ Psychologists asked students when they'd finish their senior thesis. | They said, thirty-four days. | It took fifty-six. ~ .45
+d5 ~ Only about three in ten finished when they said they would. ~ .4
+d6 ~ The printer jams on relaxed days, too. | You just have time to fix it. ~ .45
+j10 ~ The universe is innocent. | This one was you. ~ .7 ~ J ~ .9
+y1 ~ Charge eleven: your keys. | They're always in the last place you look. ~ .4
+k4 ~ Of course they are. | Who keeps looking after they find them? ~ .5 ~ K ~ 1.0
+j11 ~ Case dismissed. ~ .35 ~ J ~ .9
+y2 ~ I hate Kevin. ~ .8 ~ N ~ .93
+x1 ~ And before we move on, you brought a list. ~ .4
+x2 ~ Your food only arrives when you go to the bathroom. ~ .25
+x3 ~ Your nose only itches when your hands are covered in barbecue sauce. ~ .25
+x4 ~ Your laptop works perfectly, the second the IT guy walks over. ~ .25
+x5 ~ You bought it on Monday. | It's half off on Tuesday. ~ .3
+x6 ~ And your boss only walks by when you're on your phone. ~ .5
+x7 ~ And yes, the other line is always faster. | But that one's a prior conviction. ~ .5
+x8 ~ Here's the thing. Your boss walked by forty times today. | You remember one. ~ .5
+x9 ~ Your brain doesn't keep records. It keeps highlights. | And it's terrible at picking them. ~ .4
+j13 ~ All of them, dismissed. ~ .4 ~ J ~ .9
+k6 ~ Thank you, Your Honor. ~ .8 ~ K ~ 1.0
+L5
+a1 ~ Which leaves one more charge. The big one. | Everything. ~ .5 ~ N ~ .95
+a2 ~ Because it's never one thing. It's all of it, on the same day. | So let's count. ~ .4
+a3 ~ Say a hundred small things have to go right today. The alarm. The coffee. The zipper. The Wi-Fi. ~ .3
+a4 ~ And say you're amazing. Every one of them works ninety-nine percent of the time. ~ .4
+a5 ~ What's the chance of a perfect day? ~ .9
+a6 ~ Thirty-seven percent. ~ .5
+a7 ~ Which means that on most days, something goes wrong. | Not because you're cursed. Because a hundred is a big number. ~ .5
+a8 ~ This is why the DMV always wins. | You need six documents. You're ninety-five percent sure about each one. ~ .3
+c1x ~ Do you have the other form? ~ .3 ~ C ~ .95
+a9 ~ One time out of four, you're going home. ~ .5
+a10 ~ That's the real Murphy's law. | Give anything enough chances to go wrong, and it will. ~ .5 ~ N ~ .95
+j12 ~ Guilty. | On an enormous scale. ~ 1.0 ~ J ~ .85
+v1 ~ Twelve charges. Seven guilty. | You won. ~ .8
+v2 ~ So why does it feel like you didn't? ~ .7 ~ N ~ .93
+v3 ~ Because nobody has asked the only question that matters. | Who was Murphy? ~ .6
+L6
+m1 ~ The California desert. 1949. ~ .4
+m2 ~ The Air Force straps people to a rocket sled, and slams on the brakes. | To find out how much a human body can take. ~ .35
+m3 ~ The man in the seat is a doctor. His name is John Stapp. ~ .35
+m4 ~ An engineer brings new sensors, to measure the force. | They run the test. The sled screams down the track. ~ .3
+m5 ~ And the sensors read... | zero. ~ .7
+m6 ~ Somebody had wired them in backwards. ~ .35
+m7 ~ The engineer was named Edward Murphy. And, according to one man who was there, he said: | "If that guy has any way of making a mistake, he will." ~ .5
+m8 ~ That's it. That's the law. It wasn't about the universe. | It was about one guy. ~ .6
+m9 ~ Although other people there remembered it differently, and some historians doubt the whole story. | Even the story of Murphy's law went wrong. ~ .6
+m10 ~ But here's what Stapp did with it. He turned it into a checklist. | Assume everything will go wrong. Then fix it, before you get in. ~ .5
+m11 ~ Then he got in. ~ .5 ~ N ~ .9
+m12 ~ December 1954. | Six hundred and thirty-two miles an hour. | To zero. In one point four seconds. ~ .6
+m13 ~ Forty-six times the force of gravity. | He temporarily lost his sight. Then it came back. ~ .4
+m14 ~ And he lived to be eighty-nine. ~ .8 ~ N ~ .92
+m15 ~ Murphy's law was never bad luck. | It was the reason he survived. ~ 1.0 ~ N ~ .92
+o1 ~ And once you know that, you see it everywhere. ~ .4
+o2 ~ Your microwave stops when you open the door. | Your car won't start unless your foot is on the brake. ~ .4
+o3 ~ And the old USB plug? There was one right way up, and you never got it on the first try. | So they made one with no wrong way up. ~ .5
+o4 ~ Every one of those is a person at a desk, imagining you, at your absolute worst. | And fixing it, before you got there. ~ .9 ~ N ~ .94
+g1 ~ Which brings us back to Kevin. ~ .4
+g2 ~ Because I told you to watch him. | And Kevin had a perfect day. ~ .4
+g3 ~ Kevin owns ten pairs of socks. They are all the same sock. ~ .35
+g4 ~ Kevin leaves twenty minutes early. | Kevin keeps the umbrella in the car. | Kevin printed it yesterday. ~ .45
+g5 ~ Kevin isn't lucky. | Kevin just assumed that everything would go wrong. ~ .7 ~ N ~ .94
+k5 ~ Every morning. ~ .7 ~ K ~ .92
+z1 ~ And one last thing, before you leave the courtroom. ~ .4 ~ N ~ .95
+z2 ~ Today, your heart will beat about a hundred thousand times. | You won't notice one of them. ~ .5 ~ N ~ .93
+z3 ~ The bridge held. The brakes worked. Somebody you love got home. ~ .6 ~ N ~ .92
+z4 ~ Thousands of things could have gone wrong today, and didn't. ~ .5 ~ N ~ .92
+z5 ~ And nobody has ever sued the universe for that. ~ 1.3 ~ N ~ .9
+h1 ~ So. Buy one kind of sock. Leave early. And keep the umbrella in the car. ~ .3
+h2 ~ Assume it'll go wrong. | Then go and have a great day. ~ .5
+h3 ~ Make sure to subscribe for more overthinking videos. ~ 6.0

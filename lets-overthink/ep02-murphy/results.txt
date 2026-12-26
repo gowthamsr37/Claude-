@@ -1,0 +1,10 @@
+socks: P(6 orphans, only 4 pairs left) 34.7%, P(3 whole pairs vanish, no orphans) 0.31%, ratio 112
+  simulated: 34.6% worst, 0.32% best
+lights: all ten green 1 in 1024; at least one red 99.9%
+bus: mean gap 10.00, mean wait 10.00, the gap you landed in 20.0, share of gaps longer than average 37%, share of arrivals landing in one 74%
+forecast: when it says rain, it is right 31%, wrong 69%
+car wash: rain within 7 days 92%, within 3 days 66%
+elevator: first car to reach floor 2 is heading down 89% (exact 8/9)
+perfect day: 37% (100 things at 99%); 300 things: 5%; 20 of 30 days have a glitch: 19; DMV: missing something 26%
+heart: 100800 beats a day at 70 a minute
+1,000,000 simulated days: perfect 36.6%, average glitches a day 1.00, three or more 8%
