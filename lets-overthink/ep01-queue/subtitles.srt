@@ -1,0 +1,567 @@
+1
+00:00:00,370 --> 00:00:01,870
+You pick the shortest line.
+
+2
+00:00:02,220 --> 00:00:03,836
+Instantly, it stops moving.
+
+3
+00:00:04,306 --> 00:00:05,771
+The woman in front of you has a coupon.
+
+4
+00:00:05,963 --> 00:00:07,799
+From 2009.
+
+5
+00:00:08,170 --> 00:00:10,152
+The cashier is calling a manager.
+
+6
+00:00:10,525 --> 00:00:12,360
+The manager is calling his manager.
+
+7
+00:00:12,881 --> 00:00:13,720
+And the other line?
+
+8
+00:00:13,985 --> 00:00:14,563
+Flying.
+
+9
+00:00:15,134 --> 00:00:16,033
+So you switch.
+
+10
+00:00:16,343 --> 00:00:18,080
+And now, your old line is flying.
+
+11
+00:00:18,653 --> 00:00:19,587
+You're not unlucky.
+
+12
+00:00:19,843 --> 00:00:20,631
+You're not cursed.
+
+13
+00:00:20,952 --> 00:00:25,792
+I simulated one million trips to the supermarket, and the maths really is against you.
+
+14
+00:00:26,113 --> 00:00:27,702
+But there's also a way to beat it.
+
+15
+00:00:28,123 --> 00:00:29,219
+Let's overthink it.
+
+16
+00:00:32,591 --> 00:00:36,102
+Let's start simple. Three lines. Five people in each.
+
+17
+00:00:36,440 --> 00:00:38,219
+They look identical, so you pick one.
+
+18
+00:00:38,541 --> 00:00:40,538
+What are the chances you picked the fastest?
+
+19
+00:00:41,258 --> 00:00:42,152
+One in three.
+
+20
+00:00:42,673 --> 00:00:44,451
+That's it. That's the first secret.
+
+21
+00:00:44,862 --> 00:00:48,099
+You're not racing the other line. You're racing all the other lines.
+
+22
+00:00:48,370 --> 00:00:51,226
+And two times out of three, at least one of them beats you.
+
+23
+00:00:51,749 --> 00:00:53,866
+With ten lines, it's one in ten.
+
+24
+00:00:54,295 --> 00:00:58,406
+So nine times out of ten, somebody, somewhere, is having a better day than you.
+
+25
+00:00:58,927 --> 00:01:00,344
+And here's the cruel part.
+
+26
+00:01:00,691 --> 00:01:03,728
+You don't watch the average line. You watch the fastest one.
+
+27
+00:01:04,050 --> 00:01:06,678
+Nobody has ever stood in a supermarket and whispered,
+
+28
+00:01:06,983 --> 00:01:09,210
+"Wow. Look how slow line two is."
+
+29
+00:01:09,930 --> 00:01:13,869
+Okay, but one in three isn't never. You should win sometimes.
+
+30
+00:01:14,236 --> 00:01:16,022
+So why does it feel like you never do?
+
+31
+00:01:16,492 --> 00:01:19,312
+I ran those three lines one million times.
+
+32
+00:01:19,704 --> 00:01:21,749
+Every shopper got a random basket.
+
+33
+00:01:22,162 --> 00:01:24,085
+Every cashier got a random speed.
+
+34
+00:01:24,409 --> 00:01:26,702
+And I measured something slightly unhinged:
+
+35
+00:01:27,119 --> 00:01:30,178
+at any given moment, while you're standing there, are you winning?
+
+36
+00:01:30,812 --> 00:01:34,524
+Fifty-two percent of the time, at least one other line is ahead of you.
+
+37
+00:01:34,954 --> 00:01:37,776
+Thirty-six percent of the time, you're tied for the lead.
+
+38
+00:01:38,197 --> 00:01:39,176
+And you're clearly winning
+
+39
+00:01:39,383 --> 00:01:40,654
+twelve percent of the time.
+
+40
+00:01:41,175 --> 00:01:41,748
+Twelve!
+
+41
+00:01:42,570 --> 00:01:46,115
+Why so low? Partly because you're up against two lines at once.
+
+42
+00:01:46,479 --> 00:01:47,777
+But there's something sneakier.
+
+43
+00:01:48,098 --> 00:01:49,782
+When your line is fast, you leave.
+
+44
+00:01:50,210 --> 00:01:52,643
+You pay, you walk out, you forget it ever happened.
+
+45
+00:01:53,013 --> 00:01:54,940
+But when your line is slow, you live there.
+
+46
+00:01:55,249 --> 00:01:56,395
+You have an address now.
+
+47
+00:01:56,714 --> 00:01:57,372
+You get mail.
+
+48
+00:01:57,992 --> 00:02:01,123
+Good queues are short memories. Bad queues are long ones.
+
+49
+00:02:01,444 --> 00:02:05,030
+So your life in queues really is mostly made of the slow ones.
+
+50
+00:02:05,751 --> 00:02:08,442
+And it's not just supermarkets. It's traffic, too.
+
+51
+00:02:08,863 --> 00:02:14,023
+In 1999, two researchers looked at why the next lane always seems faster.
+
+52
+00:02:14,343 --> 00:02:17,585
+They showed student drivers a video, filmed from a car that
+
+53
+00:02:17,585 --> 00:02:20,882
+was actually going slightly faster than the lane next to it.
+
+54
+00:02:21,309 --> 00:02:24,072
+Seventy percent of them said the other lane was faster.
+
+55
+00:02:24,592 --> 00:02:25,334
+They were winning.
+
+56
+00:02:25,650 --> 00:02:27,340
+And they still felt like they were losing.
+
+57
+00:02:27,961 --> 00:02:31,517
+Because when you overtake, five cars disappear behind you in a second.
+
+58
+00:02:31,917 --> 00:02:33,088
+Done. Gone.
+
+59
+00:02:33,509 --> 00:02:36,711
+But when you get overtaken, those cars go past slowly.
+
+60
+00:02:36,882 --> 00:02:37,186
+One.
+
+61
+00:02:37,371 --> 00:02:37,786
+By one.
+
+62
+00:02:37,981 --> 00:02:38,536
+By one.
+
+63
+00:02:38,857 --> 00:02:41,567
+And then they sit there, in front of you, where you can see them.
+
+64
+00:02:42,289 --> 00:02:44,062
+Your wins vanish behind you.
+
+65
+00:02:44,419 --> 00:02:45,999
+Your losses park in front of you.
+
+66
+00:02:47,920 --> 00:02:49,581
+So, can we actually beat this?
+
+67
+00:02:49,900 --> 00:02:52,441
+Yes. But you have to stop counting people.
+
+68
+00:02:52,962 --> 00:02:53,721
+Pop quiz.
+
+69
+00:02:53,955 --> 00:02:59,047
+Line A: one person, with a hundred items. A cart so full, it has its own weather.
+
+70
+00:02:59,418 --> 00:03:02,191
+Line B: four people, with just twenty items each.
+
+71
+00:03:02,563 --> 00:03:04,793
+Which one do you pick? You have three seconds.
+
+72
+00:03:08,014 --> 00:03:10,403
+If you said Line B, congratulations.
+
+73
+00:03:10,757 --> 00:03:11,764
+You're still in the shop.
+
+74
+00:03:12,385 --> 00:03:16,084
+A maths teacher named Dan Meyer looked at real checkout data.
+
+75
+00:03:16,521 --> 00:03:18,561
+Each item takes about three seconds.
+
+76
+00:03:18,883 --> 00:03:23,590
+But each person costs around forty-one seconds, before you even count their items.
+
+77
+00:03:23,920 --> 00:03:24,750
+Hello.
+
+78
+00:03:24,939 --> 00:03:25,485
+Do you have a card?
+
+79
+00:03:25,827 --> 00:03:26,735
+Where's my card?
+
+80
+00:03:27,046 --> 00:03:27,920
+It's in the other bag.
+
+81
+00:03:28,140 --> 00:03:28,676
+Goodbye.
+
+82
+00:03:29,198 --> 00:03:32,308
+So the monster cart takes about five minutes, forty seconds.
+
+83
+00:03:32,665 --> 00:03:35,438
+The four small baskets? Six forty-five.
+
+84
+00:03:35,758 --> 00:03:37,478
+The scary line wins, by a minute.
+
+85
+00:03:38,099 --> 00:03:39,573
+Which gives us a cheat code.
+
+86
+00:03:39,962 --> 00:03:42,702
+One person costs about the same as fourteen items.
+
+87
+00:03:43,025 --> 00:03:44,470
+So: count the items,
+
+88
+00:03:44,801 --> 00:03:46,687
+then add fourteen for every person.
+
+89
+00:03:47,408 --> 00:03:49,472
+I tested it a million times.
+
+90
+00:03:49,911 --> 00:03:52,532
+If you just join the line with the fewest people,
+
+91
+00:03:52,532 --> 00:03:55,581
+you find the fastest one seventy-one percent of the time.
+
+92
+00:03:55,953 --> 00:03:56,873
+With the cheat code?
+
+93
+00:03:57,152 --> 00:03:57,913
+Ninety-three.
+
+94
+00:03:58,434 --> 00:04:02,651
+Compared with picking at random, it saves you about two and a half minutes per trip.
+
+95
+00:04:02,973 --> 00:04:05,043
+You'll spend all of it doing maths in public.
+
+96
+00:04:05,393 --> 00:04:05,970
+Worth it.
+
+97
+00:04:06,891 --> 00:04:08,711
+But now, let's really overthink it.
+
+98
+00:04:09,231 --> 00:04:11,108
+Because we've been trying to win the race.
+
+99
+00:04:11,480 --> 00:04:13,153
+What if the problem, is the race?
+
+100
+00:04:13,876 --> 00:04:16,541
+Take three separate lines, and turn them into one.
+
+101
+00:04:16,920 --> 00:04:17,945
+One long snake.
+
+102
+00:04:18,295 --> 00:04:21,032
+Whoever's at the front goes to the next free cashier.
+
+103
+00:04:21,553 --> 00:04:22,597
+It looks horrible.
+
+104
+00:04:22,980 --> 00:04:26,681
+It looks like the queue for a theme park, where the ride is paying for milk.
+
+105
+00:04:27,303 --> 00:04:32,187
+So I simulated both. Same shoppers, same cashiers, more than a million visits.
+
+106
+00:04:32,557 --> 00:04:36,407
+Average wait with separate lines, where everyone joins the shortest:
+
+107
+00:04:36,764 --> 00:04:38,170
+two minutes, five seconds.
+
+108
+00:04:38,491 --> 00:04:39,063
+With the snake:
+
+109
+00:04:39,263 --> 00:04:40,677
+one minute, fifty-three.
+
+110
+00:04:41,198 --> 00:04:42,125
+Twelve seconds.
+
+111
+00:04:42,438 --> 00:04:44,273
+That's all you save. Almost nothing.
+
+112
+00:04:44,794 --> 00:04:47,233
+So why do airports and banks love the snake?
+
+113
+00:04:47,612 --> 00:04:48,961
+Look at this number instead.
+
+114
+00:04:49,481 --> 00:04:52,714
+With separate lines, thirty-one percent of shoppers watched
+
+115
+00:04:52,714 --> 00:04:55,728
+someone who arrived after them, get served before them.
+
+116
+00:04:56,248 --> 00:04:56,940
+With the snake?
+
+117
+00:04:57,206 --> 00:04:58,215
+Zero.
+
+118
+00:04:58,436 --> 00:04:59,658
+Not low. Zero. It can't happen.
+
+119
+00:05:00,278 --> 00:05:02,218
+The snake barely fixes the waiting.
+
+120
+00:05:02,571 --> 00:05:03,978
+It fixes the injustice.
+
+121
+00:05:05,098 --> 00:05:08,105
+There's a famous story about an airport in Houston.
+
+122
+00:05:08,543 --> 00:05:11,575
+Passengers kept complaining about waiting for their bags.
+
+123
+00:05:11,897 --> 00:05:15,550
+So the airport, supposedly, moved the arrival gates further away.
+
+124
+00:05:15,999 --> 00:05:18,044
+Same bags. Much longer walk.
+
+125
+00:05:18,364 --> 00:05:20,107
+And the complaints almost disappeared.
+
+126
+00:05:20,628 --> 00:05:24,913
+Now, I overthought that too, and I couldn't find solid proof it ever happened.
+
+127
+00:05:25,234 --> 00:05:27,878
+But everyone who hears it believes it instantly.
+
+128
+00:05:28,270 --> 00:05:30,028
+Because we all know it's true about us.
+
+129
+00:05:30,849 --> 00:05:31,988
+We don't hate waiting.
+
+130
+00:05:32,371 --> 00:05:34,389
+We hate waiting while somebody else isn't.
+
+131
+00:05:35,714 --> 00:05:39,463
+So next time you're stuck, and the other line is flying, look a little closer.
+
+132
+00:05:39,884 --> 00:05:43,256
+Because there's probably someone in that line, looking at yours,
+
+133
+00:05:43,579 --> 00:05:45,204
+thinking exactly the same thing.
+
+134
+00:05:46,227 --> 00:05:47,872
+So here's everything we learned.
+
+135
+00:05:48,257 --> 00:05:52,191
+Don't count people. Count items, and add fourteen for each person.
+
+136
+00:05:52,562 --> 00:05:54,685
+If there's one big snake, trust the snake.
+
+137
+00:05:55,056 --> 00:05:56,883
+And if you're losing? You're not cursed.
+
+138
+00:05:57,139 --> 00:05:58,130
+You're just one of three.
+
+139
+00:05:58,852 --> 00:06:02,257
+Next time: how many people should you date, before you settle down?
+
+140
+00:06:02,679 --> 00:06:06,687
+Mathematicians actually have a number. And it's a little bit terrifying.
+
+141
+00:06:07,307 --> 00:06:10,764
+I'm going to go and buy milk. I'll see you in about six minutes.
+
+142
+00:06:11,385 --> 00:06:12,820
+Eight, if I pick the line.
