@@ -55,101 +55,101 @@ So it isn't bad luck. It's math.
 Which means, you can use math to win.
 
 15
-00:00:33,146 --> 00:00:34,522
+00:00:33,145 --> 00:00:34,487
 Look at these two lines.
 
 16
-00:00:34,915 --> 00:00:37,456
-Line A has one person, with a hundred items.
+00:00:34,827 --> 00:00:37,524
+Line A: one person, with a hundred items.
 
 17
-00:00:37,827 --> 00:00:40,693
-Line B has four people, with twenty items each.
+00:00:37,897 --> 00:00:40,564
+Line B: four people, with twenty items each.
 
 18
-00:00:41,114 --> 00:00:42,255
+00:00:40,985 --> 00:00:42,125
 Which one would you join?
 
 19
-00:00:45,675 --> 00:00:47,745
-B looks faster, so Kevin takes B.
+00:00:45,548 --> 00:00:47,928
+Line B looks faster, so Kevin takes it.
 
 20
-00:00:48,089 --> 00:00:48,787
+00:00:48,340 --> 00:00:49,103
 You take A.
 
 21
-00:00:48,995 --> 00:00:49,745
+00:00:49,357 --> 00:00:50,113
 Now watch.
 
 22
-00:00:55,986 --> 00:00:56,535
+00:00:56,354 --> 00:00:56,903
 You win.
 
 23
-00:00:56,771 --> 00:00:57,633
+00:00:57,139 --> 00:00:58,000
 By a whole minute.
 
 24
-00:00:58,355 --> 00:01:02,325
+00:00:58,723 --> 00:01:02,693
 Why? Because scanning one item is quick. It takes about three seconds.
 
 25
-00:01:02,796 --> 00:01:07,620
+00:01:03,164 --> 00:01:07,988
 But every person also has to say hello, find their card, pay, and leave.
 
 26
-00:01:08,116 --> 00:01:11,475
+00:01:08,484 --> 00:01:11,843
 That takes about forty-one seconds. Every single time.
 
 27
-00:01:11,999 --> 00:01:16,089
+00:01:12,366 --> 00:01:16,457
 So one extra person costs the same as fourteen extra items.
 
 28
-00:01:16,810 --> 00:01:20,613
+00:01:17,178 --> 00:01:20,980
 Now look again. Line A is a hundred items, plus one person.
 
 29
-00:01:20,883 --> 00:01:22,481
+00:01:21,251 --> 00:01:22,848
 That's one hundred and fourteen.
 
 30
-00:01:23,001 --> 00:01:25,677
+00:01:23,369 --> 00:01:26,045
 Line B is eighty items, plus four people.
 
 31
-00:01:25,948 --> 00:01:27,721
+00:01:26,315 --> 00:01:28,088
 That's one hundred and thirty-six.
 
 32
-00:01:28,346 --> 00:01:29,303
+00:01:28,713 --> 00:01:29,671
 So here's the trick.
 
 33
-00:01:29,525 --> 00:01:31,068
+00:01:29,892 --> 00:01:31,436
 Count the items.
 
 34
-00:01:31,447 --> 00:01:33,438
+00:01:31,815 --> 00:01:33,806
 Add fourteen for every person.
 
 35
-00:01:33,801 --> 00:01:35,869
+00:01:34,168 --> 00:01:36,236
 And join the line with the smallest number.
 
 36
-00:01:36,492 --> 00:01:38,269
+00:01:36,859 --> 00:01:38,636
 Next time, you're the one who leaves first.
 
 37
-00:01:38,449 --> 00:01:39,537
+00:01:38,817 --> 00:01:39,905
 Bye, Kevin.
 
 38
-00:01:40,167 --> 00:01:41,774
+00:01:40,535 --> 00:01:42,142
 Follow for more overthinking.
 
 39
-00:01:42,095 --> 00:01:42,826
+00:01:42,463 --> 00:01:43,194
 And remember...

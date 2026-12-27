@@ -1,6 +1,6 @@
 # Episode 1 Short / Reel
 
-Vertical 9:16, 4K60, about 1:44. Ends on "And remember..." so the replay completes the sentence.
+Vertical 9:16, 4K60, 1:43. Ends on "And remember..." so the replay completes the sentence.
 
 **YouTube Shorts title:** Why The Other Line ALWAYS Moves Faster 😤 #shorts
 
