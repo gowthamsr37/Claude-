@@ -1,0 +1,13 @@
+<meta charset="utf-8"><style>*{margin:0;background:#000}canvas{display:block}</style><canvas id="c"></canvas><script src="lib.js"></script><script src="props.js"></script><script src="kit.js"></script><script src="b1.js"></script><script src="b2.js"></script><script src="b3.js"></script><script>
+const cv=document.getElementById('c');
+window.init=async(cues,font,scale)=>{C={...cues,'0':0};SC.sort((a,b)=>C[a[0]]-C[b[0]]);const bad=SC.filter(x=>C[x[0]]===undefined).map(x=>x[0]);if(bad.length)throw Error('no cue: '+bad);cv.width=1920*scale;cv.height=1080*scale;g=cv.getContext('2d',{alpha:false,willReadFrequently:true});K=scale;const f=new FontFace('Bri',`url(data:font/woff2;base64,${font})`);await f.load();document.fonts.add(f)};
+const LEAD=.12,start=i=>i?C[SC[i][0]]-LEAD:0;
+window.draw=tt=>{t=tt;g.setTransform(K,0,0,K,0,0);g.globalAlpha=1;let k=0;SC.forEach((s,i)=>{if(tt>=start(i))k=i});const wrap=i=>{const[,o,f]=SC[i],e=i+1<SC.length?start(i+1):C.END,p=cl((tt-start(i))/(e-start(i)));if(o.nz)f();else cam(960,540,1+.035*p,f);vign(BG===INK?.4:.12)};const o=SC[k][1],f=()=>wrap(k),s=tt-start(k),tr=o.tr,D={iris:.42,push:.36,whip:.26,zoom:.24}[tr]||0;
+ if(tr&&s<D&&k){const p=s/D,e=io(p);const prev=()=>S(()=>wrap(k-1));
+  if(tr==='iris'){prev();const R=1160*Math.pow(p,1.7);S(()=>{g.beginPath();g.arc(960,540,R,0,7);g.clip();f()});g.strokeStyle=RED;g.lineWidth=46*(1-p);g.beginPath();g.arc(960,540,R,0,7);g.stroke()}
+  if(tr==='push'||tr==='whip'){const d=tr==='push'?[0,-1080]:[-1920,0];S(()=>{g.translate(d[0]*e,d[1]*e);g.beginPath();g.rect(0,0,1920,1080);g.clip();prev()});S(()=>{g.translate(d[0]*(e-1),d[1]*(e-1));g.beginPath();g.rect(0,0,1920,1080);g.clip();f()})}
+  if(tr==='zoom'){if(p<.5)cam(960,540,1+p*p*5,prev);else cam(960,540,1.35-.35*out((p-.5)*2),f)}}
+ else S(()=>f());
+ g.globalAlpha=1;if(o.lv)meter(o.lv,o.rec?{fall:at('z1',4),name:on('z1',2.5)?'RECOVERING':LEV[5]}:{});const E=C.END-tt;if(E<.6){g.globalAlpha=1-E/.6;g.fillStyle='#17131F';g.fillRect(-10,-10,1940,1100)}};
+window.grab=(tt,q=.95)=>{draw(tt);return cv.toDataURL('image/jpeg',q).slice(23)};
+</script>

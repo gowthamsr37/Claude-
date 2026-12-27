@@ -13,7 +13,7 @@ ch = '\n'.join(('0:00' if k == 'f1' else ts(k))+' '+t for k, t in (('f1', 'The w
 open('script.md', 'w').write(f"""# Episode 2: Why Everything Goes Wrong on the Same Day
 
 **Format:** 16:9, 4K60, {ts('END')}. American English. One voice (Heart).
-**Idea:** A psychological thriller told in our 2D animation. A shadow in a hat follows YOU through the worst morning. By the end we learn he was never the villain.
+**Idea:** A mystery told in the bright cartoon style of Episode 1. Mr. Murphy, an eyeball in a fedora, follows YOU through the worst morning. By the end we learn he was never the villain.
 **The payoff:** the answer to the whole film (three alarms on one phone) is in the first ten seconds.
 Pauses are marked in `lines.txt`.
 """+'\n'.join(out)+f"""
@@ -25,7 +25,7 @@ Pauses are marked in `lines.txt`.
 **Title (recommended):** Why Everything Goes Wrong on the Same Day
 **Alternatives to test:** The Truth About Murphy's Law | You Were Wrong About Murphy's Law | Murphy Was Never Your Enemy
 
-**Thumbnail:** `thumbnail.png`. YOU, a shadow in a hat, and the words WHY TODAY?
+**Thumbnail:** `thumbnail.png`. YOU, Mr. Murphy, and the words WHY ME?
 
 **Description:**
 Three alarms. None of them rang. One percent battery, no water, rain, a canceled cab, and the one folder you needed, still on the table. Why does everything go wrong on the one day it can't? This is the story of Murphy's law: the rocket sled where it began, the tricks your memory plays, and the simple math that makes a bad day almost certain. And the mistake was in the first ten seconds. Did you catch it?
