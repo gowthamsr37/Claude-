@@ -4,9 +4,6 @@ KEVIN: Hi!
 Kevin got in line after you. Kevin is leaving.
 KEVIN: Bye!
 You are still here. Behind a woman with a coupon. From 2009.
-CASHIER: Manager!
-MANAGER: Manager!
-MANAGER'S MANAGER: Yes?
 So you switch lines. And now, the old one is flying.
 This happens every single time. And it isn't bad luck. It's math.
 I simulated one million trips to the supermarket, to find out why you lose, how to win, and why the best line ever designed is one that nobody dares to use.

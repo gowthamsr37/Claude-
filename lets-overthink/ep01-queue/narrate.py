@@ -23,7 +23,8 @@ from faster_whisper import WhisperModel
 import difflib
 from scipy.signal import resample_poly
 W = WhisperModel('base.en', compute_type='int8', cpu_threads=1, num_workers=4); norm = lambda q: re.sub(r"[^a-z0-9']", '', q.lower())
-def gaps(x, parts):
+RECHECK = {'c4', 'z7'}
+def gaps(x, parts, key=''):
     """Sample index of the pause before each part after the first, located with speech recognition."""
     if len(parts) == 1: return []
     ws = [w for s in W.transcribe(resample_poly(x, 2, 3).astype('f4'), word_timestamps=True)[0] for w in s.words]
@@ -35,6 +36,18 @@ def gaps(x, parts):
         if not v and s is not None:
             if i-s >= 8: g.append((s*h/SR, i*h/SR))
             s = None
+    if len(parts) > 1 and key in RECHECK:                 # these two once got a pause inside a word: take the silences whose pieces read back best
+        import itertools
+        def said(a, b): return norm(''.join(s.text for s in W.transcribe(resample_poly(np.pad(x[a:b], 6000), 2, 3).astype('f4'), temperature=0)[0]))
+        num = lambda q: norm(q).replace('2009', 'twothousandnine')
+        mids = [int((a+b)/2*SR) for a, b in g if a > .15 and b < len(x)/SR-.15]; memo = {}
+        def score(c):
+            e = [0, *c, len(x)]; tot = 0
+            for p, a, b in zip(parts, e, e[1:]):
+                if (a, b) not in memo: memo[a, b] = said(a, b).replace('2009', 'twothousandnine')
+                tot += difflib.SequenceMatcher(None, num(p), memo[a, b], False).ratio()
+            return tot
+        best = max(itertools.combinations(mids, len(parts)-1), key=score); print(key, 'cuts', [round(c/SR, 2) for c in best], 'of', [round(c/SR, 2) for c in mids], round(score(best)/len(parts), 3)); return list(best)
     out = []; idx = 0; lo = 0
     for p in parts[:-1]:
         idx += len(p.split()); j = at.get(idx); k0 = at.get(idx-1)
@@ -44,7 +57,7 @@ def gaps(x, parts):
         z = min((z for z in g if z[0] >= lo), key=lambda z: (0 if z[0]-.12 <= w <= z[1]+.12 else abs((z[0]+z[1])/2-w)) - .3*(z[1]-z[0]))
         out.append(int((z[0]+z[1])/2*SR)); lo = z[1]
     return out
-with ThreadPoolExecutor(4) as ex: cuts = list(ex.map(lambda q: gaps(q[1], q[0][1].split(' | ')) if q[1] is not None else None, zip(rows, audio)))
+with ThreadPoolExecutor(4) as ex: cuts = list(ex.map(lambda q: gaps(q[1], q[0][1].split(' | '), q[0][0]) if q[1] is not None else None, zip(rows, audio)))
 t = 0.35; out = [np.zeros(int(t*SR), 'f4')]; cues = {}; subs = []
 def add(x):
     global t; out.append(x.astype('f4')); t += len(x)/SR

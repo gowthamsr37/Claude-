@@ -1,7 +1,7 @@
 # Episode 1: Why Is the Other Line ALWAYS Faster?
 
-**Format:** 16:9, 4K60, 8:10. American English.
-**Cast:** YOU (red), KEVIN (purple, great hair, always gets away with it), cashiers, two managers.
+**Format:** 16:9, 4K60, 8:07. American English.
+**Cast:** YOU (red), KEVIN (purple, great hair, always gets away with it), cashiers.
 **Running gags:** Kevin; the Overthinking Level meter, which breaks at Level 6.
 Lines starting with `>` are spoken.
 
@@ -9,7 +9,7 @@ Lines starting with `>` are spoken.
 
 ## 0:00 Cold open
 
-**Picture:** YOU is stuck in line behind an expired coupon while KEVIN, who came later, walks out. Comic-panel manager gag, montage of other lines, the "do not use" box.
+**Picture:** YOU is stuck in line behind an expired coupon while KEVIN, who came later, walks out. Montage of other lines, the "do not use" box.
 
 > This is you.
 >
@@ -23,12 +23,6 @@ Lines starting with `>` are spoken.
 >
 > You are still here. Behind a woman with a coupon. From 2009.
 >
-> **CASHIER:** Manager!
->
-> **MANAGER:** Manager!
->
-> **MANAGER'S MANAGER:** Yes?
->
 > So you switch lines. And now, the old one is flying.
 >
 > This happens every single time. And it isn't bad luck. It's math.
@@ -36,10 +30,10 @@ Lines starting with `>` are spoken.
 > I simulated one million trips to the supermarket, to find out why you lose, how to win, and why the best line ever designed is one that nobody dares to use.
 >
 > Let's overthink it.
->
-## 0:34 Logo sting (1.4 seconds)
 
-## 0:36 Level 1: Normal Person
+## 0:31 Logo sting (1.4 seconds)
+
+## 0:33 Level 1: Normal Person
 
 **Picture:** Yellow. Top-down race seen from the ceiling. Kevin wins.
 
@@ -60,8 +54,8 @@ Lines starting with `>` are spoken.
 > And here's the cruel part. You don't watch the average line. You watch the fastest one. You watch Kevin.
 >
 > Nobody has ever stood in a supermarket and whispered, "Wow. Look how slow line two is."
->
-## 1:17 Level 2: Slightly Concerned
+
+## 1:14 Level 2: Slightly Concerned
 
 **Picture:** Orange. A million dots. The house and mailbox gag in the slow line.
 
@@ -88,8 +82,8 @@ Lines starting with `>` are spoken.
 > Good lines are short memories. Bad lines are long ones.
 >
 > So your life in lines really is mostly made of the slow ones.
->
-## 2:14 Level 2: Should you switch?
+
+## 2:11 Level 2: Should you switch?
 
 **Picture:** Kevin takes the spot you were running to.
 
@@ -106,8 +100,8 @@ Lines starting with `>` are spoken.
 > Because you didn't join the front of the fast line. You joined the back of it.
 >
 > **KEVIN:** Nice try!
->
-## 2:48 Level 3: Drawing Diagrams
+
+## 2:45 Level 3: Drawing Diagrams
 
 **Picture:** Cream. The shoppers become cars.
 
@@ -134,8 +128,8 @@ Lines starting with `>` are spoken.
 > And then they sit there, in front of you, where you can see them.
 >
 > Your wins vanish behind you. Your losses park in front of you.
->
-## 3:32 Level 4: Has a Spreadsheet
+
+## 3:29 Level 4: Has a Spreadsheet
 
 **Picture:** Teal. Quiz with a real countdown, the card scene, the cheat code, the express lane trap.
 
@@ -180,8 +174,8 @@ Lines starting with `>` are spoken.
 > Compared with picking at random, the cheat code saves you about two and a half minutes per trip.
 >
 > You'll spend all of it doing math in public. Worth it.
->
-## 5:02 Level 5: Please Go Outside
+
+## 4:58 Level 5: Please Go Outside
 
 **Picture:** Dark. One long snake.
 
@@ -210,16 +204,16 @@ Lines starting with `>` are spoken.
 > With the snake? Zero. Not low. Zero. It can't happen.
 >
 > The snake barely fixes the waiting. It fixes the injustice.
->
-## 6:02 Fake ending
+
+## 5:59 Fake ending
 
 **Picture:** "THE END", then the meter breaks.
 
 > And that should be the end of the video.
 >
 > But you clicked on a channel called Let's Overthink.
->
-## 6:07 Level 6: Banned from the Store
+
+## 6:04 Level 6: Banned from the Store
 
 **Picture:** Acid green. Last come, first served.
 
@@ -240,8 +234,8 @@ Lines starting with `>` are spoken.
 > **KEVIN:** Hi!
 >
 > And that's why nobody dares to use it.
->
-## 6:58 The airport story
+
+## 6:55 The airport story
 
 **Picture:** Sky blue Houston.
 
@@ -256,8 +250,8 @@ Lines starting with `>` are spoken.
 > But everyone who hears it believes it instantly. Because we all know it's true about us.
 >
 > We don't hate waiting. We hate waiting while somebody else isn't.
->
-## 7:28 Kevin's Tuesday
+
+## 7:25 Kevin's Tuesday
 
 **Picture:** The payoff: you were the person who flew past Kevin.
 
@@ -272,8 +266,8 @@ Lines starting with `>` are spoken.
 > You don't remember that day. Of course you don't. You won.
 >
 > Everybody has a Kevin. And you are somebody's Kevin.
->
-## 7:52 What we learned, and subscribe
+
+## 7:49 What we learned, and subscribe
 
 **Picture:** Yellow. YOU lands on the SUBSCRIBE button. Kevin subscribed first.
 
@@ -297,16 +291,16 @@ Lines starting with `>` are spoken.
 **Chapters (paste under the description):**
 ```
 0:00 You vs. Kevin
-0:36 Level 1: Normal Person
-1:17 Level 2: Slightly Concerned
-2:14 Should you switch lines?
-2:48 Level 3: Drawing Diagrams
-3:32 Level 4: Has a Spreadsheet
-5:02 Level 5: Please Go Outside
-6:07 Level 6: Banned from the Store
-6:58 The airport story
-7:28 Kevin's Tuesday
-7:52 What we learned
+0:33 Level 1: Normal Person
+1:14 Level 2: Slightly Concerned
+2:11 Should you switch lines?
+2:45 Level 3: Drawing Diagrams
+3:29 Level 4: Has a Spreadsheet
+4:58 Level 5: Please Go Outside
+6:04 Level 6: Banned from the Store
+6:55 The airport story
+7:25 Kevin's Tuesday
+7:49 What we learned
 ```
 
 **Pinned comment:** Be honest: Line A (1 person, 100 items) or Line B (4 people, 20 items each)? And who is your Kevin?

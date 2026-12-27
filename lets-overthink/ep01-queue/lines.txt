@@ -1,14 +1,11 @@
 # id ~ text ~ pause after (s) ~ voice ~ speed. "|" marks a beat inside a line: extra pause there, and its own cue (id.1, id.2 ...)
-# voices: N narrator, K Kevin, C cashier, M manager, B the manager's manager
+# voices: N narrator, K Kevin, V the self-checkout
 c1 ~ This is you. ~ .35 ~ N ~ .95
 c2 ~ This is Kevin. ~ .12 ~ N ~ .95
 k2 ~ Hi! ~ .3 ~ K ~ 1.0
 c3 ~ Kevin got in line after you. | Kevin is leaving. ~ .12
 k3 ~ Bye! ~ .4 ~ K ~ 1.0
-c4 ~ You are still here. Behind a woman with a coupon. | From 2009. ~ .3
-q1 ~ Manager! ~ .08 ~ C ~ 1.0
-q2 ~ Manager! ~ .15 ~ M ~ 1.0
-q3 ~ Yes? ~ .4 ~ B ~ .8
+c4 ~ You are still here. Behind a woman with a coupon. | From 2009. ~ .45
 c5 ~ So you switch lines. | And now, the old one is flying. ~ .45
 c6 ~ This happens every single time. | And it isn't bad luck. It's math. ~ .35
 c7 ~ I simulated one million trips to the supermarket, to find out why you lose, | how to win, | and why the best line ever designed is one that nobody dares to use. ~ .4
