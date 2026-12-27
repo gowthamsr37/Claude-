@@ -1,0 +1,14 @@
+# same format as ../lines.txt. The last line runs straight into the first one, so the Short loops.
+v1 ~ The other line always moves faster. | And it isn't bad luck. It's math. ~ .3
+v2 ~ Say there are three lines, and you pick one. | Your odds of picking the fastest? | One in three. ~ .35
+v3 ~ So two times out of three, you get to stand there, and watch Kevin leave. ~ .4
+v4 ~ But you can cheat. | Pop quiz. ~ .25
+v5 ~ Line A: one person, with a hundred items. ~ .25
+v6 ~ Line B: four people, with just twenty items each. ~ .25
+v7 ~ Which one do you pick? ~ 2.5
+v8 ~ It's Line A. | It wins by a minute. ~ .4
+v9 ~ Because items are fast. It's people who are slow. ~ .25
+v10 ~ Hello, card, receipt, goodbye. | That's about forty-one seconds each, before you even count their items. ~ .35
+v11 ~ So: count the items, | then add fourteen for every person. | The lowest number wins. ~ .4
+v12 ~ In a million simulated trips, that found the fastest line ninety-three percent of the time. ~ .4
+v13 ~ So try it next time. | Because otherwise... ~ .3

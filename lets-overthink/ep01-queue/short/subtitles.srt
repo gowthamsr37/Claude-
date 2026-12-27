@@ -1,0 +1,87 @@
+1
+00:00:00,120 --> 00:00:02,190
+The other line always moves faster.
+
+2
+00:00:02,510 --> 00:00:04,445
+And it isn't bad luck. It's math.
+
+3
+00:00:04,771 --> 00:00:06,945
+Say there are three lines, and you pick one.
+
+4
+00:00:07,315 --> 00:00:09,002
+Your odds of picking the fastest?
+
+5
+00:00:09,287 --> 00:00:10,114
+One in three.
+
+6
+00:00:10,488 --> 00:00:14,371
+So two times out of three, you get to stand there, and watch Kevin leave.
+
+7
+00:00:14,792 --> 00:00:15,529
+But you can cheat.
+
+8
+00:00:15,718 --> 00:00:16,661
+Pop quiz.
+
+9
+00:00:16,937 --> 00:00:19,576
+Line A: one person, with a hundred items.
+
+10
+00:00:19,848 --> 00:00:22,620
+Line B: four people, with just twenty items each.
+
+11
+00:00:22,891 --> 00:00:23,885
+Which one do you pick?
+
+12
+00:00:26,406 --> 00:00:27,265
+It's Line A.
+
+13
+00:00:27,555 --> 00:00:28,588
+It wins by a minute.
+
+14
+00:00:29,008 --> 00:00:31,850
+Because items are fast. It's people who are slow.
+
+15
+00:00:32,130 --> 00:00:34,412
+Hello, card, receipt, goodbye.
+
+16
+00:00:34,850 --> 00:00:38,435
+That's about forty-one seconds each, before you even count their items.
+
+17
+00:00:38,810 --> 00:00:40,120
+So: count the items,
+
+18
+00:00:40,357 --> 00:00:42,472
+then add fourteen for every person.
+
+19
+00:00:42,870 --> 00:00:44,079
+The lowest number wins.
+
+20
+00:00:44,500 --> 00:00:49,632
+In a million simulated trips, that found the fastest line ninety-three percent of the time.
+
+21
+00:00:50,053 --> 00:00:51,194
+So try it next time.
+
+22
+00:00:51,473 --> 00:00:52,435
+Because otherwise...
