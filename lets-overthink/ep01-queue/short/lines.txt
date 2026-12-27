@@ -5,10 +5,10 @@ s2 ~ There are three lines, and they all look the same. | So you pick one. | Kev
 s3 ~ But only one of these lines can be the fastest. | So your chance of picking it, is just one in three. ~ .5 ~ N ~ .95
 s4 ~ That means two times out of three, another line beats yours. | And of course, that's the one you stare at. ~ .55 ~ N ~ .95
 s5 ~ So it isn't bad luck. It's math. | Which means, you can use math to win. ~ .5 ~ N ~ .95
-q1 ~ Look at these two lines. | Line A has one person, with a hundred items. ~ .35 ~ N ~ .95
-q2 ~ Line B has four people, with twenty items each. ~ .4 ~ N ~ .95
+q1 ~ Look at these two lines. | Line A: one person, with a hundred items. ~ .35 ~ N ~ .95
+q2 ~ Line B: four people, with twenty items each. ~ .4 ~ N ~ .95
 q3 ~ Which one would you join? ~ 3.4 ~ N ~ .95
-r1 ~ B looks faster, so Kevin takes B. | You take A. | Now watch. ~ 6.2 ~ N ~ .95
+r1 ~ Line B looks faster, so Kevin takes it. | You take A. | Now watch. ~ 6.2 ~ N ~ .95
 r2 ~ You win. | By a whole minute. ~ .7 ~ N ~ .95
 w1 ~ Why? Because scanning one item is quick. It takes about three seconds. ~ .45 ~ N ~ .95
 w2 ~ But every person also has to say hello, find their card, pay, and leave. | That takes about forty-one seconds. Every single time. ~ .5 ~ N ~ .95
