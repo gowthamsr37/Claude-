@@ -21,11 +21,21 @@ strip(330,690,'#2FE07F','#0FA958');strip(690,1080,'#8A1238','#3A0420');rr(0,680,
 const sign=(y,n,c)=>{circ(1763,y,76,INK);circ(1763,y,61,c);T(n,1763,y+5,92,{c:INK,flat:1})};
 const TC=['#FFB45E','#FFD21F',KEV,'#B9A5FF','#FFFFFF','#8EE3C8'],TH_=[0,8,11,4,1,2];
 till(1450,560,72,{busy:1,mood:'happy',goods:1});sign(425,'1','#5BE49B');
-sh(16,'rgba(0,40,10,.4)',()=>{for(let i=0;i<6;i++){const x=1300-i*158,k=i===2;for(let q=0;q<4;q++)line([[x-92-q%2*14,520+q*30],[x-128-H(i,q)*20,520+q*30]],'rgba(255,255,255,.85)',8);person(x,555,k?80:72,{c:TC[i],hat:TH_[i],s:k?90:[1,2,0,4,5,6][i],glasses:0,open:1,look:k?[-.8,.8]:[1,0],mood:k?'smug':'happy',mv:1,ph:1.1+i*.9,lg:INK,noSh:1,pose:k?'wave':'idle'})}},6);
+sh(16,'rgba(0,40,10,.4)',()=>{for(let i=0;i<6;i++){const x=1300-i*147,k=i===2;for(let q=0;q<3;q++)line([[x-86-q%2*12,545+q*28],[x-118-H(i,q)*20,545+q*28]],'rgba(255,255,255,.85)',8);person(x,555,k?77:68,{c:TC[i],hat:TH_[i],s:k?90:[1,7,0,4,5,6][i],glasses:0,open:1,look:k?[-.8,.8]:[1,0],mood:k?'smug':'happy',mv:1,ph:1.1+i*.9,lg:INK,noSh:1,pose:k?'wave':'idle'})}},6);
 till(1450,935,72,{busy:0,open:.1,mood:'sad',goods:0});sign(795,'2','#FF4B33');word('Z',1660,800,60,'#FFFFFF',.15);word('z',1625,750,42,'#FFFFFF',.2);
 sh(16,'rgba(20,0,10,.6)',()=>{const c=['#8EE3C8','#FFFFFF','#FFB45E','#B9A5FF','#FFD21F'],h=[2,0,3,5,1];for(let i=4;i>=0;i--)person(1300-i*160,932,72,{c:c[i],hat:h[i],s:[4,5,7,12,14][i],glasses:0,open:.42,look:[1,.35],mood:'sad',lg:'#0D0812',noSh:1})},6);
-sh(36,'rgba(20,0,10,.7)',()=>person(300,865,200,{c:RED,s:3,open:1,look:[.75,-.7],mood:'angry',sweat:1,lg:'#0D0812',noSh:1,noLegs:1}));
-rr(-20,-20,1960,350,0,INK);rr(-20,322,1960,14,0,YEL);rr(24,358,392,150,30,INK);g.drawImage(LOGO,42,368,356,356*740/2179);
+{const X=292,Y=850,R=236,ex=X+6,ey=Y-44,er=R*.62;sh(36,'rgba(20,0,10,.7)',()=>{
+ g.strokeStyle='#FF4B33';g.lineCap='round';g.lineWidth=30;g.beginPath();g.moveTo(X,Y-R+8);g.quadraticCurveTo(X-8,Y-R-44,X-72,Y-R-42);g.stroke();g.beginPath();g.moveTo(X+4,Y-R+8);g.quadraticCurveTo(X+14,Y-R-66,X+82,Y-R-70);g.stroke();
+ ball(X,Y,R,'#FF8E74','#FF4B33','#B3201C');
+ g.fillStyle=grd(ex-20,ey-20,20,er,[[0,'#FFFFFF'],[.8,'#FFF6F0'],[1,'#F0C4B4']]);g.beginPath();g.arc(ex,ey,er,0,7);g.fill();
+ S(()=>{g.beginPath();g.arc(ex,ey,er,0,7);g.clip();veins(ex,ey,er,11,'#EE5A44');circ(ex+50,ey-26,62,'#120A1C');circ(ex+28,ey-50,22,WHT);circ(ex+72,ey-4,10,WHT);poly([[ex-170,ey-190],[ex+170,ey-190],[ex+170,ey-52],[ex-170,ey-128]],'#F0412B')});
+ line([[ex-128,ey-136],[ex+132,ey-72]],'#7A120F',30);
+ const mx=X+4,my=Y+158;g.fillStyle='#3A0610';g.beginPath();g.moveTo(mx-88,my+34);g.bezierCurveTo(mx-84,my-58,mx+84,my-58,mx+88,my+34);g.bezierCurveTo(mx+60,my+58,mx-60,my+58,mx-88,my+34);g.fill();
+ S(()=>{g.clip();rr(mx-80,my-52,160,30,8,WHT);ell(mx,my+54,56,34,'#FF7D8E')});
+ for(const k of[-1,1])line([[X+k*150,Y+92],[X+k*176,Y+116]],'#A81C16',10)});
+ const drop=(x,y,k,rot)=>at2(x,y,k,rot,()=>{g.fillStyle='#57B4F5';g.beginPath();g.moveTo(0,-46);g.bezierCurveTo(8,-12,28,0,28,20);g.arc(0,20,28,0,Math.PI);g.bezierCurveTo(-28,0,-8,-12,0,-46);g.fill();circ(-9,20,7,'rgba(255,255,255,.7)')});drop(42,700,.95,-.45);drop(548,740,.7,.5);}
+{const P=(c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(600,800);g.bezierCurveTo(690,808,765,790,775,722);g.stroke();g.beginPath();g.moveTo(738,744);g.lineTo(779,702);g.lineTo(811,752);g.stroke()};P(INK,34);P(YEL,17)}
+rr(-20,-20,1960,350,0,INK);rr(-20,322,1960,14,0,YEL);rr(20,352,458,172,34,INK);g.drawImage(LOGO,36,360,426,426*740/2179);
 S(()=>{setF(168);const a='WHY THE ',b='OTHER LINE',w=g.measureText(a).width,W=w+g.measureText(b).width;const k=Math.min(1,1820/W);g.translate(960-W*k/2,95);g.scale(k,k);T(a,0,0,168,{a:'left',c:WHT,flat:1});T(b,w,0,168,{a:'left',c:'#3BE88A',flat:1})});
 S(()=>{setF(168);const a='ALWAYS MOVES ',b='FASTER',w=g.measureText(a).width,W=w+g.measureText(b).width;const k=Math.min(1,1820/W);g.translate(960-W*k/2,240);g.scale(k,k);T(a,0,0,168,{a:'left',c:WHT,flat:1});T(b,w,0,168,{a:'left',c:YEL,flat:1})});`};
 (async()=>{const b=await chromium.launch();const p=await b.newPage();p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+D+'film/index.html');const f=fs.readFileSync(process.argv[2]).toString('base64'),c=JSON.parse(fs.readFileSync(D+'cues.json'));
