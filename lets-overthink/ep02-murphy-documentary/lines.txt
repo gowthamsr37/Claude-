@@ -1,0 +1,102 @@
+# id ~ words ("|.7|" = beat with that many seconds of pause) ~ pause after ~ voice ~ delivery (n normal, h hushed, d deadpan, s story, b bright; + = beats voiced one by one)
+f1 ~ You set three alarms. |1.0| Not one of them rang. ~ .8 ~ N ~ h
+f2 ~ On the one morning... that actually matters. ~ .7 ~ N ~ s
+f3 ~ One percent battery. ~ .8 ~ N ~ d+
+f4 ~ No water. ~ .8 ~ N ~ d+
+f5 ~ And now, of course... it's raining. ~ .7 ~ N ~ d
+f6 ~ Your cab cancels. ~ .6 ~ N ~ d+
+f7 ~ The whole city stops moving. ~ .8 ~ N ~ h
+f8 ~ And halfway there, you remember... |.7| the one thing you left on the table. ~ 1.6 ~ N ~ s
+f9 ~ Yesterday, all of this worked. ~ 1.3 ~ N ~ h
+f10 ~ So why does everything go wrong... |.6| at the worst possible moment? ~ .5 ~ N ~ h
+TITLE
+a1 ~ It's four minutes past eight. The interview is at nine. |.4| Not an interview. The interview. ~ .7 ~ N ~ s
+a2 ~ And look how small it starts. Your phone dies in the night. |.4| So the alarm doesn't ring. |.3| So you run. |.3| So you never look at the table. ~ .7 ~ N ~ s
+a3 ~ That feels like four problems. |.5| Or maybe it's one problem, wearing four different masks. ~ .7 ~ N ~ h
+a4 ~ And on a morning like that, everybody gets the same strange feeling. |.5| That somebody picked today. ~ .9 ~ N ~ h
+a5 ~ We even gave him a name. |.7| Murphy. ~ .9 ~ N ~ h+
+a6 ~ Anything that can go wrong, |.3| will go wrong. ~ .6 ~ N ~ d
+a7 ~ You've said it. Everybody has said it. |.5| But almost nobody knows that Murphy was a real man. ~ .6 ~ N ~ s
+a8 ~ And what he meant... was not what you think. ~ 1.0 ~ N ~ h
+P2
+m1 ~ The California desert. |.4| Nineteen forty-nine. ~ .8 ~ N ~ s+
+m2 ~ The Air Force has a strange question. How suddenly can a human being stop... |.5| and still be alive? ~ .7 ~ N ~ s
+m3 ~ So they build a sled. They bolt rockets to it. |.5| And they look for somebody to sit on top. ~ .6 ~ N ~ s
+m4 ~ A doctor raises his hand. |.4| His name is John Stapp. And he'll ride it again. And again. And again. ~ .7 ~ N ~ s
+m5 ~ Then, one day, an engineer arrives with new sensors, to measure the force on the body. |.4| They strap them on. They light the rockets. ~ .5 ~ N ~ s
+m6 ~ The sled screams down the track. And stops. |.6| And everybody runs to read the numbers. ~ 1.0 ~ N ~ s
+m7 ~ Zero. ~ 1.1 ~ N ~ h+
+m8 ~ Every sensor. Zero. |.5| They weren't broken. |.4| As the story goes, somebody had wired them in backwards. ~ .8 ~ N ~ d
+m9 ~ The engineer's name... |.5| was Edward Murphy. ~ .9 ~ N ~ h
+m10 ~ And one man who was there remembered him saying something like this. |.6| If there is any way to do it wrong... he'll find it. ~ .9 ~ N ~ s
+m11 ~ He. |.6| Not the universe. Not fate. |.5| One guy, with a handful of wires. ~ .8 ~ N ~ d+
+m12 ~ Now, be careful with this story. Other people in that desert remembered it differently. And the famous press conference, where the world first heard the law? |.4| Researchers still can't find a record of it. ~ .5 ~ N ~ n
+m13 ~ So even the story of Murphy's law... |.4| went a little wrong. ~ .8 ~ N ~ d
+m14 ~ But here's the part I can't stop thinking about. |.4| John Stapp knew exactly what could go wrong on that sled. |.6| And he got back on. ~ .7 ~ N ~ h
+m15 ~ We'll come back to why. ~ .8 ~ N ~ h
+P3
+p1 ~ First, your morning. |.5| Because there are only two places the bad luck could be coming from. The world. |.3| Or your own head. ~ .6 ~ N ~ s
+p3 ~ So think of a red light. A real one. |.5| You're late. Your hands are tight on the wheel. And it turns red, right in front of you. |.5| You can see it, can't you? ~ .7 ~ N ~ h
+p4 ~ Now, think of a green one. ~ 2.0 ~ N ~ s
+p5 ~ Exactly. ~ .7 ~ N ~ d+
+p6 ~ You've driven through thousands of green lights. |.4| And your brain threw every single one away. ~ .7 ~ N ~ s
+p7 ~ Psychologists have a blunt way of saying it. |.3| Bad is stronger than good. |.5| One insult outlives ten compliments. ~ .5 ~ N ~ n
+p8 ~ And it makes sense. Nobody was ever eaten... by a nice sunset. ~ .8 ~ N ~ d
+p9 ~ But it gets stranger. Researchers went to a train station, and asked people to remember a time they missed a train. |.35| Any time at all. ~ .5 ~ N ~ s
+p10 ~ And people didn't describe a normal one. They described a disaster. |.5| Just as bad as the people who were asked for their worst one ever. ~ .7 ~ N ~ s
+p11 ~ So your memory isn't a record of your life. |.5| It's a movie trailer. And it only kept the explosions. ~ .8 ~ N ~ d
+p17 ~ And it isn't just your memory. In one famous experiment, people watched a video, and counted basketball passes. |.4| About half of them never noticed... the person in the gorilla suit, walking through the middle of the game. ~ .6 ~ N ~ s
+p18 ~ You don't see what's there. |.4| You see what you're looking for. ~ .8 ~ N ~ h
+p12 ~ And then... you start looking for him. ~ .8 ~ N ~ h
+p13 ~ Lots of people are sure that bad weather makes their arthritis hurt. So two scientists followed eighteen patients, for more than a year. Every ache. Every storm. |.5| And they found no connection. ~ .6 ~ N ~ n
+p14 ~ But when it rains, and it hurts, you nod. |.4| And when it rains, and it doesn't... |.5| you don't notice anything at all. ~ .7 ~ N ~ s
+p15 ~ Once you believe that somebody is following you... |.6| every shadow has a hat. ~ 1.1 ~ N ~ h
+p16 ~ So there's your answer. It's all in your head. |1.2| But that's only half of it. ~ .9 ~ N ~ h
+q1 ~ Take toast. When it slides off a table, it only has time for about half a turn. |.35| So school kids dropped it, almost ten thousand times. |.4| Sixty-two percent landed butter side down. ~ .5 ~ N ~ n
+q2 ~ That's not your memory. |.3| That's the height of your table. ~ .7 ~ N ~ d
+q3 ~ Or the bus. It feels like you always show up in the longest gap. |.4| And you do. A long gap is bigger. So there's more of it to show up in. ~ .8 ~ N ~ n
+q10 ~ And in a city of ten million people, a one in a million disaster happens to somebody... ten times a day. |.5| So sooner or later, it's your turn. And it feels personal. ~ .8 ~ N ~ s
+q4 ~ And then there's this number. |.4| It changed the way I look at a bad day. ~ .6 ~ N ~ h
+q5 ~ Say a hundred small things have to go right, just to get you through the morning. The alarm. The zipper. The Wi-Fi. The elevator. ~ .4 ~ N ~ s
+q6 ~ And say every one of them works, ninety-nine times out of a hundred. |.4| That's a pretty good life. ~ .6 ~ N ~ s
+q7 ~ So what's the chance that all of them work today? |1.0| Thirty-seven percent. ~ .9 ~ N ~ h
+q8 ~ So on most days, something was always going to break. |.6| On a slow Sunday, it breaks, and you call it Sunday. ~ .6 ~ N ~ s
+q9 ~ Murphy didn't pick today. |.7| Today was just the day you needed all one hundred. ~ 1.1 ~ N ~ h
+P4
+e1 ~ So let's try something. One day. One rule. |.6| Beat Murphy. ~ .7 ~ N ~ s
+e2 ~ The night before, you get ready for everything. A second alarm. A bottle of water. An umbrella. Your ticket. The folder, already by the door. ~ .6 ~ N ~ s
+e3 ~ So... what did you forget? |1.6| Keep that thought. ~ .7 ~ N ~ h
+e4 ~ Six thirty. The first alarm fails. |.6| The second one rings. ~ .6 ~ N ~ d
+e5 ~ No water. |.4| You have a bottle. ~ .4 ~ N ~ d+
+e6 ~ Rain. |.35| Umbrella. ~ .4 ~ N ~ d+
+e7 ~ The cab cancels. |.35| You left early. You take the train. ~ .6 ~ N ~ d+
+e20 ~ The elevator's broken. |.35| You wore good shoes. ~ .6 ~ N ~ d+
+e8 ~ He's trying everything today. |.5| And nothing is working. ~ .9 ~ N ~ h
+e9 ~ And then, at eight forty-one... |.6| your phone dies. ~ 1.0 ~ N ~ h
+e10 ~ And your ticket was on the phone. |.4| So was the map. |.35| So was the address. |.35| And so was that second alarm. ~ .8 ~ N ~ s
+e11 ~ You had a backup for everything. |.6| And they were all living in the same place. ~ .9 ~ N ~ h
+e12 ~ So go back to the very first thing I told you. |.6| You set three alarms. |1.0| On one phone. ~ 1.1 ~ N ~ h
+e13 ~ That was never three chances. |.6| That was one. ~ 1.0 ~ N ~ h
+e14 ~ And it's the same thing that happened in the desert. A whole set of sensors, all wired the same wrong way. |.5| So they didn't fail one by one. They failed together. ~ .7 ~ N ~ s
+e15 ~ That's how a small problem becomes a terrible day. |.5| It finds the one thing... that everything else is leaning on. ~ 1.0 ~ N ~ h
+e16 ~ So, try again. |.4| This time, the second alarm is a cheap little clock, with its own battery. The address is on paper, in your pocket. ~ .5 ~ N ~ s
+e17 ~ And look at what happens to the math. A hundred things, no backup. |.35| Thirty-seven percent. |.5| Now give each one a backup, that can't fail for the same reason. ~ .9 ~ N ~ s
+e18 ~ Ninety-nine percent. ~ .8 ~ N ~ h+
+e19 ~ Same rain. Same city. Same Murphy. |.7| And he can't touch you. ~ 1.1 ~ N ~ h
+P5
+t1 ~ Which brings us back to the desert. And to a man, climbing back onto a sled that could kill him. ~ .7 ~ N ~ s
+t2 ~ John Stapp didn't think the universe was against him. |.5| He just assumed that something would go wrong. So before the test, you ask how. And you fix that first. ~ .7 ~ N ~ s
+t3 ~ December, nineteen fifty-four. |.6| Six hundred and thirty-two miles an hour. |.4| To a dead stop. In one point four seconds. ~ .8 ~ N ~ s
+t4 ~ And when it was over, he couldn't see. |1.4| And then, slowly... the light came back. ~ .8 ~ N ~ h
+t5 ~ He lived to be eighty-nine. ~ 1.1 ~ N ~ h
+t6 ~ So there are two ways to hear Murphy's law. |.5| One person hears it, and says, of course. Why me? And waits for the next thing to fall. ~ .5 ~ N ~ s
+t7 ~ The other one hears exactly the same words. |.5| And puts the folder by the door. ~ .8 ~ N ~ s
+t8 ~ Somebody you'll never meet heard it, too. That's why your microwave stops when you open it. |.35| That's why your car won't start until your foot is on the brake. ~ .6 ~ N ~ n
+t9 ~ They pictured you. Tired. Late. Not thinking. |.6| And they fixed it, before you ever got there. ~ .9 ~ N ~ h
+t10 ~ So maybe we got him wrong, this whole time. |.6| The shadow in the hallway. In the window. At the end of the street. ~ .8 ~ N ~ h
+t11 ~ He was never there to ruin your morning. |1.1| He was pointing... at the table. ~ 1.8 ~ N ~ h
+z1 ~ Murphy's law can't tell you what will go wrong. Or when. It isn't that kind of law. |.5| It's just a quiet voice, the night before, asking you one question. ~ .7 ~ N ~ s
+z2 ~ What is everything leaning on? ~ 1.3 ~ N ~ h
+z3 ~ So tell me in the comments. What's the most unbelievable thing that ever went wrong for you... on the one day it couldn't? ~ .7 ~ N ~ n
+z4 ~ Make sure to subscribe for more overthinking videos. ~ 1.0 ~ N ~ n
+z5 ~ And tonight, when you set that second alarm... |.8| check which phone it's on. ~ 2.4 ~ N ~ h

@@ -1,0 +1,16 @@
+<meta charset="utf-8"><style>*{margin:0;background:#000}canvas{display:block}</style><canvas id="c"></canvas><script src="lib.js"></script><script src="props.js"></script><script src="noir.js"></script><script src="act1.js"></script><script src="act2.js"></script><script src="act3.js"></script><script>
+const cv=document.getElementById('c');
+window.init=async(cues,font,scale)=>{C={...cues,'0':0};SC.sort((a,b)=>C[a[0]]-C[b[0]]);const bad=SC.filter(x=>C[x[0]]===undefined).map(x=>x[0]);if(bad.length)throw Error('no cue: '+bad);cv.width=1920*scale;cv.height=1080*scale;g=cv.getContext('2d',{alpha:false,willReadFrequently:true});K=scale;const f=new FontFace('Bri',`url(data:font/woff2;base64,${font})`);await f.load();document.fonts.add(f)};
+const LEAD=.12,start=i=>i?C[SC[i][0]]-LEAD:0;
+window.draw=tt=>{t=tt;g.setTransform(K,0,0,K,0,0);g.globalAlpha=1;let k=0;SC.forEach((s,i)=>{if(tt>=start(i))k=i});const wrap=i=>{const[,o,f]=SC[i],e=i+1<SC.length?start(i+1):C.END,p=cl((tt-start(i))/(e-start(i)));cam(960,540,1.014+(o.nz?.012:.06)*p,()=>S(()=>{g.translate(Math.sin(t*.7)*8,Math.cos(t*.5)*5);f()}));if(o.old)oldFilm();vign(o.v===undefined?.55:o.v)};const o=SC[k][1],f=()=>wrap(k),s=tt-start(k),tr=o.tr,D={iris:.6,push:.45,whip:.28,zoom:.3,dip:.9,mix:.7}[tr]||0;
+ if(tr&&s<D&&k){const p=s/D,e=io(p);const prev=()=>S(()=>wrap(k-1));
+  if(tr==='dip'){if(p<.5)prev();else S(()=>f());S(()=>{g.globalAlpha=1-Math.abs(1-2*p);g.fillStyle='#000';g.fillRect(-10,-10,1940,1100)})}
+  if(tr==='mix'){prev();S(()=>{g.globalAlpha=e;const c=LAY.mixc||(LAY.mixc=Object.assign(document.createElement('canvas'),{width:cv.width,height:cv.height})),G0=g;g=c.getContext('2d');g.setTransform(K,0,0,K,0,0);f();g=G0;g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0)})}
+  if(tr==='iris'){prev();const R=1160*Math.pow(p,1.7);S(()=>{g.beginPath();g.arc(960,540,R,0,7);g.clip();f()});g.strokeStyle=RED;g.lineWidth=46*(1-p);g.beginPath();g.arc(960,540,R,0,7);g.stroke()}
+  if(tr==='push'||tr==='whip'){const d=tr==='push'?[0,-1080]:[-1920,0];S(()=>{g.translate(d[0]*e,d[1]*e);g.beginPath();g.rect(0,0,1920,1080);g.clip();prev()});S(()=>{g.translate(d[0]*(e-1),d[1]*(e-1));g.beginPath();g.rect(0,0,1920,1080);g.clip();f()})}
+  if(tr==='zoom'){if(p<.5)cam(960,540,1+p*p*5,prev);else cam(960,540,1.35-.35*out((p-.5)*2),f)}}
+ else S(()=>f());
+ g.globalAlpha=1;for(const[id,off]of GL){const q=tt-C[id]-off;if(q>=0&&q<.24){const k=Math.floor(q*30);g.setTransform(1,0,0,1,0,0);for(let i=0;i<9;i++){const y=Math.floor(H(k,i+1)*cv.height),h=Math.floor((.02+.07*H(k,i+30))*cv.height),dx=Math.floor((H(k,i+60)-.5)*.10*cv.width);g.drawImage(cv,0,y,cv.width,Math.min(h,cv.height-y),dx,y,cv.width,Math.min(h,cv.height-y))}g.setTransform(K,0,0,K,0,0);op('screen',()=>al(.16*(1-q/.24),()=>full(RED)))}}
+ g.globalAlpha=1;bars();const E=C.END-tt;if(E<1.1){g.globalAlpha=1-E/1.1;g.fillStyle='#000';g.fillRect(0,0,1920,1080)}if(tt<.7){g.globalAlpha=1-tt/.7;g.fillStyle='#000';g.fillRect(0,0,1920,1080)}};
+window.grab=(tt,q=.95)=>{draw(tt);return cv.toDataURL('image/jpeg',q).slice(23)};
+</script>
