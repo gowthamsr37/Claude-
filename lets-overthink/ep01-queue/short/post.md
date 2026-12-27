@@ -1,6 +1,6 @@
 # Episode 1 Short / Reel
 
-Vertical 9:16, 4K60, 53 seconds. Ends mid-sentence ("Because otherwise...") so the replay completes it.
+Vertical 9:16, 4K60, about 1:44. Ends on "And remember..." so the replay completes the sentence.
 
 **YouTube Shorts title:** Why The Other Line ALWAYS Moves Faster 😤 #shorts
 
@@ -12,7 +12,7 @@ Full video on the channel.
 **Instagram caption:**
 You're not unlucky. It's math. 🛒
 Count the items, add 14 for every person, and pick the lowest number.
-Did you pick A or B? Be honest 👇
+Did you pick A or B before the race? Be honest 👇
 Send this to the friend who always picks the slow line.
 #overthinking #psychologyfacts #mathfacts #lifehacks #animation
 

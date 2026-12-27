@@ -1,14 +1,22 @@
-# same format as ../lines.txt. The last line runs straight into the first one, so the Short loops.
-v1 ~ The other line always moves faster. | And it isn't bad luck. It's math. ~ .3
-v2 ~ Say there are three lines, and you pick one. | Your odds of picking the fastest? | One in three. ~ .35
-v3 ~ So two times out of three, you get to stand there, and watch Kevin leave. ~ .4
-v4 ~ But you can cheat. | Pop quiz. ~ .25
-v5 ~ Line A: one person, with a hundred items. ~ .25
-v6 ~ Line B: four people, with just twenty items each. ~ .25
-v7 ~ Which one do you pick? ~ 2.5
-v8 ~ It's Line A. | It wins by a minute. ~ .4
-v9 ~ Because items are fast. It's people who are slow. ~ .25
-v10 ~ Hello, card, receipt, goodbye. | That's about forty-one seconds each, before you even count their items. ~ .35
-v11 ~ So: count the items, | then add fourteen for every person. | The lowest number wins. ~ .4
-v12 ~ In a million simulated trips, that found the fastest line ninety-three percent of the time. ~ .4
-v13 ~ So try it next time. | Because otherwise... ~ .3
+# same format as ../lines.txt. One story, told slowly. The last line runs into the first one, so the video loops.
+h1 ~ The other line always moves faster. | Here's why. And here's how to beat it. ~ .5 ~ N ~ .95
+s1 ~ This is you. | This is Kevin. | You both just want to buy milk. ~ .45 ~ N ~ .95
+s2 ~ There are three lines, and they all look the same. | So you pick one. | Kevin picks another. ~ .5 ~ N ~ .95
+s3 ~ But only one of these lines can be the fastest. | So your chance of picking it, is just one in three. ~ .5 ~ N ~ .95
+s4 ~ That means two times out of three, another line beats yours. | And of course, that's the one you stare at. ~ .55 ~ N ~ .95
+s5 ~ So it isn't bad luck. It's math. | Which means, you can use math to win. ~ .5 ~ N ~ .95
+q1 ~ Look at these two lines. | Line A has one person, with a hundred items. ~ .35 ~ N ~ .95
+q2 ~ Line B has four people, with twenty items each. ~ .4 ~ N ~ .95
+q3 ~ Which one would you join? ~ 3.4 ~ N ~ .95
+r1 ~ B looks faster, so Kevin takes B. | You take A. | Now watch. ~ 6.2 ~ N ~ .95
+r2 ~ You win. | By a whole minute. ~ .7 ~ N ~ .95
+w1 ~ Why? Because scanning one item is quick. It takes about three seconds. ~ .45 ~ N ~ .95
+w2 ~ But every person also has to say hello, find their card, pay, and leave. | That takes about forty-one seconds. Every single time. ~ .5 ~ N ~ .95
+w3 ~ So one extra person costs the same as fourteen extra items. ~ .7 ~ N ~ .93
+w4 ~ Now look again. Line A is a hundred items, plus one person. ~ .25 ~ N ~ .95
+w4.1 ~ That's one hundred and fourteen. ~ .5 ~ N ~ .95
+w5 ~ Line B is eighty items, plus four people. ~ .25 ~ N ~ .95
+w5.1 ~ That's one hundred and thirty-six. ~ .6 ~ N ~ .95
+c1 ~ So here's the trick. | Count the items. | Add fourteen for every person. | And join the line with the smallest number. ~ .6 ~ N ~ .95
+e1 ~ Next time, you're the one who leaves first. | Bye, Kevin. ~ .6 ~ N ~ .95
+e2 ~ Follow for more overthinking. | And remember... ~ .3 ~ N ~ .95
