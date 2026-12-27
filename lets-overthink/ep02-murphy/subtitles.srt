@@ -1,927 +1,987 @@
 1
-00:00:00,370 --> 00:00:01,770
-Your toast is falling.
+00:00:00,373 --> 00:00:01,465
+Watch the toast.
 
 2
-00:00:02,153 --> 00:00:04,397
-You already know which side it's going to land on.
+00:00:02,993 --> 00:00:06,132
+Seven in the morning. You did everything right.
 
 3
-00:00:04,922 --> 00:00:06,442
-Your phone is falling too.
+00:00:06,829 --> 00:00:08,384
+And it just slid off the table.
 
 4
-00:00:06,786 --> 00:00:08,204
-You already know that one as well.
+00:00:09,106 --> 00:00:10,291
+It hasn't landed yet.
 
 5
-00:00:08,575 --> 00:00:12,522
-Every light is red. Your umbrella is at home. And it's starting to rain.
+00:00:10,886 --> 00:00:13,043
+So tell me... which side?
 
 6
-00:00:12,893 --> 00:00:15,235
-Anything that can go wrong, will go wrong.
+00:00:14,768 --> 00:00:17,499
+You didn't even have to think about it. Did you?
 
 7
-00:00:15,670 --> 00:00:18,739
-It's called Murphy's law, and everyone thinks it's a joke.
+00:00:19,445 --> 00:00:20,979
+There's a name for that feeling.
 
 8
-00:00:19,061 --> 00:00:21,657
-But I ran the numbers. And some of it is real.
+00:00:21,723 --> 00:00:22,619
+Murphy's law.
 
 9
-00:00:22,026 --> 00:00:23,452
-Actually, provably real.
+00:00:23,341 --> 00:00:25,010
+Anything that can go wrong,
 
 10
-00:00:23,883 --> 00:00:27,144
-So today, you're doing what any reasonable person would do.
+00:00:25,332 --> 00:00:26,420
+will go wrong.
 
 11
-00:00:27,540 --> 00:00:28,759
-You're suing the universe.
+00:00:27,142 --> 00:00:29,028
+People say it like it's a joke.
 
 12
-00:00:29,279 --> 00:00:29,896
-Order!
+00:00:29,848 --> 00:00:34,350
+But somebody actually tested the toast. Almost ten thousand times.
 
 13
-00:00:30,169 --> 00:00:32,568
-Twelve charges. One verdict each:
+00:00:34,972 --> 00:00:35,698
+And the toast...
 
 14
-00:00:32,914 --> 00:00:33,863
-the universe did it,
+00:00:36,270 --> 00:00:37,919
+is not joking.
 
 15
-00:00:34,116 --> 00:00:35,382
-or your brain made it up.
+00:00:38,747 --> 00:00:40,715
+So I started checking everything else.
 
 16
-00:00:35,753 --> 00:00:36,772
-And representing the universe...
+00:00:41,037 --> 00:00:42,003
+The socks.
 
 17
-00:00:36,960 --> 00:00:38,296
-is Kevin.
+00:00:42,225 --> 00:00:43,264
+The elevator.
 
 18
-00:00:38,488 --> 00:00:39,150
-Good morning!
+00:00:43,485 --> 00:00:44,343
+The rain.
 
 19
-00:00:39,522 --> 00:00:40,700
-Keep an eye on Kevin.
+00:00:44,967 --> 00:00:46,570
+Some of it is all in your head.
 
 20
-00:00:40,993 --> 00:00:41,738
-It matters.
+00:00:47,431 --> 00:00:48,672
+And some of it is real.
 
 21
-00:00:42,110 --> 00:00:43,205
-Let's overthink it.
+00:00:49,493 --> 00:00:54,497
+And at the bottom of it all, I found a man, strapped to a rocket.
 
 22
-00:00:46,382 --> 00:00:49,158
-Seven a.m. Charge number one: the toast.
+00:00:55,581 --> 00:00:58,839
+He's going to change how you see every bad day you've ever had.
 
 23
-00:00:49,479 --> 00:00:53,193
-If you flip toast in the air like a coin, it's fair. Half and half.
+00:00:59,560 --> 00:01:00,703
+Let's overthink it.
 
 24
-00:00:53,630 --> 00:00:55,074
-The BBC tested that.
+00:01:03,924 --> 00:01:05,436
+Okay. Back to the toast.
 
 25
-00:00:55,394 --> 00:00:57,029
-But nobody flips toast.
+00:01:05,912 --> 00:01:08,971
+If you flip it in the air, like a coin, it's
 
 26
-00:00:57,398 --> 00:01:00,919
-It slides off the edge of a table. And that changes everything.
+00:01:08,971 --> 00:01:13,768
+perfectly fair. Half the time, butter up. Half the time, butter down.
 
 27
-00:01:01,290 --> 00:01:04,769
-As it tips over the edge, it starts to spin. Slowly.
+00:01:14,484 --> 00:01:16,979
+The BBC tested that, on television.
 
 28
-00:01:05,134 --> 00:01:07,790
-And a table is just tall enough for about half a turn.
+00:01:17,507 --> 00:01:21,140
+So, that's it. The universe is innocent. Except...
 
 29
-00:01:08,114 --> 00:01:08,713
-Butter up.
+00:01:21,140 --> 00:01:24,484
+when was the last time you flipped your toast?
 
 30
-00:01:08,988 --> 00:01:09,708
-Half a turn.
+00:01:25,307 --> 00:01:27,991
+Nobody flips it. It slides.
 
 31
-00:01:09,971 --> 00:01:10,688
-Butter down.
+00:01:28,733 --> 00:01:32,942
+And the moment it tips over that edge, it starts to spin. Slowly.
 
 32
-00:01:11,310 --> 00:01:15,046
-A physicist named Robert Matthews got school kids to test it.
+00:01:33,514 --> 00:01:34,490
+Butter up.
 
 33
-00:01:15,508 --> 00:01:17,877
-They dropped toast nearly ten thousand times.
+00:01:34,861 --> 00:01:35,924
+Half a turn.
 
 34
-00:01:18,203 --> 00:01:20,928
-Sixty-two percent landed butter side down.
+00:01:36,395 --> 00:01:38,507
+And then... the floor shows up.
 
 35
-00:01:21,399 --> 00:01:24,808
-To save your breakfast, you'd need a table about ten feet tall.
+00:01:39,548 --> 00:01:42,171
+That's the whole crime. A kitchen table is
 
 36
-00:01:25,191 --> 00:01:26,417
-So it can finish the turn.
+00:01:42,171 --> 00:01:45,607
+almost exactly the right height to ruin your breakfast.
 
 37
-00:01:26,838 --> 00:01:29,524
-And tables aren't ten feet tall, because you aren't.
+00:01:46,228 --> 00:01:51,227
+A physicist named Robert Matthews got school kids to drop toast, for science.
 
 38
-00:01:29,914 --> 00:01:31,700
-You are the wrong size for toast.
+00:01:51,895 --> 00:01:53,544
+Nearly ten thousand drops.
 
 39
-00:01:32,291 --> 00:01:33,046
-Guilty.
+00:01:54,066 --> 00:01:57,156
+Sixty-two percent landed butter side down.
 
 40
-00:01:33,417 --> 00:01:36,066
-Charge two: your phone. Same crime.
+00:01:58,082 --> 00:02:03,374
+So how do you fix it? Easy. You just need a table that's ten feet tall.
 
 41
-00:01:36,526 --> 00:01:40,418
-It slips off your fingers, starts to spin, and runs out of air halfway around.
+00:02:04,106 --> 00:02:05,954
+Then it has time to finish the turn.
 
 42
-00:01:40,743 --> 00:01:42,856
-The same physicist studied that too.
+00:02:06,575 --> 00:02:09,816
+But tables aren't ten feet tall, because you aren't.
 
 43
-00:01:43,234 --> 00:01:45,025
-Although a phone company did pay for it.
+00:02:10,836 --> 00:02:12,814
+You are the wrong size for toast.
 
 44
-00:01:45,350 --> 00:01:46,097
-Objection!
+00:02:13,935 --> 00:02:16,279
+And honestly? I think you should sue.
 
 45
-00:01:46,285 --> 00:01:46,965
-Denied.
+00:02:17,047 --> 00:02:19,456
+So today, we're taking the universe to court.
 
 46
-00:01:47,164 --> 00:01:47,805
-Guilty.
+00:02:20,077 --> 00:02:20,694
+Order!
 
 47
-00:01:49,928 --> 00:01:51,438
-Charge three: the socks.
+00:02:21,115 --> 00:02:24,171
+Nine charges. And the rules are simple.
 
 48
-00:01:51,759 --> 00:01:54,945
-You own ten pairs. The dryer eats six socks.
+00:02:24,905 --> 00:02:26,284
+Either the universe did it,
 
 49
-00:01:55,339 --> 00:01:59,255
-Now, if you're lucky, it eats three matching pairs, and you never even notice.
+00:02:26,783 --> 00:02:28,054
+or your brain made it up.
 
 50
-00:01:59,677 --> 00:02:02,388
-If you're unlucky, all six come from different pairs.
+00:02:28,678 --> 00:02:29,459
+On the toast.
 
 51
-00:02:02,780 --> 00:02:05,285
-Six widows. In your drawer. Staring at you.
+00:02:29,860 --> 00:02:30,963
+Guilty.
 
 52
-00:02:05,809 --> 00:02:06,960
-So what are the odds?
+00:02:31,784 --> 00:02:34,231
+Oh, and your phone? Same crime.
 
 53
-00:02:07,240 --> 00:02:09,826
-The lucky version: about a third of one percent.
+00:02:34,832 --> 00:02:37,342
+It slips, it starts to spin, and it runs out
 
 54
-00:02:10,197 --> 00:02:11,626
-The worst possible version?
+00:02:37,342 --> 00:02:40,594
+of air halfway around. That's why it's always the screen.
 
 55
-00:02:11,964 --> 00:02:13,103
-Thirty-five percent.
+00:02:41,115 --> 00:02:42,487
+Also guilty.
 
 56
-00:02:13,625 --> 00:02:17,133
-The worst outcome is a hundred times more likely than the best one.
+00:02:44,907 --> 00:02:47,594
+Now, to be fair, the universe gets a lawyer.
 
 57
-00:02:17,568 --> 00:02:19,874
-Nobody planned that. It's just counting.
+00:02:48,456 --> 00:02:49,551
+His name is Kevin.
 
 58
-00:02:20,295 --> 00:02:25,397
-Because every time a sock vanishes, most of the socks left still have a partner to lose.
+00:02:49,871 --> 00:02:50,609
+Good morning!
 
 59
-00:02:25,987 --> 00:02:26,743
-Guilty.
+00:02:51,130 --> 00:02:52,576
+Keep an eye on Kevin.
 
 60
-00:02:27,213 --> 00:02:29,290
-Charge four: every cable you own.
+00:02:53,297 --> 00:02:53,984
+I mean it.
 
 61
-00:02:29,611 --> 00:02:34,128
-Two scientists put a piece of string in a box, and tumbled it for ten seconds.
+00:02:54,705 --> 00:02:55,915
+So. The socks.
 
 62
-00:02:34,555 --> 00:02:36,092
-Over three thousand times.
+00:02:56,437 --> 00:03:00,183
+You own ten pairs. And the dryer eats six socks.
 
 63
-00:02:36,465 --> 00:02:39,047
-About half the time, it tied itself in a knot.
+00:03:00,951 --> 00:03:05,866
+Now, a kind dryer would take three matching pairs. You'd never even notice.
 
 64
-00:02:39,382 --> 00:02:42,812
-A real one. They counted a hundred and twenty different kinds.
+00:03:06,489 --> 00:03:11,866
+But your dryer is not kind. It takes six socks, from six different pairs.
 
 65
-00:02:43,233 --> 00:02:45,599
-Because there's only one way to be straight.
+00:03:12,709 --> 00:03:16,794
+So now you own six widows. In a drawer. Staring at you.
 
 66
-00:02:46,010 --> 00:02:47,979
-And there are millions of ways to be a mess.
+00:03:17,823 --> 00:03:21,509
+So I did the math. What are the odds of the kind version?
 
 67
-00:02:48,602 --> 00:02:51,009
-And if the string was shorter than about a foot and a half?
+00:03:22,430 --> 00:03:23,984
+One third of one percent.
 
 68
-00:02:51,424 --> 00:02:52,790
-No knots. Ever.
+00:03:24,707 --> 00:03:29,209
+And the cruel one? The worst thing a dryer can possibly do to you?
 
 69
-00:02:53,217 --> 00:02:55,670
-So the universe isn't tangling your headphones.
+00:03:30,531 --> 00:03:31,802
+Thirty-five percent.
 
 70
-00:02:56,040 --> 00:02:57,019
-It's just shaking them.
+00:03:32,625 --> 00:03:34,454
+That's a hundred times more likely.
 
 71
-00:02:57,438 --> 00:02:58,465
-Still guilty.
+00:03:35,216 --> 00:03:40,007
+And nobody planned it. There's no evil in the dryer. It's just counting.
 
 72
-00:03:00,686 --> 00:03:02,648
-Eight fifteen. You're late. Charge five:
+00:03:40,528 --> 00:03:46,793
+Every time one sock disappears, almost every sock that's left still has a partner to lose.
 
 73
-00:03:02,827 --> 00:03:04,061
-the lights. They know.
+00:03:47,617 --> 00:03:48,620
+Objection!
 
 74
-00:03:04,582 --> 00:03:07,251
-Ten lights. Each one red half the time.
+00:03:48,846 --> 00:03:49,828
+It's laundry.
 
 75
-00:03:07,685 --> 00:03:11,267
-The chance of hitting ten greens in a row is about one in a thousand.
+00:03:50,318 --> 00:03:51,074
+Guilty.
 
 76
-00:03:11,687 --> 00:03:15,269
-But here's the thing. You drive through a green light in two seconds.
+00:03:51,901 --> 00:03:54,797
+And while we're digging through drawers... your cables.
 
 77
-00:03:15,605 --> 00:03:18,354
-You sit at a red one long enough to read a bumper sticker.
+00:03:55,318 --> 00:04:00,612
+Two scientists put a piece of string in a box, and tumbled it for ten seconds.
 
 78
-00:03:18,802 --> 00:03:19,394
-Twice.
+00:04:01,392 --> 00:04:05,172
+Then they did it again. Over three thousand times.
 
 79
-00:03:19,915 --> 00:03:22,607
-And on the days you're not late, you don't count them at all.
+00:04:05,693 --> 00:04:08,537
+About half the time, it tied itself in a knot.
 
 80
-00:03:23,028 --> 00:03:24,067
-The lights don't know.
+00:04:09,188 --> 00:04:12,855
+All by itself. A hundred and twenty different kinds of knot.
 
 81
-00:03:24,410 --> 00:03:26,268
-You just only keep score when you're losing.
+00:04:13,576 --> 00:04:16,175
+Because there's only one way to be straight.
 
 82
-00:03:26,739 --> 00:03:27,767
-Not guilty.
+00:04:17,196 --> 00:04:19,264
+And there are millions of ways to be a mess.
 
 83
-00:03:27,996 --> 00:03:28,497
-Yes!
+00:04:20,086 --> 00:04:21,429
+Which, honestly,
 
 84
-00:03:29,050 --> 00:03:31,550
-Fine. Charge six: the airport shuttle.
+00:04:21,952 --> 00:04:23,719
+is also how my week is going.
 
 85
-00:03:31,884 --> 00:03:35,787
-It comes every ten minutes, on average. So you'll wait about five. Right?
+00:04:24,409 --> 00:04:25,165
+Guilty.
 
 86
-00:03:36,308 --> 00:03:40,592
-I simulated a million people waiting for a shuttle that runs at random.
+00:04:27,588 --> 00:04:30,070
+You're at the airport, waiting for the shuttle.
 
 87
-00:03:40,912 --> 00:03:41,877
-They waited ten.
+00:04:30,752 --> 00:04:35,806
+The sign says, every ten minutes, on average. So you'll wait about five. Right?
 
 88
-00:03:42,158 --> 00:03:42,572
-Double.
+00:04:36,729 --> 00:04:43,066
+I simulated a million people, standing at that curb, with a shuttle that shows up at random.
 
 89
-00:03:43,093 --> 00:03:47,370
-Because the gaps aren't equal. Some are tiny. Some are huge.
+00:04:43,588 --> 00:04:46,821
+They didn't wait five minutes. They waited ten.
 
 90
-00:03:47,707 --> 00:03:50,595
-And you're far more likely to show up in the middle of a huge one.
+00:04:47,667 --> 00:04:48,109
+Double.
 
 91
-00:03:50,966 --> 00:03:52,739
-There's simply more of it to show up in.
+00:04:49,031 --> 00:04:53,064
+And that feels impossible, until you see the gaps. Some
 
 92
-00:03:53,330 --> 00:03:54,085
-Guilty.
+00:04:53,064 --> 00:04:57,757
+shuttles come close together. And some leave a huge, empty hole.
 
 93
-00:03:54,606 --> 00:03:56,285
-Charge seven: the rain.
+00:04:58,522 --> 00:05:01,626
+So when do you show up? Almost always, in the hole.
 
 94
-00:03:56,691 --> 00:03:58,778
-It only rains when you forget your umbrella.
+00:05:02,147 --> 00:05:04,094
+There's just more of it to be standing in.
 
 95
-00:03:59,198 --> 00:04:01,600
-Let's say it rains one hour in twelve, and
+00:05:04,927 --> 00:05:08,647
+So you're right. The wait really is longer for you.
 
 96
-00:04:01,600 --> 00:04:04,745
-the forecast is right eighty-three percent of the time.
+00:05:09,542 --> 00:05:13,588
+It's longer for everybody. And everybody thinks it's just them.
 
 97
-00:04:05,208 --> 00:04:08,218
-So when it says rain, how often does it actually rain?
+00:05:14,579 --> 00:05:15,334
+Guilty.
 
 98
-00:04:09,139 --> 00:04:10,184
-Thirty-one percent.
+00:05:16,155 --> 00:05:19,337
+Okay. The rain. This one's personal.
 
 99
-00:04:10,604 --> 00:04:15,914
-Because dry hours are so common, that even a few false alarms drown out the real ones.
+00:05:20,076 --> 00:05:22,323
+It only rains when you forget your umbrella.
 
 100
-00:04:16,285 --> 00:04:21,271
-So most days, you carry the umbrella for nothing. And you forget those days completely.
+00:05:22,847 --> 00:05:24,507
+And look who didn't forget his.
 
 101
-00:04:21,690 --> 00:04:24,955
-But the one day it's at home? You tell that story for years.
+00:05:25,328 --> 00:05:28,443
+So let's check. Say it rains about one hour in
 
 102
-00:04:25,426 --> 00:04:26,453
-Not guilty.
+00:05:28,443 --> 00:05:32,982
+twelve. And the forecast is right eighty-three percent of the time.
 
 103
-00:04:26,978 --> 00:04:29,056
-Then explain this. Charge eight:
+00:05:33,761 --> 00:05:37,197
+It says rain. What's the chance it actually rains?
 
 104
-00:04:29,347 --> 00:04:31,111
-I wash my car, and it rains.
+00:05:38,789 --> 00:05:39,960
+Thirty-one percent.
 
 105
-00:04:31,481 --> 00:04:34,451
-If there's a thirty percent chance of rain each day, then
+00:05:40,981 --> 00:05:44,044
+Because most hours are dry. So even a few
 
 106
-00:04:34,451 --> 00:04:37,474
-the chance of rain in the next week is ninety-two percent.
+00:05:44,044 --> 00:05:47,855
+false alarms add up, until they bury the real ones.
 
 107
-00:04:37,895 --> 00:04:39,159
-You didn't cause the rain.
+00:05:48,480 --> 00:05:51,743
+So most of the time, you carry that umbrella around
 
 108
-00:04:39,508 --> 00:04:41,465
-You just parked a clean car in front of it.
+00:05:51,743 --> 00:05:55,647
+for nothing. And then you forget the whole day ever happened.
 
 109
-00:04:41,886 --> 00:04:42,914
-Not guilty.
+00:05:56,744 --> 00:05:59,233
+But the one time it's at home, and the sky
 
 110
-00:04:45,235 --> 00:04:47,516
-Work. Second floor. You want to go up.
+00:05:59,233 --> 00:06:02,551
+opens up? You'll be telling that story for twenty years.
 
 111
-00:04:47,869 --> 00:04:49,579
-And the elevator is going down.
+00:06:03,286 --> 00:06:04,419
+Not guilty.
 
 112
-00:04:49,927 --> 00:04:51,249
-It's always going down.
+00:06:04,849 --> 00:06:05,350
+Yes!
 
 113
-00:04:51,770 --> 00:04:55,713
-Two physicists noticed this in their own building, in the nineteen fifties.
+00:06:06,072 --> 00:06:09,507
+That one wasn't the universe. It was your memory.
 
 114
-00:04:56,033 --> 00:05:00,295
-Picture a ten floor building, with one elevator going up and down all day.
+00:06:10,368 --> 00:06:13,124
+Hold on to that. It's going to come back.
 
 115
-00:05:00,728 --> 00:05:04,029
-You're near the bottom. So almost the whole building is above you.
+00:06:15,547 --> 00:06:18,529
+Work. You're on the second floor, and you want to go up.
 
 116
-00:05:04,400 --> 00:05:09,424
-Which means the elevator is almost always above you too. And when it finally reaches you...
+00:06:19,271 --> 00:06:21,097
+The elevator is going down.
 
 117
-00:05:09,831 --> 00:05:10,923
-it's on its way down.
+00:06:21,866 --> 00:06:23,284
+It's always going down.
 
 118
-00:05:11,344 --> 00:05:12,922
-Eighty-nine percent of the time.
+00:06:24,005 --> 00:06:27,813
+And I know how that sounds. But two physicists noticed
 
 119
-00:05:13,513 --> 00:05:14,268
-Guilty.
+00:06:27,813 --> 00:06:31,692
+it too, in their own building, in the nineteen fifties.
 
 120
-00:05:14,739 --> 00:05:16,443
-Charge ten: the printer.
+00:06:32,213 --> 00:06:36,345
+Picture ten floors, and one elevator, going up and down all day.
 
 121
-00:05:16,790 --> 00:05:20,674
-It works for eleven months. And it dies nine minutes before your deadline.
+00:06:37,057 --> 00:06:40,716
+You're near the bottom. So almost the whole building is above you.
 
 122
-00:05:20,997 --> 00:05:21,995
-Paper jam.
+00:06:41,239 --> 00:06:47,381
+Which means the elevator is almost always above you, too. And when it finally gets to you...
 
 123
-00:05:22,185 --> 00:05:23,425
-There's no paper in it.
+00:06:48,156 --> 00:06:49,308
+it's on its way down.
 
 124
-00:05:23,646 --> 00:05:25,081
-Paper. Jam.
+00:06:50,029 --> 00:06:51,726
+Eighty-nine percent of the time.
 
 125
-00:05:25,602 --> 00:05:28,335
-But why were you printing nine minutes before the deadline?
-
-126
-00:05:29,060 --> 00:05:32,578
-Psychologists asked students when they'd finish their senior thesis.
-
-127
-00:05:32,966 --> 00:05:34,720
-They said, thirty-four days.
-
-128
-00:05:35,093 --> 00:05:36,294
-It took fifty-six.
-
-129
-00:05:36,765 --> 00:05:39,626
-Only about three in ten finished when they said they would.
-
-130
-00:05:40,046 --> 00:05:42,451
-The printer jams on relaxed days, too.
-
-131
-00:05:42,828 --> 00:05:44,045
-You just have time to fix it.
-
-132
-00:05:44,523 --> 00:05:45,873
-The universe is innocent.
-
-133
-00:05:46,147 --> 00:05:47,288
-This one was you.
-
-134
-00:05:48,009 --> 00:05:49,746
-Charge eleven: your keys.
-
-135
-00:05:50,094 --> 00:05:51,872
-They're always in the last place you look.
-
-136
-00:05:52,297 --> 00:05:53,284
-Of course they are.
-
-137
-00:05:53,448 --> 00:05:55,110
-Who keeps looking after they find them?
-
-138
-00:05:55,631 --> 00:05:57,108
-This case is dismissed.
-
-139
-00:05:57,479 --> 00:05:58,465
-I hate Kevin.
-
-140
-00:05:59,286 --> 00:06:01,255
-And before we move on, you brought a list.
-
-141
-00:06:01,678 --> 00:06:04,190
-Your food only arrives when you go to the bathroom.
-
-142
-00:06:04,463 --> 00:06:08,360
-Your nose only itches when your hands are covered in barbecue sauce.
-
-143
-00:06:08,633 --> 00:06:12,562
-Your laptop works perfectly, the second the IT guy walks over.
-
-144
-00:06:12,833 --> 00:06:13,965
-You bought it on Monday.
-
-145
-00:06:14,294 --> 00:06:15,594
-It's half off on Tuesday.
-
-146
-00:06:15,914 --> 00:06:18,311
-And your boss only walks by when you're on your phone.
-
-147
-00:06:18,834 --> 00:06:21,404
-And yes, the other line is always faster.
-
-148
-00:06:21,791 --> 00:06:23,408
-But that one's a prior conviction.
-
-149
-00:06:23,946 --> 00:06:27,081
-Here's the thing. Your boss walked by forty times today.
-
-150
-00:06:27,417 --> 00:06:28,211
-You remember one.
-
-151
-00:06:28,732 --> 00:06:31,663
-Your brain doesn't keep records. It keeps highlights.
-
-152
-00:06:32,015 --> 00:06:33,469
-And it's terrible at picking them.
-
-153
-00:06:33,918 --> 00:06:35,398
-All of them, dismissed.
-
-154
-00:06:35,835 --> 00:06:36,681
-Thank you, Your Honor.
-
-155
-00:06:39,002 --> 00:06:41,341
-Which leaves one more charge. The big one.
-
-156
-00:06:41,568 --> 00:06:42,197
-Everything.
-
-157
-00:06:42,718 --> 00:06:45,837
-Because it's never one thing. It's all of it, on the same day.
-
-158
-00:06:46,110 --> 00:06:46,980
-So let's count.
-
-159
-00:06:47,401 --> 00:06:50,059
-Say a hundred small things have to go right
-
-160
-00:06:50,059 --> 00:06:53,275
-today. The alarm. The coffee. The zipper. The Wi-Fi.
-
-161
-00:06:53,597 --> 00:06:57,820
-And say you're amazing. Every one of them works ninety-nine percent of the time.
-
-162
-00:06:58,243 --> 00:06:59,941
-What's the chance of a perfect day?
-
-163
-00:07:00,869 --> 00:07:02,000
-Thirty-seven percent.
-
-164
-00:07:02,523 --> 00:07:05,512
-Which means that on most days, something goes wrong.
-
-165
-00:07:05,901 --> 00:07:08,955
-Not because you're cursed. Because a hundred is a big number.
-
-166
-00:07:09,480 --> 00:07:11,910
-This is why the DMV always wins.
-
-167
-00:07:12,291 --> 00:07:16,269
-You need six documents. You're ninety-five percent sure about each one.
-
-168
-00:07:16,592 --> 00:07:17,783
-Do you have the other form?
-
-169
-00:07:18,106 --> 00:07:20,023
-One time out of four, you're going home.
-
-170
-00:07:20,543 --> 00:07:22,200
-That's the real Murphy's law.
-
-171
-00:07:22,613 --> 00:07:25,254
-Give anything enough chances to go wrong, and it will.
-
-172
-00:07:25,797 --> 00:07:26,104
+00:06:52,617 --> 00:06:53,372
 Guilty.
 
+126
+00:06:53,800 --> 00:06:57,539
+You were right about the elevator. You were right this whole time.
+
+127
+00:06:58,460 --> 00:07:00,441
+And now... the printer.
+
+128
+00:07:01,247 --> 00:07:05,889
+It works for eleven months. And it dies, nine minutes before your deadline.
+
+129
+00:07:06,412 --> 00:07:07,410
+Paper jam.
+
+130
+00:07:07,783 --> 00:07:09,117
+There's no paper in it.
+
+131
+00:07:09,588 --> 00:07:11,024
+Paper. Jam.
+
+132
+00:07:11,845 --> 00:07:15,044
+I was ready to convict. I really was.
+
+133
+00:07:16,037 --> 00:07:19,341
+But why were you printing it, nine minutes before the deadline?
+
+134
+00:07:20,566 --> 00:07:24,481
+Psychologists asked students when they'd finish their senior thesis.
+
+135
+00:07:25,197 --> 00:07:27,509
+They said, thirty-four days.
+
+136
+00:07:28,303 --> 00:07:29,691
+It took them fifty-six.
+
+137
+00:07:30,321 --> 00:07:33,266
+And the printer jams on relaxed days, too.
+
+138
+00:07:34,084 --> 00:07:37,756
+You just open it up, fix it, and move on with your life.
+
+139
+00:07:38,491 --> 00:07:39,963
+The universe is innocent.
+
+140
+00:07:40,628 --> 00:07:41,845
+This one was you.
+
+141
+00:07:42,571 --> 00:07:43,180
+Ouch.
+
+142
+00:07:44,200 --> 00:07:46,464
+Okay. Quick ones. You brought a list.
+
+143
+00:07:46,985 --> 00:07:48,544
+Every light is red when you're late.
+
+144
+00:07:48,944 --> 00:07:49,438
+They know.
+
+145
+00:07:49,858 --> 00:07:51,034
+You wash your car,
+
+146
+00:07:51,255 --> 00:07:52,301
+and it rains.
+
+147
+00:07:52,823 --> 00:07:55,379
+Your food only arrives when you go to the bathroom.
+
+148
+00:07:55,800 --> 00:07:59,784
+Your nose only itches when your hands are covered in barbecue sauce.
+
+149
+00:08:00,205 --> 00:08:04,221
+Your laptop works perfectly, the second the IT guy walks over.
+
+150
+00:08:04,642 --> 00:08:05,814
+You bought it on Monday.
+
+151
+00:08:06,330 --> 00:08:07,617
+It's half off on Tuesday.
+
+152
+00:08:08,138 --> 00:08:10,690
+Your keys are always in the last place you look.
+
+153
+00:08:11,063 --> 00:08:12,072
+Of course they are.
+
+154
+00:08:12,448 --> 00:08:14,171
+Who keeps looking after they find them?
+
+155
+00:08:14,893 --> 00:08:15,910
+I hate Kevin.
+
+156
+00:08:16,831 --> 00:08:19,380
+And your boss only walks by when you're on your phone.
+
+157
+00:08:20,101 --> 00:08:24,403
+But here's the thing. Your boss walked by forty times today.
+
+158
+00:08:25,238 --> 00:08:26,113
+You remember one.
+
+159
+00:08:26,937 --> 00:08:30,748
+Your brain doesn't keep records. It keeps highlights.
+
+160
+00:08:31,623 --> 00:08:33,955
+And somebody should really fire the editor.
+
+161
+00:08:34,703 --> 00:08:36,338
+All of them. Dismissed.
+
+162
+00:08:36,873 --> 00:08:37,746
+Thank you, Your Honor.
+
+163
+00:08:40,169 --> 00:08:43,196
+Which leaves one last charge. The big one.
+
+164
+00:08:43,961 --> 00:08:44,607
+Everything.
+
+165
+00:08:45,427 --> 00:08:48,847
+Because it's never just the toast. It's the toast, and the
+
+166
+00:08:48,847 --> 00:08:52,267
+light, and the rain, and the printer. All on the same day.
+
+167
+00:08:52,873 --> 00:08:53,768
+So let's count.
+
+168
+00:08:54,290 --> 00:08:57,511
+Say a hundred small things have to go right
+
+169
+00:08:57,511 --> 00:09:01,407
+today. The alarm. The coffee. The zipper. The Wi-Fi.
+
+170
+00:09:01,927 --> 00:09:07,057
+And say you're amazing. Every single one of them works ninety-nine percent of the time.
+
+171
+00:09:07,680 --> 00:09:09,636
+What's the chance of a perfect day?
+
+172
+00:09:11,224 --> 00:09:12,448
+Thirty-seven percent.
+
 173
-00:07:26,295 --> 00:07:28,089
-On an enormous scale.
+00:09:13,469 --> 00:09:16,045
+So on most days, something goes wrong.
 
 174
-00:07:29,110 --> 00:07:31,192
-Twelve charges. Seven guilty.
+00:09:16,936 --> 00:09:20,558
+Not because you're cursed. Because a hundred is a big number.
 
 175
-00:07:31,395 --> 00:07:31,891
-You won.
+00:09:21,479 --> 00:09:24,013
+This is also how the DMV gets you.
 
 176
-00:07:32,712 --> 00:07:34,432
-So why does it feel like you didn't?
+00:09:24,706 --> 00:09:29,107
+You need six documents. You're ninety-five percent sure about each one.
 
 177
-00:07:35,153 --> 00:07:38,197
-Because nobody has asked the only question that matters.
+00:09:29,530 --> 00:09:30,782
+Do you have the other form?
 
 178
-00:07:38,606 --> 00:07:39,336
-Who was Murphy?
+00:09:31,304 --> 00:09:33,673
+One time out of four, you're going home.
 
 179
-00:07:43,357 --> 00:07:46,018
-The California desert. 1949.
+00:09:34,494 --> 00:09:37,033
+And that is the real Murphy's law.
 
 180
-00:07:46,438 --> 00:07:50,398
-The Air Force straps people to a rocket sled, and slams on the brakes.
+00:09:37,981 --> 00:09:42,719
+Give anything enough chances to go wrong, and sooner or later, it will.
 
 181
-00:07:50,608 --> 00:07:53,472
-To find out how much a human body can take.
+00:09:43,569 --> 00:09:43,897
+Guilty.
 
 182
-00:07:53,842 --> 00:07:57,076
-The man in the seat is a doctor. His name is John Stapp.
+00:09:44,425 --> 00:09:46,296
+On an enormous scale.
 
 183
-00:07:57,451 --> 00:08:00,381
-An engineer brings new sensors, to measure the force.
+00:09:47,417 --> 00:09:49,944
+Nine charges. Seven guilty.
 
 184
-00:08:00,726 --> 00:08:03,771
-They run the test. The sled screams down the track.
+00:09:50,581 --> 00:09:51,101
+You won.
 
 185
-00:08:04,092 --> 00:08:05,201
-And the sensors read...
+00:09:52,426 --> 00:09:54,313
+So why doesn't it feel like winning?
 
 186
-00:08:05,512 --> 00:08:06,060
-zero.
+00:09:55,336 --> 00:09:58,678
+Maybe because nobody asked the obvious question.
 
 187
-00:08:06,784 --> 00:08:08,710
-Somebody had wired them in backwards.
+00:09:59,723 --> 00:10:00,549
+Who was Murphy?
 
 188
-00:08:09,080 --> 00:08:14,345
-The engineer was named Edward Murphy. And, according to one man who was there, he said:
+00:10:04,870 --> 00:10:08,081
+The California desert. 1949.
 
 189
-00:08:14,816 --> 00:08:17,639
-"If that guy has any way of making a mistake, he will."
+00:10:08,803 --> 00:10:13,596
+The Air Force straps people to a rocket, and slams on the brakes.
 
 190
-00:08:18,159 --> 00:08:21,051
-That's it. That's the law. It wasn't about the universe.
+00:10:14,444 --> 00:10:16,825
+To find out how much a human body can take.
 
 191
-00:08:21,304 --> 00:08:22,436
-It was about one guy.
+00:10:17,470 --> 00:10:23,295
+The man in the seat is a doctor. His name is John Stapp. And he keeps volunteering.
 
 192
-00:08:23,057 --> 00:08:25,947
-Although other people there remembered it differently,
+00:10:24,016 --> 00:10:28,207
+One day, an engineer brings new sensors, to measure the force.
 
 193
-00:08:25,947 --> 00:08:28,196
-and some historians doubt the whole story.
+00:10:28,987 --> 00:10:32,767
+They run the test. The sled screams down the track.
 
 194
-00:08:28,653 --> 00:08:30,846
-Even the story of Murphy's law went wrong.
+00:10:33,288 --> 00:10:34,357
+And the sensors read...
 
 195
-00:08:31,467 --> 00:08:34,783
-But here's what Stapp did with it. He turned it into a checklist.
+00:10:35,181 --> 00:10:36,556
+zero.
 
 196
-00:08:35,162 --> 00:08:38,765
-Assume everything will go wrong. Then fix it, before you get in.
+00:10:37,580 --> 00:10:39,682
+Somebody had wired them in backwards.
 
 197
-00:08:39,287 --> 00:08:40,314
-Then he got in.
+00:10:40,406 --> 00:10:46,897
+The engineer was named Edward Murphy. And according to one man who was there, he said:
 
 198
-00:08:40,833 --> 00:08:42,559
-December 1954.
+00:10:47,727 --> 00:10:51,027
+"If that guy has any way of making a mistake, he will."
 
 199
-00:08:42,953 --> 00:08:45,321
-Six hundred and thirty-two miles an hour.
+00:10:51,848 --> 00:10:55,859
+That's it. That's the whole law. It was never about the universe.
 
 200
-00:08:45,677 --> 00:08:48,086
-To zero. In one point four seconds.
+00:10:56,754 --> 00:10:58,034
+It was about one guy.
 
 201
-00:08:48,737 --> 00:08:50,966
-Forty-six times the force of gravity.
+00:10:58,975 --> 00:11:04,032
+And even that is disputed. Other people there remembered it differently.
 
 202
-00:08:51,310 --> 00:08:54,025
-He temporarily lost his sight. Then it came back.
+00:11:04,775 --> 00:11:08,173
+So even the story of Murphy's law... went wrong.
 
 203
-00:08:54,446 --> 00:08:56,053
-And he lived to be eighty-nine.
+00:11:09,094 --> 00:11:12,256
+But look what Stapp did with it. He didn't treat
 
 204
-00:08:56,874 --> 00:08:58,973
-Murphy's law was never bad luck.
+00:11:12,256 --> 00:11:15,353
+it like a joke. He treated it like a checklist.
 
 205
-00:08:59,351 --> 00:09:00,877
-It was the reason he survived.
+00:11:16,257 --> 00:11:20,413
+Assume everything will go wrong. And fix it, before you get in.
 
 206
-00:09:01,898 --> 00:09:04,049
-And once you know that, you see it everywhere.
+00:11:21,235 --> 00:11:22,884
+And then, he got in.
 
 207
-00:09:04,470 --> 00:09:06,832
-Your microwave stops when you open the door.
+00:11:24,005 --> 00:11:26,141
+December, 1954.
 
 208
-00:09:07,257 --> 00:09:09,895
-Your car won't start unless your foot is on the brake.
+00:11:27,147 --> 00:11:29,889
+Six hundred and thirty-two miles an hour.
 
 209
-00:09:10,315 --> 00:09:15,482
-And the old USB plug? There was one right way up, and you never got it on the first try.
+00:11:30,615 --> 00:11:33,648
+To zero. In one point four seconds.
 
 210
-00:09:15,893 --> 00:09:17,847
-So they made one with no wrong way up.
+00:11:35,073 --> 00:11:37,858
+Forty-six times the force of gravity.
 
 211
-00:09:18,368 --> 00:09:23,457
-Every one of those is a person at a desk, imagining you, at your absolute worst.
+00:11:39,017 --> 00:11:40,970
+When it stopped, he couldn't see.
 
 212
-00:09:23,901 --> 00:09:25,643
-And fixing it, before you got there.
+00:11:42,535 --> 00:11:44,502
+And then, slowly, it came back.
 
 213
-00:09:26,566 --> 00:09:28,095
-Which brings us back to Kevin.
+00:11:45,422 --> 00:11:47,412
+John Stapp lived to be eighty-nine.
 
 214
-00:09:28,516 --> 00:09:30,090
-Because I told you to watch him.
+00:11:48,635 --> 00:11:51,254
+Murphy's law was never bad luck.
 
 215
-00:09:30,432 --> 00:09:31,959
-And Kevin had a perfect day.
+00:11:52,364 --> 00:11:54,035
+It was the reason he survived.
 
 216
-00:09:32,379 --> 00:09:35,725
-Kevin owns ten pairs of socks. They are all the same sock.
+00:11:55,560 --> 00:11:58,080
+And once you see that, you see it everywhere.
 
 217
-00:09:36,095 --> 00:09:37,950
-Kevin leaves twenty minutes early.
+00:11:58,701 --> 00:12:01,340
+Your microwave stops when you open the door.
 
 218
-00:09:38,305 --> 00:09:40,317
-Kevin keeps the umbrella in the car.
+00:12:02,087 --> 00:12:04,875
+Your car won't start unless your foot is on the brake.
 
 219
-00:09:40,690 --> 00:09:42,157
-Kevin printed it yesterday.
+00:12:05,495 --> 00:12:11,205
+And the old USB plug? There was one right way up, and you never got it on the first try.
 
 220
-00:09:42,628 --> 00:09:43,950
-Kevin isn't lucky.
+00:12:11,953 --> 00:12:13,939
+So they made one with no wrong way up.
 
 221
-00:09:44,347 --> 00:09:46,776
-Kevin just assumed that everything would go wrong.
+00:12:14,660 --> 00:12:20,954
+Every one of those is a person at a desk, imagining you, at your absolute worst.
 
 222
-00:09:47,501 --> 00:09:48,309
-Every morning.
+00:12:21,945 --> 00:12:24,359
+And fixing it, before you ever got there.
 
 223
-00:09:49,030 --> 00:09:51,649
-And one last thing, before you leave the courtroom.
+00:12:25,580 --> 00:12:27,164
+Which brings us back to Kevin.
 
 224
-00:09:52,070 --> 00:09:55,424
-Today, your heart will beat about a hundred thousand times.
+00:12:27,886 --> 00:12:29,874
+I told you to keep an eye on him.
 
 225
-00:09:55,835 --> 00:09:57,061
-You won't notice one of them.
+00:12:30,580 --> 00:12:32,385
+Because Kevin had a perfect day.
 
 226
-00:09:57,584 --> 00:10:01,187
-The bridge held. The brakes worked. Somebody you love got home.
+00:12:33,006 --> 00:12:37,001
+Kevin owns ten pairs of socks. They are all the same sock.
 
 227
-00:10:01,808 --> 00:10:04,634
-Thousands of things could have gone wrong today, and didn't.
+00:12:37,723 --> 00:12:39,661
+Kevin left twenty minutes early.
 
 228
-00:10:05,156 --> 00:10:07,902
-And nobody has ever sued the universe for that.
+00:12:40,032 --> 00:12:42,195
+Kevin keeps an umbrella in the car.
 
 229
-00:10:09,226 --> 00:10:13,475
-So. Buy one kind of sock. Leave early. And keep the umbrella in the car.
+00:12:42,566 --> 00:12:44,400
+Kevin printed it yesterday.
 
 230
-00:10:13,796 --> 00:10:14,975
-Assume it'll go wrong.
+00:12:45,221 --> 00:12:46,722
+Kevin isn't lucky.
 
 231
-00:10:15,307 --> 00:10:16,721
-Then go and have a great day.
+00:12:47,720 --> 00:12:50,444
+Kevin just assumed that everything would go wrong.
 
 232
-00:10:17,242 --> 00:10:19,852
+00:12:51,265 --> 00:12:52,106
+Every morning.
+
+233
+00:12:53,132 --> 00:12:56,377
+And one last thing, before you leave the courtroom.
+
+234
+00:12:57,099 --> 00:13:01,164
+Today, your heart will beat about a hundred thousand times.
+
+235
+00:13:02,227 --> 00:13:04,000
+And you won't notice a single one.
+
+236
+00:13:04,823 --> 00:13:06,037
+The bridge held.
+
+237
+00:13:06,510 --> 00:13:07,785
+The brakes worked.
+
+238
+00:13:08,260 --> 00:13:10,014
+Somebody you love got home.
+
+239
+00:13:11,123 --> 00:13:14,542
+Thousands of things could have gone wrong today. And didn't.
+
+240
+00:13:15,465 --> 00:13:18,630
+And nobody has ever sued the universe for that.
+
+241
+00:13:20,556 --> 00:13:21,269
+So.
+
+242
+00:13:21,533 --> 00:13:22,944
+Buy one kind of sock.
+
+243
+00:13:23,266 --> 00:13:24,262
+Leave early.
+
+244
+00:13:24,586 --> 00:13:26,365
+And keep the umbrella in the car.
+
+245
+00:13:26,985 --> 00:13:28,295
+Assume it'll go wrong.
+
+246
+00:13:29,059 --> 00:13:30,507
+Then go and have a great day.
+
+247
+00:13:31,228 --> 00:13:34,237
 Make sure to subscribe for more overthinking videos.

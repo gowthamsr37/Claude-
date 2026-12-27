@@ -1,180 +1,178 @@
 # Episode 2: Murphy's Law Is Real. I Did the Math.
 
-**Format:** 16:9, 4K60, 10:25. American English.
-**Idea:** YOU sues the universe. Twelve charges, one verdict each, Kevin for the defense.
-**Running gags:** the score strip under every verdict; Kevin is always prepared (umbrella, short cable, folder at the DMV), which only pays off at the end.
-Lines starting with `>` are spoken.
+**Format:** 16:9, 4K60, 13:40. American English.
+**Idea:** One bad day, told as a story. YOU sues the universe over nine things that go wrong, with Kevin for the defense.
+**Running gags:** the score strip under every verdict; Kevin is always prepared (umbrella, folder at the DMV), which only pays off at the end.
+Lines starting with `>` are spoken. Pauses and delivery (hushed, deadpan, bright) are marked in `lines.txt`.
 
 ---
 
-## 0:00 Cold open: you are suing the universe
+## 0:00 Cold open: one slice of toast
 
-**Picture:** Toast and phone in slow motion, YOU vs THE UNIVERSE, the judge, Kevin as the defense attorney. "Keep an eye on Kevin" sets up the ending.
+**Picture:** Time stops with the toast in mid-air. One question. Then the splat, the law, and the man strapped to a rocket.
 
-> Your toast is falling. You already know which side it's going to land on.
+> Watch the toast.
 >
-> Your phone is falling too. You already know that one as well.
+> Seven in the morning. You did everything right. And it just slid off the table.
 >
-> Every light is red. Your umbrella is at home. And it's starting to rain.
+> It hasn't landed yet. So tell me... which side?
 >
-> Anything that can go wrong, will go wrong. It's called Murphy's law, and everyone thinks it's a joke.
+> You didn't even have to think about it. Did you?
 >
-> But I ran the numbers. And some of it is real. Actually, provably real.
+> There's a name for that feeling. Murphy's law.
 >
-> So today, you're doing what any reasonable person would do. You're suing the universe.
+> Anything that can go wrong, will go wrong.
 >
-> **JUDGE:** Order!
+> People say it like it's a joke. But somebody actually tested the toast. Almost ten thousand times.
 >
-> Twelve charges. One verdict each: the universe did it, or your brain made it up.
+> And the toast... is not joking.
 >
-> And representing the universe... is Kevin.
+> So I started checking everything else. The socks. The elevator. The rain.
 >
-> **KEVIN:** Good morning!
+> Some of it is all in your head. And some of it is real.
 >
-> Keep an eye on Kevin. It matters.
+> And at the bottom of it all, I found a man, strapped to a rocket. He's going to change how you see every bad day you've ever had.
 >
 > Let's overthink it.
 >
 
-## 0:43 Logo sting (1.4 seconds)
+## 1:01 Logo sting (1.4 seconds)
 
 
-## 0:44 Level 1: Bad Morning (charges 1 and 2)
+## 1:02 Level 1: Bad Morning
 
-**Picture:** Kitchen. Side-on physics of the slide, half-turn ghosts, a ten foot table.
+**Picture:** The toast, in slow motion. Then court: YOU vs THE UNIVERSE. The phone gets one line.
 
-> Seven a.m. Charge number one: the toast.
+> Okay. Back to the toast.
 >
-> If you flip toast in the air like a coin, it's fair. Half and half. The BBC tested that.
+> If you flip it in the air, like a coin, it's perfectly fair. Half the time, butter up. Half the time, butter down. The BBC tested that, on television.
 >
-> But nobody flips toast. It slides off the edge of a table. And that changes everything.
+> So, that's it. The universe is innocent. Except... when was the last time you flipped your toast?
 >
-> As it tips over the edge, it starts to spin. Slowly. And a table is just tall enough for about half a turn.
+> Nobody flips it. It slides. And the moment it tips over that edge, it starts to spin. Slowly.
 >
-> Butter up. Half a turn. Butter down.
+> Butter up. Half a turn. And then... the floor shows up.
 >
-> A physicist named Robert Matthews got school kids to test it. They dropped toast nearly ten thousand times.
+> That's the whole crime. A kitchen table is almost exactly the right height to ruin your breakfast.
+>
+> A physicist named Robert Matthews got school kids to drop toast, for science. Nearly ten thousand drops.
 >
 > Sixty-two percent landed butter side down.
 >
-> To save your breakfast, you'd need a table about ten feet tall. So it can finish the turn.
+> So how do you fix it? Easy. You just need a table that's ten feet tall. Then it has time to finish the turn.
 >
-> And tables aren't ten feet tall, because you aren't. You are the wrong size for toast.
+> But tables aren't ten feet tall, because you aren't. You are the wrong size for toast.
+>
+> And honestly? I think you should sue. So today, we're taking the universe to court.
+>
+> **JUDGE:** Order!
+>
+> Nine charges. And the rules are simple. Either the universe did it, or your brain made it up.
+>
+> **JUDGE:** On the toast. Guilty.
+>
+> Oh, and your phone? Same crime. It slips, it starts to spin, and it runs out of air halfway around. That's why it's always the screen.
+>
+> **JUDGE:** Also guilty.
+>
+
+## 2:43 Level 2: Counting Socks
+
+**Picture:** Kevin arrives. The unkind dryer, the six widows, the knots.
+
+> Now, to be fair, the universe gets a lawyer. His name is Kevin.
+>
+> **KEVIN:** Good morning!
+>
+> Keep an eye on Kevin. I mean it.
+>
+> So. The socks.
+>
+> You own ten pairs. And the dryer eats six socks. Now, a kind dryer would take three matching pairs. You'd never even notice.
+>
+> But your dryer is not kind. It takes six socks, from six different pairs. So now you own six widows. In a drawer. Staring at you.
+>
+> So I did the math. What are the odds of the kind version? One third of one percent.
+>
+> And the cruel one? The worst thing a dryer can possibly do to you? Thirty-five percent.
+>
+> That's a hundred times more likely. And nobody planned it. There's no evil in the dryer. It's just counting.
+>
+> Every time one sock disappears, almost every sock that's left still has a partner to lose.
+>
+> **KEVIN:** Objection! It's laundry.
 >
 > **JUDGE:** Guilty.
 >
-> Charge two: your phone. Same crime. It slips off your fingers, starts to spin, and runs out of air halfway around.
+> And while we're digging through drawers... your cables.
 >
-> The same physicist studied that too. Although a phone company did pay for it.
+> Two scientists put a piece of string in a box, and tumbled it for ten seconds. Then they did it again. Over three thousand times.
 >
-> **KEVIN:** Objection!
->
-> **JUDGE:** Denied. Guilty.
->
-
-## 1:48 Level 2: Counting Socks (charges 3 and 4)
-
-**Picture:** Pink laundry room. The hungry dryer, the six widows, 120 kinds of knot.
-
-> Charge three: the socks.
->
-> You own ten pairs. The dryer eats six socks. Now, if you're lucky, it eats three matching pairs, and you never even notice.
->
-> If you're unlucky, all six come from different pairs. Six widows. In your drawer. Staring at you.
->
-> So what are the odds? The lucky version: about a third of one percent.
->
-> The worst possible version? Thirty-five percent.
->
-> The worst outcome is a hundred times more likely than the best one. Nobody planned that. It's just counting.
->
-> Because every time a sock vanishes, most of the socks left still have a partner to lose.
->
-> **JUDGE:** Guilty.
->
-> Charge four: every cable you own.
->
-> Two scientists put a piece of string in a box, and tumbled it for ten seconds. Over three thousand times.
->
-> About half the time, it tied itself in a knot. A real one. They counted a hundred and twenty different kinds.
+> About half the time, it tied itself in a knot. All by itself. A hundred and twenty different kinds of knot.
 >
 > Because there's only one way to be straight. And there are millions of ways to be a mess.
 >
-> And if the string was shorter than about a foot and a half? No knots. Ever.
+> Which, honestly, is also how my week is going.
 >
-> So the universe isn't tangling your headphones. It's just shaking them.
->
-> **JUDGE:** Still guilty.
+> **JUDGE:** Guilty.
 >
 
-## 2:59 Level 3: Yelling at Clouds (charges 5 to 8)
+## 4:26 Level 3: Yelling at Clouds
 
-**Picture:** Rainy blue. Lights with eyes, the shuttle gaps, the cloud that follows you.
+**Picture:** The shuttle, the rain, and the first real suspect: your memory.
 
-> Eight fifteen. You're late. Charge five: the lights. They know.
+> You're at the airport, waiting for the shuttle. The sign says, every ten minutes, on average. So you'll wait about five. Right?
 >
-> Ten lights. Each one red half the time. The chance of hitting ten greens in a row is about one in a thousand.
+> I simulated a million people, standing at that curb, with a shuttle that shows up at random.
 >
-> But here's the thing. You drive through a green light in two seconds. You sit at a red one long enough to read a bumper sticker. Twice.
+> They didn't wait five minutes. They waited ten. Double.
 >
-> And on the days you're not late, you don't count them at all.
+> And that feels impossible, until you see the gaps. Some shuttles come close together. And some leave a huge, empty hole. So when do you show up? Almost always, in the hole.
 >
-> The lights don't know. You just only keep score when you're losing.
+> There's just more of it to be standing in.
+>
+> So you're right. The wait really is longer for you. It's longer for everybody. And everybody thinks it's just them.
+>
+> **JUDGE:** Guilty.
+>
+> Okay. The rain. This one's personal. It only rains when you forget your umbrella.
+>
+> And look who didn't forget his.
+>
+> So let's check. Say it rains about one hour in twelve. And the forecast is right eighty-three percent of the time. It says rain. What's the chance it actually rains?
+>
+> Thirty-one percent.
+>
+> Because most hours are dry. So even a few false alarms add up, until they bury the real ones.
+>
+> So most of the time, you carry that umbrella around for nothing. And then you forget the whole day ever happened. But the one time it's at home, and the sky opens up? You'll be telling that story for twenty years.
 >
 > **JUDGE:** Not guilty.
 >
 > **KEVIN:** Yes!
 >
-> Fine. Charge six: the airport shuttle. It comes every ten minutes, on average. So you'll wait about five. Right?
->
-> I simulated a million people waiting for a shuttle that runs at random.
->
-> They waited ten. Double.
->
-> Because the gaps aren't equal. Some are tiny. Some are huge. And you're far more likely to show up in the middle of a huge one.
->
-> There's simply more of it to show up in.
->
-> **JUDGE:** Guilty.
->
-> Charge seven: the rain. It only rains when you forget your umbrella.
->
-> Let's say it rains one hour in twelve, and the forecast is right eighty-three percent of the time. So when it says rain, how often does it actually rain?
->
-> Thirty-one percent.
->
-> Because dry hours are so common, that even a few false alarms drown out the real ones.
->
-> So most days, you carry the umbrella for nothing. And you forget those days completely. But the one day it's at home? You tell that story for years.
->
-> **JUDGE:** Not guilty.
->
-> Then explain this. Charge eight: I wash my car, and it rains.
->
-> If there's a thirty percent chance of rain each day, then the chance of rain in the next week is ninety-two percent.
->
-> You didn't cause the rain. You just parked a clean car in front of it.
->
-> **JUDGE:** Not guilty.
+> That one wasn't the universe. It was your memory. Hold on to that. It's going to come back.
 >
 
-## 4:43 Level 4: Fighting a Printer (charges 9 to 11)
+## 6:14 Level 4: Fighting a Printer
 
-**Picture:** Teal office. Building cross-section, the talking printer, the couch.
+**Picture:** The elevator ("you were right this whole time") and the printer (you were not).
 
-> Work. Second floor. You want to go up. And the elevator is going down. It's always going down.
+> Work. You're on the second floor, and you want to go up. The elevator is going down. It's always going down.
 >
-> Two physicists noticed this in their own building, in the nineteen fifties.
+> And I know how that sounds. But two physicists noticed it too, in their own building, in the nineteen fifties.
 >
-> Picture a ten floor building, with one elevator going up and down all day. You're near the bottom. So almost the whole building is above you.
+> Picture ten floors, and one elevator, going up and down all day. You're near the bottom. So almost the whole building is above you.
 >
-> Which means the elevator is almost always above you too. And when it finally reaches you... it's on its way down.
+> Which means the elevator is almost always above you, too. And when it finally gets to you... it's on its way down.
 >
 > Eighty-nine percent of the time.
 >
 > **JUDGE:** Guilty.
 >
-> Charge ten: the printer. It works for eleven months. And it dies nine minutes before your deadline.
+> You were right about the elevator. You were right this whole time.
+>
+> And now... the printer. It works for eleven months. And it dies, nine minutes before your deadline.
 >
 > **PRINTER:** Paper jam.
 >
@@ -182,30 +180,26 @@ Lines starting with `>` are spoken.
 >
 > **PRINTER:** Paper. Jam.
 >
-> But why were you printing nine minutes before the deadline?
+> I was ready to convict. I really was. But why were you printing it, nine minutes before the deadline?
 >
-> Psychologists asked students when they'd finish their senior thesis. They said, thirty-four days. It took fifty-six.
+> Psychologists asked students when they'd finish their senior thesis. They said, thirty-four days. It took them fifty-six.
 >
-> Only about three in ten finished when they said they would.
->
-> The printer jams on relaxed days, too. You just have time to fix it.
+> And the printer jams on relaxed days, too. You just open it up, fix it, and move on with your life.
 >
 > **JUDGE:** The universe is innocent. This one was you.
 >
-> Charge eleven: your keys. They're always in the last place you look.
->
-> **KEVIN:** Of course they are. Who keeps looking after they find them?
->
-> **JUDGE:** This case is dismissed.
->
-> I hate Kevin.
+> Ouch.
 >
 
-## 5:59 Small claims
+## 7:44 Quick ones
 
-**Picture:** Rapid fire: the restroom, the itch, the IT guy, half off on Tuesday, the boss.
+**Picture:** Red lights, car wash, food, barbecue sauce, the IT guy, half off, keys, the boss.
 
-> And before we move on, you brought a list.
+> Okay. Quick ones. You brought a list.
+>
+> Every light is red when you're late. They know.
+>
+> You wash your car, and it rains.
 >
 > Your food only arrives when you go to the bathroom.
 >
@@ -215,140 +209,144 @@ Lines starting with `>` are spoken.
 >
 > You bought it on Monday. It's half off on Tuesday.
 >
+> Your keys are always in the last place you look.
+>
+> **KEVIN:** Of course they are. Who keeps looking after they find them?
+>
+> I hate Kevin.
+>
 > And your boss only walks by when you're on your phone.
 >
-> And yes, the other line is always faster. But that one's a prior conviction.
+> But here's the thing. Your boss walked by forty times today. You remember one.
 >
-> Here's the thing. Your boss walked by forty times today. You remember one.
+> Your brain doesn't keep records. It keeps highlights. And somebody should really fire the editor.
 >
-> Your brain doesn't keep records. It keeps highlights. And it's terrible at picking them.
->
-> **JUDGE:** All of them, dismissed.
+> **JUDGE:** All of them. Dismissed.
 >
 > **KEVIN:** Thank you, Your Honor.
 >
 
-## 6:37 Level 5: Suing Reality (charge 12)
+## 8:38 Level 5: Suing Reality
 
-**Picture:** Purple. Everything at once, 100 small things, the DMV.
+**Picture:** Everything at once, and the DMV.
 
-> Which leaves one more charge. The big one. Everything.
+> Which leaves one last charge. The big one. Everything.
 >
-> Because it's never one thing. It's all of it, on the same day. So let's count.
+> Because it's never just the toast. It's the toast, and the light, and the rain, and the printer. All on the same day. So let's count.
 >
 > Say a hundred small things have to go right today. The alarm. The coffee. The zipper. The Wi-Fi.
 >
-> And say you're amazing. Every one of them works ninety-nine percent of the time.
+> And say you're amazing. Every single one of them works ninety-nine percent of the time.
 >
 > What's the chance of a perfect day?
 >
 > Thirty-seven percent.
 >
-> Which means that on most days, something goes wrong. Not because you're cursed. Because a hundred is a big number.
+> So on most days, something goes wrong. Not because you're cursed. Because a hundred is a big number.
 >
-> This is why the DMV always wins. You need six documents. You're ninety-five percent sure about each one.
+> This is also how the DMV gets you. You need six documents. You're ninety-five percent sure about each one.
 >
 > **CLERK:** Do you have the other form?
 >
 > One time out of four, you're going home.
 >
-> That's the real Murphy's law. Give anything enough chances to go wrong, and it will.
+> And that is the real Murphy's law. Give anything enough chances to go wrong, and sooner or later, it will.
 >
 > **JUDGE:** Guilty. On an enormous scale.
 >
 
-## 7:29 The verdict
+## 9:47 The verdict
 
-**Picture:** You won. So why does it feel like you did not?
+**Picture:** You won. So why does it not feel like winning?
 
-> Twelve charges. Seven guilty. You won.
+> Nine charges. Seven guilty. You won.
 >
-> So why does it feel like you didn't?
+> So why doesn't it feel like winning?
 >
-> Because nobody has asked the only question that matters. Who was Murphy?
+> Maybe because nobody asked the obvious question. Who was Murphy?
 >
 
-## 7:39 Level 6: Reading the File
+## 10:01 Level 6: Reading the File
 
-**Picture:** The Mojave desert, 1949 and 1954.
+**Picture:** The Mojave desert, 1949 and 1954. Slow, quiet.
 
 > The California desert. 1949.
 >
-> The Air Force straps people to a rocket sled, and slams on the brakes. To find out how much a human body can take.
+> The Air Force straps people to a rocket, and slams on the brakes. To find out how much a human body can take.
 >
-> The man in the seat is a doctor. His name is John Stapp.
+> The man in the seat is a doctor. His name is John Stapp. And he keeps volunteering.
 >
-> An engineer brings new sensors, to measure the force. They run the test. The sled screams down the track.
+> One day, an engineer brings new sensors, to measure the force. They run the test. The sled screams down the track.
 >
 > And the sensors read... zero.
 >
 > Somebody had wired them in backwards.
 >
-> The engineer was named Edward Murphy. And, according to one man who was there, he said: "If that guy has any way of making a mistake, he will."
+> The engineer was named Edward Murphy. And according to one man who was there, he said: "If that guy has any way of making a mistake, he will."
 >
-> That's it. That's the law. It wasn't about the universe. It was about one guy.
+> That's it. That's the whole law. It was never about the universe. It was about one guy.
 >
-> Although other people there remembered it differently, and some historians doubt the whole story. Even the story of Murphy's law went wrong.
+> And even that is disputed. Other people there remembered it differently. So even the story of Murphy's law... went wrong.
 >
-> But here's what Stapp did with it. He turned it into a checklist. Assume everything will go wrong. Then fix it, before you get in.
+> But look what Stapp did with it. He didn't treat it like a joke. He treated it like a checklist. Assume everything will go wrong. And fix it, before you get in.
 >
-> Then he got in.
+> And then, he got in.
 >
-> December 1954. Six hundred and thirty-two miles an hour. To zero. In one point four seconds.
+> December, 1954. Six hundred and thirty-two miles an hour. To zero. In one point four seconds.
 >
-> Forty-six times the force of gravity. He temporarily lost his sight. Then it came back.
+> Forty-six times the force of gravity. When it stopped, he couldn't see. And then, slowly, it came back.
 >
-> And he lived to be eighty-nine.
+> John Stapp lived to be eighty-nine.
 >
 > Murphy's law was never bad luck. It was the reason he survived.
 >
 
-## 9:01 Murphy's law, working for you
+## 11:55 Murphy's law, working for you
 
 **Picture:** Microwave, brake pedal, USB-C, the person at the desk.
 
-> And once you know that, you see it everywhere.
+> And once you see that, you see it everywhere.
 >
 > Your microwave stops when you open the door. Your car won't start unless your foot is on the brake.
 >
 > And the old USB plug? There was one right way up, and you never got it on the first try. So they made one with no wrong way up.
 >
-> Every one of those is a person at a desk, imagining you, at your absolute worst. And fixing it, before you got there.
+> Every one of those is a person at a desk, imagining you, at your absolute worst. And fixing it, before you ever got there.
 >
 
-## 9:26 Kevin's perfect day
+## 12:25 Kevin's perfect day
 
-**Picture:** The payoff: Kevin plans for everything to go wrong. Watch his props in every earlier scene.
+**Picture:** The payoff.
 
 > Which brings us back to Kevin.
 >
-> Because I told you to watch him. And Kevin had a perfect day.
+> I told you to keep an eye on him. Because Kevin had a perfect day.
 >
 > Kevin owns ten pairs of socks. They are all the same sock.
 >
-> Kevin leaves twenty minutes early. Kevin keeps the umbrella in the car. Kevin printed it yesterday.
+> Kevin left twenty minutes early. Kevin keeps an umbrella in the car. Kevin printed it yesterday.
 >
 > Kevin isn't lucky. Kevin just assumed that everything would go wrong.
 >
 > **KEVIN:** Every morning.
 >
 
-## 9:49 One last thing
+## 12:53 One last thing
 
-**Picture:** Heartbeats, the bridge, the brakes, somebody getting home.
+**Picture:** The quietest part of the video.
 
 > And one last thing, before you leave the courtroom.
 >
-> Today, your heart will beat about a hundred thousand times. You won't notice one of them.
+> Today, your heart will beat about a hundred thousand times. And you won't notice a single one.
 >
 > The bridge held. The brakes worked. Somebody you love got home.
 >
-> Thousands of things could have gone wrong today, and didn't.
+> Thousands of things could have gone wrong today. And didn't.
 >
 > And nobody has ever sued the universe for that.
 >
 
-## 10:09 What we learned, and subscribe
+## 13:20 What we learned, and subscribe
 
 > So. Buy one kind of sock. Leave early. And keep the umbrella in the car.
 >
@@ -366,26 +364,26 @@ Lines starting with `>` are spoken.
 
 **Thumbnail:** `thumbnail.png`. YOU pointing at a smug universe. Text: IT HATES ME
 
-**Description:** Your toast lands butter side down. Every light is red. The printer dies nine minutes before the deadline. Bad luck, or is something going on? I put the universe on trial: twelve charges, real physics, real math, and one lawyer named Kevin. Some of Murphy's law is all in your head. Some of it is provably real. And the true story behind it is better than the law itself.
+**Description:** Your toast lands butter side down. Every light is red. The printer dies nine minutes before the deadline. Bad luck, or is something going on? I put the universe on trial: nine charges, real physics, real math, and one lawyer named Kevin. Some of Murphy's law is all in your head. Some of it is provably real. And the true story behind it is better than the law itself.
 
 **Chapters (paste under the description):**
 ```
-0:00 You vs. the Universe
-0:44 Toast and your phone
-1:48 Socks and tangled cables
-2:59 Red lights, the shuttle, the rain
-4:43 The elevator, the printer, your keys
-5:59 Small claims
-6:37 Why everything breaks on the same day
-7:39 Who was Murphy?
-9:01 Murphy's law, working for you
-9:26 Kevin's perfect day
-10:09 What we learned
+0:00 Which side will it land on?
+1:02 The toast
+2:43 The socks
+4:26 The shuttle and the rain
+6:14 The elevator and the printer
+7:44 Quick ones
+8:38 Why it all happens on the same day
+10:01 Who was Murphy?
+11:55 Murphy's law, working for you
+12:25 Kevin's perfect day
+13:20 What we learned
 ```
 
-**Pinned comment:** What's your charge number thirteen? And did you spot what Kevin was doing the whole time?
+**Pinned comment:** What's your charge number ten? And did you spot what Kevin was doing the whole time?
 
-**Shorts to cut:** toast (from 0:46), socks (from 1:49), the elevator (from 4:45), the rocket sled (from 7:43)
+**Shorts to cut:** toast (from 1:03), socks (from 2:54), the elevator (from 6:15), the rocket sled (from 10:04)
 
 ---
 
@@ -396,15 +394,13 @@ Lines starting with `>` are spoken.
 | Tossed toast is 50/50 | BBC *Q.E.D.*, 1991 |
 | Slides off a table, about half a turn; a table over 10 ft gives a full turn | Matthews, "Tumbling toast, Murphy's law and the fundamental constants", *European Journal of Physics*, 1995 |
 | 62%, "nearly ten thousand" drops | Matthews' 2001 school experiment: 6,101 of 9,821. Press coverage also mentions about 21,000 drops in total, with the same 62% |
-| Phones land screen down | Matthews, 2015, paid for by Motorola. The video says a phone company paid |
+| Phones land screen down | Matthews, 2015, paid for by Motorola. |
 | Socks: 35% vs a third of one percent, 100 times | `simulate.py`: exact count, 34.7% and 0.31%, ratio 112. The problem comes from Matthews, *Scientific American*, 1997 |
-| Knots: 3,415 trials, 10 seconds, about half, 120 types, none under about 1.5 ft | Raymer and Smith, "Spontaneous knotting of an agitated string", *PNAS*, 2007. Read through secondary coverage, the paper's host was blocked here. The length limit is for their string and box |
-| Ten green lights: 1 in 1,024 | Exact, if each light is an independent coin flip |
+| Knots: 3,415 trials, 10 seconds, about half, 120 types | Raymer and Smith, "Spontaneous knotting of an agitated string", *PNAS*, 2007. Read through secondary coverage, the paper's host was blocked here. |
 | Shuttle: 10 minutes, not 5 | `simulate.py`: arrivals at random moments, average gap 10 minutes, one million riders. A shuttle that runs exactly on time gives 5 |
 | "Rain" forecast right 31% of the time | `simulate.py`, with 83% accuracy and rain in 1 hour of 12, following Matthews, *Nature* 382:766, 1996, which used British data from the 1990s. The screen says forecasts are better today |
-| Car wash: 92% | 1 - 0.7^7 |
 | Elevator: 89% | 8/9 for one elevator sweeping a 10 floor building, you on floor 2. Gamow and Stern's puzzle. With more elevators the effect shrinks |
-| Thesis: 34 days vs 56, 3 in 10 on time | Buehler, Griffin and Ross, *Journal of Personality and Social Psychology*, 1994: 33.9 and 55.5 days, about 30%, 37 students. Read through secondary coverage |
+| Thesis: 34 days vs 56 | Buehler, Griffin and Ross, *Journal of Personality and Social Psychology*, 1994: 33.9 and 55.5 days, 37 students. Read through secondary coverage |
 | Perfect day: 37% | 0.99^100 = 36.6%, and one million simulated days |
 | DMV: one time in four | 1 - 0.95^6 = 26%. An example, not DMV data |
 | Boss walking by forty times | An illustration |

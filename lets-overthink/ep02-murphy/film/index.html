@@ -1,6 +1,6 @@
 <meta charset="utf-8"><style>*{margin:0;background:#000}canvas{display:block}</style><canvas id="c"></canvas><script src="lib.js"></script><script src="props.js"></script><script src="scenes.js"></script><script>
 const cv=document.getElementById('c');
-window.init=async(cues,font,scale)=>{C={...cues,'0':0};cv.width=1920*scale;cv.height=1080*scale;g=cv.getContext('2d',{alpha:false,willReadFrequently:true});K=scale;const f=new FontFace('Bri',`url(data:font/woff2;base64,${font})`);await f.load();document.fonts.add(f)};
+window.init=async(cues,font,scale)=>{C={...cues,'0':0};SC.sort((a,b)=>C[a[0]]-C[b[0]]);const bad=SC.filter(x=>C[x[0]]===undefined).map(x=>x[0]);if(bad.length)throw Error('no cue: '+bad);cv.width=1920*scale;cv.height=1080*scale;g=cv.getContext('2d',{alpha:false,willReadFrequently:true});K=scale;const f=new FontFace('Bri',`url(data:font/woff2;base64,${font})`);await f.load();document.fonts.add(f)};
 const LEAD=.12,start=i=>i?C[SC[i][0]]-LEAD:0;
 window.draw=tt=>{t=tt;g.setTransform(K,0,0,K,0,0);g.globalAlpha=1;let k=0;SC.forEach((s,i)=>{if(tt>=start(i))k=i});const wrap=i=>{const[,o,f]=SC[i],e=i+1<SC.length?start(i+1):C.END,p=cl((tt-start(i))/(e-start(i)));cam(960,540,1.016+(o.nz?.012:.05)*p,()=>S(()=>{g.translate(Math.sin(t*1.1)*9,Math.cos(t*.8)*5);f()}));vign(BG===INK||BG===TH.crt.bg?.4:.12)};const o=SC[k][1],f=()=>wrap(k),s=tt-start(k),tr=o.tr,D={iris:.42,push:.36,whip:.26,zoom:.24}[tr]||0;
  if(tr&&s<D&&k){const p=s/D,e=io(p);const prev=()=>S(()=>wrap(k-1));
