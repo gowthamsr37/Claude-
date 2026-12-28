@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hejje · Poster studio</title>
+  <meta name="description" content="Turn your Hejje travel map into a print-ready wall poster, with your names, your home and every place you've been.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/poster.css">
+  <script>
+    (function () {
+      var s = {};
+      try { s = JSON.parse(localStorage.getItem('hejje.v1') || '{}') || {}; } catch (e) {}
+      if (s.theme === 'light' || s.theme === 'dark') document.documentElement.setAttribute('data-theme', s.theme);
+      document.documentElement.setAttribute('data-palette', s.palette || 'sunset');
+    })();
+  </script>
+</head>
+<body class="studio">
+  <header class="studio-top">
+    <a class="studio-brand" href="index.html"><img src="icons/icon.svg" alt="" width="32" height="32">Hejje</a>
+    <a class="link-btn" href="index.html">Back to my map</a>
+  </header>
+
+  <main class="studio-main">
+    <section class="studio-view" id="sheet" aria-label="Preview">
+      <canvas id="preview" role="img" aria-label="Poster preview"></canvas>
+      <p class="fine">Tap the map to add or remove a place.</p>
+    </section>
+
+    <form class="card studio-form" id="controls" autocomplete="off">
+      <h1>Your travels, on the wall</h1>
+
+      <fieldset><legend>Map</legend><div class="opts" id="mapOpts"></div></fieldset>
+      <fieldset><legend>Colours</legend><div class="opts themes" id="themeOpts"></div></fieldset>
+
+      <fieldset>
+        <legend>Words</legend>
+        <label class="field">Title<input id="title" maxlength="60"></label>
+        <label class="field">Dedication<input id="note" maxlength="120" placeholder="Eleven years, one suitcase"></label>
+        <label class="field">Years<input id="years" maxlength="40" placeholder="2015 to 2026"></label>
+        <label class="field">Home<select id="home"></select></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Two people</legend>
+        <label class="check"><input type="checkbox" id="couple">Show two travellers in different colours</label>
+        <div class="pair" id="coupleBox" hidden>
+          <label class="field">Person 1<input id="nameA" maxlength="24"></label>
+          <label class="field">Person 2<input id="nameB" maxlength="24"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Places</legend>
+        <div class="opts" id="whoOpts" hidden></div>
+        <div class="places-head">
+          <input id="placeSearch" type="search" placeholder="Search a place or city" aria-label="Search places">
+          <span id="placeCount" aria-live="polite"></span>
+          <button class="link-btn" type="button" id="clearPlaces">Clear</button>
+        </div>
+        <div class="places" id="places"></div>
+        <p class="fine" id="noPlaces" hidden>Nothing matches that search.</p>
+        <details>
+          <summary>Load from a Hejje map link</summary>
+          <div class="import">
+            <input id="importLink" aria-label="Hejje map link" placeholder="Paste the link here">
+            <button class="btn btn-ghost" type="button" id="importBtn">Load</button>
+          </div>
+          <p class="fine" id="importMsg" aria-live="polite"></p>
+        </details>
+      </fieldset>
+
+      <fieldset>
+        <legend>Print size</legend>
+        <div class="opts" id="sizeOpts"></div>
+        <label class="check"><input type="checkbox" id="bleed">Add 3 mm bleed, if your print shop asks for it</label>
+      </fieldset>
+
+      <div class="studio-actions">
+        <button class="btn btn-primary" type="button" id="pdfBtn">Download print PDF</button>
+        <button class="btn btn-ghost" type="button" id="pngBtn">Download PNG</button>
+        <button class="btn btn-ghost" type="button" id="linkBtn">Copy design link</button>
+        <p class="fine" id="status" role="status"></p>
+      </div>
+    </form>
+  </main>
+
+  <noscript><p style="text-align:center;padding:2rem">The poster studio needs JavaScript.</p></noscript>
+  <script src="js/data/india.js"></script>
+  <script src="js/data/world.js"></script>
+  <script src="js/poster.js"></script>
+</body>
+</html>

@@ -1419,6 +1419,7 @@
     cta.hidden = n === 0;
     $('#mapDlWhat').textContent = ` ${v.title} map`;
     mapBtn.setAttribute('aria-label', `Download ${v.title} map`);
+    $('#posterLink').href = `poster.html?map=${v.key}${encodeShare(state.shared || state.mine)}`;
     $('#dlLabel').textContent = state.shared ? `Download this ${v.title} map` : `Download my ${v.title} map`;
   }
 

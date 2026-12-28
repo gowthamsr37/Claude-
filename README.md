@@ -19,6 +19,11 @@ Hejje is a travel map for the places you've been. Pick the **Indian states & uni
 - **Share:**
   - **Share link:** a compact URL that opens your map in a read-only view, with a "Make it mine" button.
   - **Save image:** a poster-style PNG of your map and stats.
+- **Poster studio** (`poster.html`): turns a map into a print-ready wall poster.
+  - Six colour themes, a title, dedication, years and a home marker, and a two-traveller mode.
+  - A trail with one footstep per state or country, inked as far as you've got.
+  - PDF or PNG at A4, A3, A2, 12 × 18 in or 18 × 24 in, 300 dpi, with optional 3 mm bleed.
+  - A design link that reopens the exact poster. It carries the names and dedication, so share it with care.
 - **Look & feel:**
   - Dark "night atlas" and warm light themes.
   - Four highlight palettes: Saffron sunset, Lagoon, Aurora and Gulabi.
@@ -45,6 +50,7 @@ There is no framework and no runtime dependency. The boundary data is simplified
 | Path | What it is |
 | --- | --- |
 | `index.html`, `css/styles.css`, `js/app.js` | The app |
+| `poster.html`, `css/poster.css`, `js/poster.js` | The poster studio |
 | `js/data/india.js`, `js/data/world.js` | Generated map data (≈300 KB each) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline support and installability |
 | `fonts/` | Self-hosted fonts (Fraunces, Plus Jakarta Sans, Twemoji country flags) |

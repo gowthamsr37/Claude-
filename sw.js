@@ -1,13 +1,16 @@
 /* Hejje service worker — makes the app work fully offline.
    Everything the app needs is precached on first visit; afterwards requests are
    served from the cache instantly and refreshed in the background. */
-const VERSION = 'hejje-v1';
+const VERSION = 'hejje-v2';
 const ASSETS = [
   './',
   'index.html',
+  'poster.html',
   'manifest.webmanifest',
   'css/styles.css',
+  'css/poster.css',
   'js/app.js',
+  'js/poster.js',
   'js/data/india.js',
   'js/data/world.js',
   'fonts/fraunces-latin-opsz-normal.woff2',
@@ -40,12 +43,13 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   const isPage = req.mode === 'navigate';
+  const page = url.pathname.endsWith('/poster.html') ? 'poster.html' : 'index.html';
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
-    const cached = await cache.match(isPage ? 'index.html' : req, { ignoreSearch: isPage });
+    const cached = await cache.match(isPage ? page : req, { ignoreSearch: isPage });
     const network = fetch(req)
       .then((res) => {
-        if (res && res.ok && res.type === 'basic') cache.put(isPage ? 'index.html' : req, res.clone());
+        if (res && res.ok && res.type === 'basic') cache.put(isPage ? page : req, res.clone());
         return res;
       })
       .catch(() => null);
