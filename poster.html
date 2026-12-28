@@ -74,6 +74,24 @@
       </fieldset>
 
       <fieldset>
+        <legend>Photos and memories</legend>
+        <p class="fine" id="memNone">Pick some places first, then give each one a photo and a note.</p>
+        <div class="pair" id="memBox" hidden>
+          <label class="field">Place<select id="memPlace"></select></label>
+          <label class="field">Memory<input id="memNote" maxlength="48" placeholder="First trip together, 2019"></label>
+          <label class="btn btn-ghost photo-pick" id="photoPick"><span id="photoLabel">Add a photo</span><input type="file" id="photoFile" accept="image/*"></label>
+          <p class="fine" id="photoTiny" hidden>This place is a dot on the map, too small for a photo. Your note will still appear.</p>
+          <div class="pair" id="photoAdjust" hidden>
+            <label class="field">Zoom<input type="range" id="photoZoom" min="1" max="4" step="0.02"></label>
+            <label class="field">Left, right<input type="range" id="photoX" min="-1" max="1" step="0.02"></label>
+            <label class="field">Up, down<input type="range" id="photoY" min="-1" max="1" step="0.02"></label>
+            <button class="link-btn" type="button" id="photoRemove">Remove photo</button>
+          </div>
+          <p class="fine" id="photoMsg" role="status"></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
         <legend>Print size</legend>
         <div class="opts" id="sizeOpts"></div>
         <label class="check"><input type="checkbox" id="bleed">Add 3 mm bleed, if your print shop asks for it</label>

@@ -72,11 +72,14 @@
 
   // -------------------------------------------------------------- design ---
   const idsOf = (key, list) => (Array.isArray(list) ? [...new Set(list)] : []).filter((id) => MAPS[key].byId.has(id));
+  const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => (b % 36).toString(36)).join('');
   const str = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
   // Designs arrive from storage and from links, so rebuild every field from scratch.
   function cleanDesign(o) {
     o = o && typeof o === 'object' ? o : {};
     const person = (p) => ({ india: idsOf('india', p && p.india), world: idsOf('world', p && p.world) });
+    const memoOf = (key) => Object.fromEntries(Object.entries((o.memo && o.memo[key]) || {})
+      .filter(([id, t]) => MAPS[key].byId.has(id) && typeof t === 'string' && t).map(([id, t]) => [id, t.slice(0, 48)]));
     const homeOf = (key) => (o.home && MAPS[key].byId.has(o.home[key]) ? o.home[key] : '');
     return {
       map: o.map === 'world' ? 'world' : 'india',
@@ -88,6 +91,8 @@
       names: [str(o.names && o.names[0], 24), str(o.names && o.names[1], 24)],
       places: [person(o.places && o.places[0]), person(o.places && o.places[1])],
       bleed: o.bleed === true,
+      memo: { india: memoOf('india'), world: memoOf('world') },
+      id: typeof o.id === 'string' && /^[a-z0-9]{8,24}$/.test(o.id) ? o.id : newId(), // ties photos on this device to this design
     };
   }
   function parseMapHash(text) {
@@ -122,6 +127,85 @@
   }
   let design = loadDesign();
   let who = 0;
+
+  // -------------------------------------------------------------- photos ---
+  // Photos never leave the device: they live in IndexedDB, not in design links.
+  const photos = new Map(); // "india/KA" → { blob, img, zoom, x, y }
+  const photoDB = new Promise((ok) => {
+    try {
+      const q = indexedDB.open('hejje-poster', 1);
+      q.onupgradeneeded = () => q.result.createObjectStore('photos');
+      q.onsuccess = () => ok(q.result);
+      q.onerror = () => ok(null);
+    } catch (e) { ok(null); } // private mode: photos last for this visit only
+  });
+  async function photoTx(mode, fn) {
+    const db = await photoDB;
+    if (!db) return null;
+    return new Promise((ok) => {
+      const tx = db.transaction('photos', mode), req = fn(tx.objectStore('photos'));
+      tx.oncomplete = () => ok(req.result);
+      tx.onerror = tx.onabort = () => ok(null);
+    });
+  }
+  const dbKey = (key) => `${design.id}/${key}`;
+  function savePhoto(key) {
+    const p = photos.get(key), k = dbKey(key);
+    return photoTx('readwrite', (st) => (p ? st.put({ blob: p.blob, zoom: p.zoom, x: p.x, y: p.y }, k) : st.delete(k)));
+  }
+  async function loadPhotos() {
+    photos.clear();
+    const id = design.id, range = IDBKeyRange.bound(`${id}/`, `${id}/~`);
+    const [keys, vals] = await Promise.all([photoTx('readonly', (st) => st.getAllKeys(range)), photoTx('readonly', (st) => st.getAll(range))]);
+    for (let i = 0; keys && vals && i < keys.length; i++) {
+      try {
+        const img = await createImageBitmap(vals[i].blob);
+        if (design.id !== id) return; // another design was opened meanwhile
+        const key = keys[i].slice(id.length + 1);
+        if (!photos.has(key)) photos.set(key, { ...vals[i], img }); // keep one added while loading
+      } catch (e) { /* unreadable photo: leave the place in its colour */ }
+    }
+  }
+  async function importPhoto(file) {
+    const src = await createImageBitmap(file); // applies the camera's rotation
+    const k = Math.min(1, 2400 / Math.max(src.width, src.height));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(src.width * k); cv.height = Math.round(src.height * k);
+    cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height);
+    src.close();
+    const blob = await toBlob(cv, 'image/jpeg', 0.92);
+    return { blob, img: await createImageBitmap(blob), zoom: 1, x: 0, y: 0 };
+  }
+  // A place's main landmass (France without French Guiana) frames its photo.
+  const frames = new Map();
+  function frameOf(r) {
+    if (!frames.has(r)) {
+      let best = null;
+      for (const ring of r.d.split('M').slice(1)) {
+        const n = ring.match(/-?(?:\d+\.?\d*|\.\d+)/g).map(Number);
+        let x = n[0], y = n[1], x0 = x, x1 = x, y0 = y, y1 = y, area = 0;
+        for (let i = 2; i + 1 < n.length; i += 2) {
+          const nx = x + n[i], ny = y + n[i + 1];
+          area += x * ny - nx * y; x = nx; y = ny;
+          x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+        }
+        area = Math.abs(area + x * n[1] - n[0] * y);
+        if (!best || area > best.area) best = { area, x: x0, y: y0, w: x1 - x0, h: y1 - y0, d: `M${ring}` };
+      }
+      best.path = new Path2D(best.d);
+      frames.set(r, best);
+    }
+    return frames.get(r);
+  }
+  function drawPhoto(ctx, r, path, p) {
+    const f = frameOf(r), k = Math.max(f.w / p.img.width, f.h / p.img.height) * p.zoom;
+    const w = p.img.width * k, h = p.img.height * k;
+    ctx.save();
+    ctx.clip(f.path); ctx.clip(path, 'evenodd');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(p.img, f.x + (f.w - w) / 2 - (p.x * (w - f.w)) / 2, f.y + (f.h - h) / 2 - (p.y * (h - f.h)) / 2, w, h);
+    ctx.restore();
+  }
 
   function sheetOf(d) {
     const s = SIZES.find((x) => x.id === d.size);
@@ -191,24 +275,30 @@
     return 0;
   }
 
+  const memoFont = (fs) => `italic 400 ${fs * 1.04}px ${SERIF}`;
+
   // Lay out "South  Karnataka, Kerala, …" rows, shrinking until they fit the space.
   function layoutList(ctx, rows, width, height, u, dots) {
     for (let fs = 3.7 * u; ; fs *= 0.96) {
       const lead = fs * 1.5, gap = fs * 0.55, items = [];
       ctx.font = `700 ${fs}px ${SANS}`;
       const col = Math.max(...rows.map((r) => ctx.measureText(r.name).width), 0) + fs * 1.5;
-      ctx.font = `500 ${fs}px ${SANS}`;
       const dotW = dots ? fs * 0.95 : 0;
       let y = fs;
       for (const row of rows) {
         items.push({ label: row.name, x: 0, y, ink: row.ink });
         let x = col;
         row.places.forEach((p, i) => {
-          const t = p.name + (i < row.places.length - 1 ? ',' : '');
-          const w = dotW + ctx.measureText(t).width;
-          if (x > col && x + w > width) { x = col; y += lead; }
-          items.push({ text: t, x, y, dot: dots ? p.ink : null });
-          x += w + fs * (dots ? 0.6 : 0.32);
+          const memo = p.memo.trim() ? p.memo.trim().split(/\s+/) : [];
+          const words = [p.name, ...memo];
+          if (i < row.places.length - 1) words[words.length - 1] += ',';
+          words.forEach((t, j) => {
+            ctx.font = j ? memoFont(fs) : `500 ${fs}px ${SANS}`;
+            const pad = j ? 0 : dotW, w = pad + ctx.measureText(t).width;
+            if (x > col && x + w > width) { x = col; y += lead; }
+            items.push({ text: t, x: x + pad, y, dot: dots && !j ? p.ink : null, memo: j > 0 });
+            x += w + fs * (j < words.length - 1 ? 0.27 : dots ? 0.6 : 0.4);
+          });
         });
         y += lead + gap;
       }
@@ -276,12 +366,15 @@
       ctx.strokeStyle = t.bg; ctx.lineWidth = 1.6 * u * mm; ctx.stroke(m.ownLand);
     }
     const vis = new Set(visited.map((r) => r.id));
+    const photoOf = (r) => !r.tiny && photos.get(`${d.map}/${r.id}`);
     ctx.strokeStyle = t.bg; ctx.lineWidth = (m.landscape ? 0.16 : 0.32) * u * mm;
     for (const r of m.regions) {
       const p = m.paths.get(r.id);
       if (!p) continue;
       ctx.fillStyle = vis.has(r.id) ? inkOf(r) : t.land;
-      ctx.fill(p, 'evenodd'); ctx.stroke(p);
+      ctx.fill(p, 'evenodd');
+      if (vis.has(r.id) && photoOf(r)) drawPhoto(ctx, r, p, photoOf(r));
+      ctx.stroke(p);
     }
     ctx.restore();
 
@@ -308,6 +401,10 @@
       if (!size) continue; // no room on the map: the list below names it
       ctx.font = `650 ${size}px ${SANS}`; ctx.fillStyle = readable(inkOf(r), t);
       ctx.textAlign = 'center';
+      if (photoOf(r)) { // white with a dark edge reads on any picture
+        ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = size * 0.22; ctx.strokeText(name, x, y);
+        ctx.fillStyle = '#fff';
+      }
       ctx.fillText(name, x, y);
     }
     const home = m.byId.get(d.home[d.map]);
@@ -384,7 +481,7 @@
 
     const rows = m.groups.map((g, i) => ({
       name: g, ink: d.couple ? null : t.inks[i % t.inks.length],
-      places: visited.filter((r) => r[m.groupKey] === g).map((r) => ({ name: r.name, ink: inkOf(r) })),
+      places: visited.filter((r) => r[m.groupKey] === g).map((r) => ({ name: r.name, ink: inkOf(r), memo: d.memo[d.map][r.id] || '' })),
     })).filter((r) => r.places.length);
     const list = layoutList(ctx, rows, rightW, bottom - top, u, d.couple);
     for (const it of list.items) {
@@ -393,9 +490,9 @@
         ctx.fillText(it.label, rightX, top + it.y);
         if (it.ink) { ctx.fillStyle = it.ink; ctx.beginPath(); ctx.arc(rightX - list.fs * 0.95, top + it.y - list.fs * 0.35, list.fs * 0.42, 0, Math.PI * 2); ctx.fill(); }
       } else {
-        if (it.dot) { ctx.fillStyle = it.dot; ctx.beginPath(); ctx.arc(rightX + it.x + list.fs * 0.32, top + it.y - list.fs * 0.35, list.fs * 0.32, 0, Math.PI * 2); ctx.fill(); }
-        ctx.font = `500 ${list.fs}px ${SANS}`; ctx.fillStyle = t.soft;
-        ctx.fillText(it.text, rightX + it.x + list.dotW, top + it.y);
+        if (it.dot) { ctx.fillStyle = it.dot; ctx.beginPath(); ctx.arc(rightX + it.x - list.dotW + list.fs * 0.32, top + it.y - list.fs * 0.35, list.fs * 0.32, 0, Math.PI * 2); ctx.fill(); }
+        ctx.font = it.memo ? memoFont(list.fs) : `500 ${list.fs}px ${SANS}`; ctx.fillStyle = it.memo ? t.text : t.soft;
+        ctx.fillText(it.text, rightX + it.x, top + it.y);
       }
     }
 
@@ -484,7 +581,7 @@
     status('Drawing your poster at print size…');
     await new Promise((r) => setTimeout(r, 40)); // let the message paint first
     try {
-      await fontsReady;
+      await Promise.all([fontsReady, opening]); // never print before the saved photos are in
       const d = cleanDesign(design), bleed = d.bleed ? BLEED : 0, sheet = sheetOf(d);
       const { cv, dpi } = renderForPrint(d, bleed);
       const blob = kind === 'pdf'
@@ -507,6 +604,7 @@
   const fontsReady = document.fonts ? Promise.all([
     `500 20px ${SERIF}`, `italic 400 20px ${SERIF}`, `500 20px ${SANS}`, `700 20px ${SANS}`,
   ].map((f) => document.fonts.load(f))).catch(() => {}) : Promise.resolve();
+  let opening = Promise.resolve();
   let place = null, queued = false;
   function paint() {
     queued = false;
@@ -553,7 +651,7 @@
     if (box) box.checked = i < 0;
     placeCount(); update();
   }
-  function placeCount() { $('#placeCount').textContent = `${design.places[who][design.map].length} picked`; }
+  function placeCount() { renderMemories(); $('#placeCount').textContent = `${design.places[who][design.map].length} picked`; }
   function renderPlaces() {
     const m = MAPS[design.map], on = new Set(design.places[who][design.map]);
     $('#places').innerHTML = m.groups.map((g) => `<fieldset><legend>${esc(g)}</legend>${m.regions.filter((r) => r[m.groupKey] === g)
@@ -570,6 +668,49 @@
     });
     $('#noPlaces').hidden = any;
   }
+
+  // Memories: a note and a photo for one picked place at a time.
+  const pickedIds = () => new Set([...design.places[0][design.map], ...(design.couple ? design.places[1][design.map] : [])]);
+  const memKey = () => `${design.map}/${$('#memPlace').value}`;
+  function renderMemories() {
+    const m = MAPS[design.map], on = pickedIds(), sel = $('#memPlace'), keep = sel.value;
+    const list = m.regions.filter((r) => on.has(r.id));
+    sel.innerHTML = list.map((r) => {
+      const has = [photos.has(`${design.map}/${r.id}`) && 'photo', design.memo[design.map][r.id] && 'note'].filter(Boolean).join(', ');
+      return `<option value="${r.id}">${esc(r.name)}${has ? ` (${has})` : ''}</option>`;
+    }).join('');
+    if (on.has(keep)) sel.value = keep;
+    $('#memBox').hidden = !list.length; $('#memNone').hidden = !!list.length;
+    if (list.length) showMemory();
+  }
+  function showMemory() {
+    const r = MAPS[design.map].byId.get($('#memPlace').value), p = photos.get(memKey());
+    $('#memNote').value = design.memo[design.map][r.id] || '';
+    $('#photoPick').hidden = !!r.tiny; $('#photoTiny').hidden = !r.tiny;
+    $('#photoLabel').textContent = p ? 'Change photo' : 'Add a photo';
+    $('#photoAdjust').hidden = !p || !!r.tiny;
+    if (p) { $('#photoZoom').value = p.zoom; $('#photoX').value = p.x; $('#photoY').value = p.y; }
+    $('#photoMsg').textContent = '';
+  }
+  $('#memPlace').addEventListener('change', showMemory);
+  $('#memNote').addEventListener('change', renderMemories);
+  $('#photoFile').addEventListener('change', async (e) => {
+    const file = e.target.files[0], key = memKey(), id = design.id;
+    e.target.value = '';
+    if (!file) return;
+    $('#photoMsg').textContent = 'Adding your photo…';
+    try {
+      const p = await importPhoto(file);
+      if (design.id !== id) return;
+      photos.set(key, p); renderMemories(); update();
+      if (await savePhoto(key) === null) $('#photoMsg').textContent = 'Added, but this browser can’t keep it after you close the page. Download your poster before leaving.';
+    } catch (err) { $('#photoMsg').textContent = 'That photo couldn’t be opened. Try a JPG or PNG.'; }
+  });
+  for (const [id, prop] of [['photoZoom', 'zoom'], ['photoX', 'x'], ['photoY', 'y']]) {
+    $(`#${id}`).addEventListener('input', (e) => { const p = photos.get(memKey()); if (p) { p[prop] = Number(e.target.value); update(); } });
+    $(`#${id}`).addEventListener('change', () => savePhoto(memKey()));
+  }
+  $('#photoRemove').addEventListener('click', () => { const k = memKey(); photos.delete(k); savePhoto(k); renderMemories(); update(); });
 
   const radios = (box, name, items, current) => {
     $(box).innerHTML = items.map((it) => `<label class="opt"><input type="radio" name="${name}" value="${it.id}"${it.id === current ? ' checked' : ''}><span>${it.html || esc(it.name)}</span></label>`).join('');
@@ -613,7 +754,10 @@
   $('#controls').addEventListener('input', (e) => {
     const id = e.target.id;
     if (id === 'placeSearch') { filterPlaces(); return; }
-    if (id === 'title' || id === 'note' || id === 'years') design[id] = e.target.value;
+    if (id === 'memNote') {
+      const v = $('#memPlace').value;
+      if (e.target.value.trim()) design.memo[design.map][v] = e.target.value; else delete design.memo[design.map][v];
+    } else if (id === 'title' || id === 'note' || id === 'years') design[id] = e.target.value;
     else if (id === 'nameA' || id === 'nameB') {
       const i = id === 'nameA' ? 0 : 1;
       design.names[i] = e.target.value;
@@ -635,15 +779,20 @@
   $('#pngBtn').addEventListener('click', () => exportPoster('png'));
   $('#linkBtn').addEventListener('click', async () => {
     const url = `${location.href.split(/[?#]/)[0]}#d-${encodeDesign(design)}`;
-    try { await navigator.clipboard.writeText(url); status('Design link copied. Opening it brings back this exact poster, names included.'); }
-    catch (e) { location.replace(url); status('Copy the link from the address bar. It brings back this exact poster, names included.'); }
+    try { await navigator.clipboard.writeText(url); status(`Design link copied. It brings back this poster, names and notes included.${photos.size ? ' Photos stay on this device, so they aren’t in the link.' : ''}`); }
+    catch (e) { location.replace(url); status(`Copy the link from the address bar. It brings back this poster, names and notes included.${photos.size ? ' Photos stay on this device, so they aren’t in the link.' : ''}`); }
   });
   window.addEventListener('hashchange', () => {
     const d = decodeDesign(location.hash);
-    if (d) { design = d; who = 0; syncControls(); update(); }
+    if (d && JSON.stringify(d) !== JSON.stringify(design)) { design = d; who = 0; opening = openDesign(); }
   });
 
-  syncControls();
+  async function openDesign() {
+    photos.clear(); syncControls(); update();
+    try { await loadPhotos(); } catch (e) { /* no photo storage here */ }
+    if (photos.size) { renderMemories(); update(); }
+  }
+  opening = openDesign();
   // Applied once: drop it from the address so a reload keeps later edits.
   if (location.hash || location.search) { try { history.replaceState(null, '', location.pathname); } catch (e) { /* embedded or file:// */ } }
   fontsReady.then(update);

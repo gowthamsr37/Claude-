@@ -21,6 +21,7 @@ Hejje is a travel map for the places you've been. Pick the **Indian states & uni
   - **Save image:** a poster-style PNG of your map and stats.
 - **Poster studio** (`poster.html`): turns a map into a print-ready wall poster.
   - Six colour themes, a title, dedication, years and a home marker, and a two-traveller mode.
+  - Your own photo inside any state or country, and a short memory beside its name. Photos stay on the device and are not part of design links.
   - A trail with one footstep per state or country, inked as far as you've got.
   - PDF or PNG at A4, A3, A2, 12 × 18 in or 18 × 24 in, 300 dpi, with optional 3 mm bleed.
   - A design link that reopens the exact poster. It carries the names and dedication, so share it with care.
